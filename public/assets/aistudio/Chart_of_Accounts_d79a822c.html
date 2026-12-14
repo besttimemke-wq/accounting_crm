@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chart of Accounts - Full App</title>
+    <style>
+        /* Base Reset & Monochrome Tokens */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a {
+            color: #0056b3;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a:hover { text-decoration: underline; }
+
+        /* Top Navigation */
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 16px; }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #f4f5f7;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 400px;
+        }
+        .search-bar input {
+            border: none; background: transparent; margin-left: 8px; padding: 0; width: 100%;
+            outline: none; font-family: inherit; font-size: 13px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #555;
+            padding: 6px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn:hover { background-color: #f4f5f7; color: #111; }
+
+        /* Main Content Layout */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            padding: 24px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .page-title-section h1 {
+            font-size: 26px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            position: relative;
+            margin-top: 4px;
+        }
+
+        .btn-outline {
+            background-color: #fff;
+            color: #111;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-outline:hover { border-color: #888; }
+
+        .btn-primary {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-primary:hover { background-color: #082d1b; }
+        
+        .btn-primary-group {
+            display: flex;
+        }
+        .btn-primary-group .btn-primary:first-child {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: none;
+        }
+        .btn-primary-group .btn-primary:last-child {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            padding: 8px 10px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 220px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+            margin-top: 4px;
+        }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-menu a {
+            padding: 8px 16px;
+            color: #111;
+            font-size: 13px;
+            text-align: left;
+        }
+        .dropdown-menu a:hover { background-color: #f4f5f7; text-decoration: none; }
+        
+        /* Filter Toolbar */
+        .filter-toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 280px;
+        }
+        .search-input-wrapper input {
+            border: none; outline: none; margin-left: 8px; width: 100%; font-family: inherit; font-size: 13px;
+        }
+
+        .filter-toolbar select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background-color: #fff;
+            outline: none;
+            width: 200px;
+        }
+
+        .toolbar-right {
+            margin-left: auto;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            color: #555;
+        }
+
+        /* Data Table */
+        .table-container {
+            flex: 1;
+            overflow-y: auto;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 10;
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 500;
+            color: #555;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            white-space: nowrap;
+        }
+        
+        th.sortable { cursor: pointer; }
+        th.sortable:hover { color: #111; }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        
+        tr:hover td {
+            background-color: #fafafa;
+        }
+        
+        .indent {
+            padding-left: 32px !important;
+            position: relative;
+        }
+        .indent::before {
+            content: "↳";
+            position: absolute;
+            left: 16px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-bal { background-color: #a5d6a7; color: #1b5e20; }
+        .badge-pl { background-color: #bbdefb; color: #0d47a1; }
+
+        /* Action Button in Table */
+        .action-btn-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #0056b3;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            width: 100%;
+            justify-content: flex-end;
+        }
+        .action-btn:hover { text-decoration: underline; }
+        
+        .action-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 220px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+            text-align: left;
+        }
+        .action-dropdown.open { display: flex; }
+        .action-dropdown a {
+            padding: 8px 16px;
+            color: #111;
+            font-size: 13px;
+        }
+        .action-dropdown a:hover { background-color: #f4f5f7; text-decoration: none; }
+
+        /* Footer / Pagination */
+        .pagination-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 16px;
+            font-size: 12px;
+            color: #555;
+            border-top: 1px solid #e0e0e0;
+            background-color: #fff;
+        }
+        
+        .pagination-footer span { cursor: pointer; }
+        .pagination-footer span:hover { color: #111; }
+        .pagination-footer span.disabled { color: #ccc; cursor: default; }
+
+        /* =========================================
+           RIGHT DRAWER (NEW ACCOUNT)
+           ========================================= */
+        .right-drawer {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 450px;
+            background-color: #fff;
+            border-left: 1px solid #e0e0e0;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .right-drawer.open { transform: translateX(0); }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+        .drawer-header h2 { font-size: 16px; font-weight: 400; }
+        .close-btn { font-size: 20px; border: none; background: none; cursor: pointer; color: #555; }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+        .form-group label { font-size: 12px; color: #333; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background-color: #fff;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 14px;
+            appearance: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #111; }
+        
+        .form-group select:disabled {
+            background-color: #f4f5f7;
+            color: #888;
+            cursor: not-allowed;
+        }
+        
+        .form-row { display: flex; gap: 16px; }
+        .form-row .form-group { flex: 1; }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #0d472b;
+        }
+
+        .help-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid #888;
+            color: #888;
+            font-size: 10px;
+            margin-left: 4px;
+            cursor: pointer;
+        }
+
+        .subaccount-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+
+        .lock-account-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 16px;
+            margin-top: 8px;
+        }
+        
+        .lock-account-link {
+            text-decoration: underline;
+            text-decoration-style: dashed;
+            cursor: pointer;
+        }
+        
+        .lock-buttons {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .lock-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            background-color: #f4f5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #f57c00;
+        }
+        .lock-btn:hover { background-color: #e0e0e0; }
+
+        .drawer-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+        
+        .video-tutorials {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #0056b3;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        
+        .drawer-footer-right {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-cancel {
+            background-color: #fff;
+            color: #111;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        .btn-save-group {
+            display: flex;
+        }
+
+        .btn-save {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px 0 0 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-save:hover { background-color: #082d1b; }
+
+        .btn-save-dropdown {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            border-left: 1px solid #1a5c3a;
+            padding: 8px 8px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-save-dropdown:hover { background-color: #082d1b; }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background-color: #323232;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 13px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideUp 0.3s ease-out forwards;
+            pointer-events: auto;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .icon-sm { width: 14px; height: 14px; stroke-width: 2; }
+        .icon-md { width: 16px; height: 16px; stroke-width: 2; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Nav -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <span style="font-weight: 500;">ManageKube LLC</span>
+        </div>
+        <div class="search-bar">
+            <!-- Clean SVG Search Icon -->
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#555"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" placeholder="Navigate. Find transactions, contacts, help, reports, and more.">
+        </div>
+        <div class="nav-right">
+            <button class="btn-outline" style="border-color: transparent; font-size: 12px;">Upgrade</button>
+            <button class="icon-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </button>
+            <button class="icon-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </button>
+            <button class="icon-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+            <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #e3f2fd; color: #1976d2; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold;">S</div>
+            <button class="icon-btn" style="background-color: #e3f2fd; color: #1976d2; border-radius: 50%; border: 1px solid #90caf9; padding: 4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-layout">
+        <div class="breadcrumb">Accounting / Chart of accounts</div>
+        
+        <div class="page-header">
+            <div class="page-title-section">
+                <h1>Chart of accounts</h1>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn-outline" onclick="toggleDropdown('cleanupDropdown', event)">Clean up <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                <div class="dropdown-menu" id="cleanupDropdown">
+                    <a href="#">Start cleanup session</a>
+                    <a href="#">Open chart of accounts in edit mode</a>
+                    <a href="#">View cleanup history</a>
+                </div>
+
+                <button class="btn-outline">Run report</button>
+                
+                <div class="btn-primary-group">
+                    <button class="btn-primary" onclick="openAccountDrawer()">New account</button>
+                    <button class="btn-primary" onclick="toggleDropdown('newAccountDropdown', event)"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                </div>
+                <div class="dropdown-menu" id="newAccountDropdown" style="width: 220px;">
+                    <a href="#">Import chart of accounts</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Toolbar -->
+        <div class="filter-toolbar">
+            <div class="search-input-wrapper">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#555"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Filter by name or number">
+            </div>
+            <select>
+                <option>All</option>
+            </select>
+            
+            <div class="toolbar-right">
+                <button class="icon-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px;"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <button class="icon-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40px;"><input type="checkbox"></th>
+                        <th class="sortable">Name</th>
+                        <th class="sortable">Account type <span style="font-size: 10px;">↑</span></th>
+                        <th>Detail type</th>
+                        <th style="text-align: right;">QuickBooks b...</th>
+                        <th style="text-align: right;">Bank balan...</th>
+                        <th style="text-align: right; width: 120px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- BANK -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Cash</td>
+                        <td>Bank <span class="badge badge-bal">BAL</span></td>
+                        <td>Cash on hand</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#" onclick="showToast('Routing to Bank Transactions page...')">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Link account</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- A/R -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Accounts receivable</td>
+                        <td>Accounts receivable (A/R) <span class="badge badge-bal">BAL</span></td>
+                        <td>Accounts Receivable (A/R)</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Allowance for bad debts</td>
+                        <td>Accounts receivable (A/R) <span class="badge badge-bal">BAL</span></td>
+                        <td>Accounts Receivable (A/R)</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Accounts Receivable (A/R)</td>
+                        <td>Accounts receivable (A/R) <span class="badge badge-bal">BAL</span></td>
+                        <td>Accounts Receivable (A/R)</td>
+                        <td style="text-align: right;">$5.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- OTHER CURRENT ASSETS -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Inventory</td>
+                        <td>Other Current Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Inventory</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Inventory Asset</td>
+                        <td>Other Current Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Inventory</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Loans to shareholders</td>
+                        <td>Other Current Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Loans to Stockholders</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Prepaid expenses</td>
+                        <td>Other Current Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Prepaid Expenses</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Tax-exempt securities</td>
+                        <td>Other Current Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Investment - Tax-Exempt Securities</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Uncategorized Asset</td>
+                        <td>Other Current Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Other Current Assets</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Undeposited Funds</td>
+                        <td>Other Current Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Undeposited Funds</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- FIXED ASSETS -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Buildings</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Buildings</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Accumulated depreciation - buildings</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Accumulated Depreciation</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Equipment</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Machinery & Equipment</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Accumulated depreciation - equipment</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Accumulated Depreciation</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Furniture & fixtures</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Furniture & Fixtures</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Accumulated depreciation - furniture & fixtures</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Accumulated Depreciation</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Land</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Land</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Vehicles</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Vehicles</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Accumulated depreciation - vehicles</td>
+                        <td>Fixed Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Accumulated Depreciation</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- OTHER ASSETS -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Other intangible assets</td>
+                        <td>Other Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Intangible Assets</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Accumulated amortization</td>
+                        <td>Other Assets <span class="badge badge-bal">BAL</span></td>
+                        <td>Accumulated Amortization of Other Assets</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- LIABILITIES -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Accounts payable</td>
+                        <td>Accounts payable (A/P) <span class="badge badge-bal">BAL</span></td>
+                        <td>Accounts Payable (A/P)</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Customer prepayments</td>
+                        <td>Other Current Liabilities <span class="badge badge-bal">BAL</span></td>
+                        <td>Other Current Liabilities</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Lines of credit</td>
+                        <td>Other Current Liabilities <span class="badge badge-bal">BAL</span></td>
+                        <td>Line of Credit</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Payroll liabilities</td>
+                        <td>Other Current Liabilities <span class="badge badge-bal">BAL</span></td>
+                        <td>Payroll Tax Payable</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Sales tax payable</td>
+                        <td>Other Current Liabilities <span class="badge badge-bal">BAL</span></td>
+                        <td>Sales Tax Payable</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Short-term business loans</td>
+                        <td>Other Current Liabilities <span class="badge badge-bal">BAL</span></td>
+                        <td>Loan Payable</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Loans from shareholders</td>
+                        <td>Long Term Liabilities <span class="badge badge-bal">BAL</span></td>
+                        <td>Other Long Term Liabilities</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Long-term business loans</td>
+                        <td>Long Term Liabilities <span class="badge badge-bal">BAL</span></td>
+                        <td>Notes Payable</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- EQUITY -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Accumulated adjustments</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Accumulated Adjustment</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Additional paid in capital</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Paid-In Capital or Surplus</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Common stock</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Common Stock</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Opening balance equity</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Opening Balance Equity</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Retained Earnings</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Retained Earnings</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Shareholder contributions</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Partner Contributions</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Shareholder distributions</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Partner Distributions</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Treasury stock</td>
+                        <td>Equity <span class="badge badge-bal">BAL</span></td>
+                        <td>Treasury Stock</td>
+                        <td style="text-align: right;">$0.00</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    View register <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- INCOME -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Billable Expense Income</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Service/Fee Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Consulting revenue</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Service/Fee Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Refunds & discounts to customers</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Discounts/Refunds Given</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Project revenue</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Service/Fee Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Refunds & discounts to customers</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Discounts/Refunds Given</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Retainer revenue</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Service/Fee Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Refunds & discounts to customers</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Discounts/Refunds Given</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Sales of Product Income</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Sales of Product Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Services</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Service/Fee Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Uncategorized Income</td>
+                        <td>Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Service/Fee Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- COGS -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Client reimbursable costs</td>
+                        <td>Cost of Goods Sold <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Costs of Services - COS</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Contract labor – cost of sales</td>
+                        <td>Cost of Goods Sold <span class="badge badge-pl">P&L</span></td>
+                        <td>Cost of labor - COS</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Cost of Goods Sold</td>
+                        <td>Cost of Goods Sold <span class="badge badge-pl">P&L</span></td>
+                        <td>Supplies & Materials - COGS</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Direct consulting labor</td>
+                        <td>Cost of Goods Sold <span class="badge badge-pl">P&L</span></td>
+                        <td>Cost of labor - COS</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Other direct project costs</td>
+                        <td>Cost of Goods Sold <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Costs of Services - COS</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Research and data costs</td>
+                        <td>Cost of Goods Sold <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Costs of Services - COS</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- EXPENSES -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Advertising & marketing</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Advertising/Promotional</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Amortization expense</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Amortization expense</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Bad debt expense</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Bad Debts</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Building & land rent</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Rent or Lease of Buildings</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Commissions & fees</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Commissions & fees</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Contract labor</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Cost of Labor</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Contributions to charities</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Charitable Contributions</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Depreciation expense</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Business Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Employee benefits</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Payroll Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Entertainment</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Entertainment</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Equipment rental</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Equipment Rental</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Insurance</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Insurance</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Legal & professional services</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Legal & Professional Fees</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Meals</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Entertainment Meals</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Client & travel meals (50% deductible)</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Travel Meals</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Office & convenience meals (non-deductible)</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Entertainment Meals</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Promotional & social meals (100% deductible)</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Promotional Meals</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Merchant account fees</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Office/General Administrative Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Office expenses</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Office/General Administrative Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Other operating expenses</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Business Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Deductible</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Business Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Non-deductible</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Business Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Payroll expenses</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Payroll Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Officers' salaries</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Payroll Wage Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Taxes</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Payroll Tax Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td class="indent">Wages</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Payroll Wage Expenses</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Repairs & maintenance</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Repair & Maintenance</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Supplies</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Supplies & Materials</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Taxes & licenses (non-payroll)</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Taxes Paid</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Travel</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Travel</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Uncategorized Expense</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Miscellaneous Service Cost</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Utilities</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Utilities</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Vehicle expenses</td>
+                        <td>Expenses <span class="badge badge-pl">P&L</span></td>
+                        <td>Auto</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- OTHER INCOME / EXPENSE -->
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Gain (loss) on sales of assets</td>
+                        <td>Other Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Miscellaneous Income</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Interest income</td>
+                        <td>Other Income <span class="badge badge-pl">P&L</span></td>
+                        <td>Interest Earned</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Interest expense</td>
+                        <td>Other Expense <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Miscellaneous Expense</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>Reconciliation Discrepancies</td>
+                        <td>Other Expense <span class="badge badge-pl">P&L</span></td>
+                        <td>Other Miscellaneous Expense</td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;"></td>
+                        <td style="text-align: right;">
+                            <div class="action-btn-container">
+                                <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                    Run report <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                </button>
+                                <div class="action-dropdown">
+                                    <a href="#">Edit</a>
+                                    <a href="#">Run report</a>
+                                    <a href="#">Reconcile</a>
+                                    <a href="#" onclick="openAccountDrawer(true)">Create subaccount</a>
+                                    <a href="#">Make inactive (won't reduce usage)</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div class="pagination-footer">
+            <span class="disabled">‹ Previous</span>
+            <span>1 - 75</span>
+            <span>Next ›</span>
+        </div>
+
+    </div>
+
+    <!-- =========================================
+         RIGHT DRAWER (NEW ACCOUNT)
+         ========================================= -->
+    <div class="right-drawer" id="accountDrawer">
+        <div class="drawer-header">
+            <h2 id="drawerTitle">New account</h2>
+            <button class="close-btn" onclick="closeAccountDrawer()">&times;</button>
+        </div>
+        
+        <div class="drawer-body">
+            <div class="form-group">
+                <label>Account name*</label>
+                <input type="text" id="accountName">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Account type* <span class="help-icon">?</span></label>
+                    <select id="accountType">
+                        <option>Select account type</option>
+                        <option>Bank</option>
+                        <option>Accounts receivable (A/R)</option>
+                        <option>Other Current Assets</option>
+                        <option>Fixed Assets</option>
+                        <option>Other Assets</option>
+                        <option>Accounts payable (A/P)</option>
+                        <option>Other Current Liabilities</option>
+                        <option>Long Term Liabilities</option>
+                        <option>Equity</option>
+                        <option>Income</option>
+                        <option>Cost of Goods Sold</option>
+                        <option>Expenses</option>
+                        <option>Other Income</option>
+                        <option>Other Expense</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Detail type*</label>
+                    <select id="detailType" disabled>
+                        <option>Select detail type</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="checkbox-wrapper">
+                <!-- CHECKBOX IS UNCHECKED BY DEFAULT -->
+                <input type="checkbox" id="subaccountCheck">
+                <label for="subaccountCheck">Make this a subaccount</label>
+            </div>
+
+            <!-- Parent Account Field (Hidden by default) -->
+            <div class="form-group" id="parentAccountGroup" style="display: none;">
+                <label>Parent account *</label>
+                <select>
+                    <option>Select...</option>
+                    <option>Cash</option>
+                    <option>Accounts receivable</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Description</label>
+                <input type="text">
+            </div>
+
+            <div class="lock-account-row">
+                <span class="lock-account-link">Lock account</span>
+                <div class="lock-buttons">
+                    <!-- Open Lock Icon -->
+                    <button class="lock-btn" title="Unlock">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg>
+                    </button>
+                    <!-- Closed Lock Icon -->
+                    <button class="lock-btn" title="Lock">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="drawer-footer">
+            <a href="#" class="video-tutorials">
+                <!-- Play Icon -->
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="#0056b3"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="#0056b3" stroke="none"></polygon></svg>
+                Video tutorials
+            </a>
+            
+            <div class="drawer-footer-right">
+                <button class="btn-cancel" onclick="closeAccountDrawer()">Cancel</button>
+                <div class="btn-save-group">
+                    <button class="btn-save" onclick="saveAccount()">Save</button>
+                    <button class="btn-save-dropdown">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#fff"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // --- Dropdown Logic ---
+        function toggleDropdown(dropdownId, event) {
+            if(event) event.stopPropagation();
+            
+            document.querySelectorAll('.dropdown-menu').forEach(d => {
+                if(d.id !== dropdownId) d.classList.remove('open');
+            });
+
+            const dropdown = document.getElementById(dropdownId);
+            if(dropdown) dropdown.classList.toggle('open');
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.header-actions')) {
+                document.querySelectorAll('.header-actions .dropdown-menu').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        // --- Action Table Dropdown Logic ---
+        function toggleActionDropdown(event) {
+            event.stopPropagation();
+            const dropdown = event.currentTarget.nextElementSibling;
+            
+            document.querySelectorAll('.action-dropdown').forEach(d => {
+                if(d !== dropdown) d.classList.remove('open');
+            });
+            
+            dropdown.classList.toggle('open');
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.action-btn-container')) {
+                document.querySelectorAll('.action-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        // --- Right Drawer (New Account) Logic ---
+        function openAccountDrawer(isSubaccount) {
+            const drawer = document.getElementById('accountDrawer');
+            const title = document.getElementById('drawerTitle');
+            const subaccountCheck = document.getElementById('subaccountCheck');
+            const parentAccountGroup = document.getElementById('parentAccountGroup');
+            
+            // Reset form
+            document.getElementById('accountName').value = '';
+            document.getElementById('accountType').value = 'Select account type';
+            document.getElementById('detailType').value = 'Select detail type';
+            document.getElementById('detailType').disabled = true;
+            
+            if (isSubaccount) {
+                title.textContent = 'Create subaccount';
+                subaccountCheck.checked = true;
+                parentAccountGroup.style.display = 'flex';
+            } else {
+                title.textContent = 'New account';
+                subaccountCheck.checked = false; // Force unchecked for new accounts
+                parentAccountGroup.style.display = 'none'; // Hide it
+            }
+            
+            drawer.classList.add('open');
+        }
+
+        function closeAccountDrawer() {
+            document.getElementById('accountDrawer').classList.remove('open');
+        }
+
+        function saveAccount() {
+            const name = document.getElementById('accountName').value || 'Unnamed Account';
+            showToast(`Account "${name}" saved successfully.`);
+            closeAccountDrawer();
+        }
+
+        // --- Toast Notification Logic ---
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>ℹ️</span> ${message}`;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Toggle Subaccount fields inside drawer
+        document.getElementById('subaccountCheck').addEventListener('change', function(e) {
+            const parentGroup = document.getElementById('parentAccountGroup');
+            if(e.target.checked) {
+                parentGroup.style.display = 'flex';
+            } else {
+                parentGroup.style.display = 'none';
+            }
+        });
+
+        // Enable Detail Type when Account Type is selected
+        document.getElementById('accountType').addEventListener('change', function(e) {
+            const detailType = document.getElementById('detailType');
+            if (e.target.value !== 'Select account type') {
+                detailType.disabled = false;
+            } else {
+                detailType.disabled = true;
+                detailType.value = 'Select detail type';
+            }
+        });
+    </script>
+</body>
+</html>

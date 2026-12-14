@@ -23,9 +23,11 @@ import {
   Check,
   ShieldCheck,
   AlertCircle,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useWorkspace } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 interface ExpenseLine {
   id: string;
@@ -114,6 +116,7 @@ export default function ExpenseForm() {
   const [recurringCadence, setRecurringCadence] = useState('Monthly');
   const [saveMenuOpen, setSaveMenuOpen] = useState(false);
   const [printLinePreview, setPrintLinePreview] = useState<ExpenseLine | null>(null);
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   const currentAccountBalance = useMemo(() => {
     if (paymentAccount === 'Cash') return metrics.cashAccountBalance;
@@ -838,14 +841,24 @@ export default function ExpenseForm() {
             Cancel
           </button>
 
-          <button
-            type="button"
-            onClick={() => setRecurringOpen(true)}
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-800 hover:underline whitespace-nowrap"
-          >
-            <Repeat className="h-3.5 w-3.5 text-neutral-500" />
-            <span>Make recurring</span>
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setRecurringOpen(true)}
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-800 hover:underline whitespace-nowrap"
+            >
+              <Repeat className="h-3.5 w-3.5 text-neutral-500" />
+              <span>Make recurring</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLayoutCustomizeOpen(true)}
+              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-800 hover:underline whitespace-nowrap"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+              <span>Customize</span>
+            </button>
+          </div>
 
           <div className="relative flex items-center gap-2">
             <button
@@ -1285,6 +1298,24 @@ export default function ExpenseForm() {
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Expense"
+        docNumber={refNo || 'EXP'}
+        recipientName={payee || 'Payee'}
+        docDate={paymentDate}
+        lines={lines.map((l) => ({
+          title: l.category || 'Expense',
+          description: l.description,
+          qty: 1,
+          rate: Number(l.amount) || 0,
+          amount: Number(l.amount) || 0,
+        }))}
+        subtotal={totalAmount}
+        total={totalAmount}
+      />
     </div>
   );
 }

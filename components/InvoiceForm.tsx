@@ -21,9 +21,11 @@ import {
   Mail,
   Send,
   AlertCircle,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useWorkspace } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 type InvoiceViewMode = 'edit' | 'email' | 'pdf';
 
@@ -184,6 +186,7 @@ export default function InvoiceForm() {
   const [sendSubject, setSendSubject] = useState('');
   const [sendMessage, setSendMessage] = useState('');
   const [feedbackText, setFeedbackText] = useState('');
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   // Manage toggles
   const [showStatementMemoField, setShowStatementMemoField] = useState(true);
@@ -1350,15 +1353,25 @@ export default function InvoiceForm() {
             </div>
           </div>
 
-          {/* Center: Working Print or download */}
-          <button
-            type="button"
-            onClick={() => setPrintDownloadOpen(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-100 whitespace-nowrap"
-          >
-            <Printer className="h-3.5 w-3.5 text-neutral-500" />
-            <span>Print or download</span>
-          </button>
+          {/* Center: Working Print or download + Customize */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPrintDownloadOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-100 whitespace-nowrap"
+            >
+              <Printer className="h-3.5 w-3.5 text-neutral-500" />
+              <span>Print or download</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLayoutCustomizeOpen(true)}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-100 whitespace-nowrap"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+              <span>Customize</span>
+            </button>
+          </div>
 
           {/* Right: Save & Save and send */}
           <div className="relative flex items-center gap-2">
@@ -1870,6 +1883,26 @@ export default function InvoiceForm() {
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Invoice"
+        docNumber={invoiceNo}
+        recipientName={selectedCustomer?.name || 'Customer'}
+        docDate={invoiceDate}
+        dueDate={dueDate}
+        terms={terms}
+        lines={lines.map((l) => ({
+          title: l.product || 'Line item',
+          description: l.description,
+          qty: Number(l.qty) || 1,
+          rate: Number(l.rate) || 0,
+          amount: computeLineAmount(l),
+        }))}
+        subtotal={subtotal}
+        total={invoiceTotal}
+      />
     </div>
   );
 }

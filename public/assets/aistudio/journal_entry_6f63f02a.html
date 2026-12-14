@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal Entry</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Top Navigation */
+        .top-nav {
+            height: 56px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .nav-left { font-weight: 500; display: flex; align-items: center; gap: 12px; }
+        .nav-left svg { width: 20px; height: 20px; stroke: #111; fill: none; }
+        .nav-left h1 { font-size: 20px; font-weight: 500; color: #111; }
+        .nav-right { display: flex; align-items: center; gap: 20px; color: #555; }
+        .nav-right .nav-link { cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 13px; }
+        .nav-right .nav-link:hover { color: #111; }
+        .nav-right .icon-btn { cursor: pointer; font-size: 16px; background: none; border: none; color: #555; }
+        .nav-right .icon-btn:hover { color: #111; }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            background: #ffffff;
+        }
+
+        /* Top Form Section */
+        .form-header-row {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 24px;
+            align-items: flex-end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-size: 12px;
+            color: #555;
+        }
+        .form-group input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background: #fff;
+        }
+        .form-group input:focus { border-color: #0d472b; }
+        .w-date { width: 180px; }
+        .w-journal { width: 860px; }
+
+        /* Table Area */
+        .table-container {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        
+        .table-toolbar {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 8px 16px;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .table-toolbar span { cursor: pointer; color: #555; font-size: 16px; }
+
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #fafafa;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+        td {
+            padding: 8px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        td input { 
+            width: 100%; 
+            border: none; 
+            background: transparent; 
+            padding: 4px 0; 
+            outline: none; 
+            font-family: inherit; 
+            font-size: 13px; 
+        }
+        td input:focus { box-shadow: 0 1px 0 #0d472b; }
+        
+        .line-num { width: 40px; text-align: center; color: #555; font-size: 12px; }
+        .drag-handle { width: 24px; text-align: center; color: #999; cursor: grab; }
+        .amount-cell { text-align: right; }
+        .row-actions { display: flex; gap: 8px; justify-content: flex-end; color: #555; }
+        .row-actions span { cursor: pointer; }
+
+        /* Totals Row */
+        .total-row td {
+            font-weight: 500;
+            border-top: 1px solid #e0e0e0;
+            background: #fafafa;
+            padding: 12px 16px;
+        }
+        .total-row td.label { text-align: right; padding-right: 24px; }
+        .total-row td.amount { text-align: right; width: 140px; }
+
+        /* Table Footer */
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: #fff;
+            border-top: 1px solid #e0e0e0;
+        }
+        .table-footer .left-actions { display: flex; gap: 8px; }
+        .btn-outline {
+            background-color: #fff;
+            color: #111;
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-outline:hover { border-color: #888; }
+
+        /* Bottom Section */
+        .bottom-fields {
+            display: flex;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+        .bottom-fields .form-group { flex: 1; max-width: 400px; }
+        .attachment-box {
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            width: 100%;
+            min-height: 90px;
+            justify-content: center;
+        }
+        .attachment-box .link { color: #0056b3; cursor: pointer; font-size: 12px; }
+
+        .privacy-link {
+            text-align: center;
+            font-size: 12px;
+            color: #0056b3;
+            margin: 24px 0;
+        }
+        .privacy-link:hover { text-decoration: underline; }
+
+        /* Footer Bar */
+        .footer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 32px;
+            background: #fff;
+            border-top: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+        .footer-left { display: flex; align-items: center; gap: 16px; }
+        .footer-center { font-size: 13px; color: #555; cursor: pointer; }
+        .footer-right { display: flex; align-items: center; gap: 12px; }
+
+        .btn-primary {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary:hover { background-color: #082d1b; }
+        .btn-primary-group { display: flex; }
+        .btn-primary-group .btn-primary:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; }
+        .btn-primary-group .btn-primary:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; padding: 8px 10px; }
+
+        /* Columns Popover (Optional) */
+        .columns-popover {
+            position: absolute;
+            top: 50px;
+            right: 16px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 180px;
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+        }
+        .columns-popover.open { display: flex; }
+        .col-item { display: flex; align-items: center; gap: 8px; padding: 6px 16px; font-size: 12px; cursor: pointer; color: #111; }
+        .col-item input { width: 14px; height: 14px; accent-color: #0d472b; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <h1>Journal Entry #1</h1>
+        </div>
+        <div class="nav-right">
+            <span class="nav-link"><span>💬</span> Feedback</span>
+            <button class="icon-btn">⚙️</button>
+            <button class="icon-btn">?</button>
+            <button class="icon-btn">✕</button>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        
+        <!-- Top Form Header -->
+        <div class="form-header-row">
+            <div class="form-group w-date">
+                <label>Journal date</label>
+                <input type="text" value="12/14/2024">
+            </div>
+            <div class="form-group w-journal">
+                <label>Journal no.</label>
+                <input type="text" value="1">
+            </div>
+        </div>
+
+        <!-- Table Area -->
+        <div class="table-container">
+            <div class="table-toolbar">
+                <span>⚙</span>
+            </div>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:24px;"></th>
+                        <th style="width:40px;"></th>
+                        <th>ACCOUNT</th>
+                        <th style="width:140px; text-align:right;">DEBITS</th>
+                        <th style="width:140px; text-align:right;">CREDITS</th>
+                        <th style="width:200px;">DESCRIPTION</th>
+                        <th style="width:200px;">NAME</th>
+                        <th style="width:60px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Row 1 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">1</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 2 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">2</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 3 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">3</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 4 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">4</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 5 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">5</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 6 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">6</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 7 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">7</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 8 -->
+                    <tr>
+                        <td class="drag-handle">⣿</td>
+                        <td class="line-num">8</td>
+                        <td><input type="text"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td class="amount-cell"><input type="text" style="text-align:right;"></td>
+                        <td><input type="text"></td>
+                        <td><input type="text"></td>
+                        <td>
+                            <div class="row-actions">
+                                <span>📄</span>
+                                <span>🗑</span>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Total Row -->
+                    <tr class="total-row">
+                        <td colspan="3" class="label">Total</td>
+                        <td class="amount">$0.00</td>
+                        <td class="amount">$0.00</td>
+                        <td colspan="3"></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="table-footer">
+                <div class="left-actions">
+                    <button class="btn-outline">Add lines</button>
+                    <button class="btn-outline">Clear all lines</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Section -->
+        <div class="bottom-fields">
+            <div class="form-group">
+                <label>Memo</label>
+                <textarea style="min-height:100px; border:1px solid #ccc; border-radius:4px; padding:8px 12px; font-family:inherit; font-size:13px; outline:none; resize:vertical;" placeholder=""></textarea>
+            </div>
+            <div class="form-group">
+                <label>Attachments</label>
+                <div class="attachment-box">
+                    <span class="link">Add attachment</span>
+                    <span style="font-size:11px; color:#555;">Max file size: 20 MB</span>
+                    <span class="link">Show existing</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Link -->
+        <div class="privacy-link">Privacy</div>
+        
+    </div>
+
+    <!-- Footer Bar -->
+    <div class="footer-bar">
+        <div class="footer-left">
+            <button class="btn-outline" style="border:none; color:#0056b3; font-weight:500;">Cancel</button>
+        </div>
+        <div class="footer-center">
+            <span>Make recurring</span>
+        </div>
+        <div class="footer-right">
+            <button class="btn-outline">Save</button>
+            <div class="btn-primary-group">
+                <button class="btn-primary">Save and new</button>
+                <button class="btn-primary">▼</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

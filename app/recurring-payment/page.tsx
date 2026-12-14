@@ -77,8 +77,6 @@ function RecurringPaymentContent() {
           setActionsPanelOpen(true);
         } else if (actionId === 'customize-nav') {
           router.push('/');
-        } else if (actionId === 'bank-registers' || actionId === 'bank-accounts-nav') {
-          setDetailType('registers');
         } else if (actionId === 'profit-loss') {
           setDetailType('profit-loss');
         } else if (actionId === 'cash-flow') {

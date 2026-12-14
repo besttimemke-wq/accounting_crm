@@ -66,8 +66,6 @@ function RecordPaymentPageContent() {
           router.push('/');
         } else if (actionId === 'create-actions-nav') {
           setActionsPanelOpen(true);
-        } else if (actionId === 'bank-registers' || actionId === 'bank-accounts-nav') {
-          setDetailType('registers');
         } else if (actionId === 'profit-loss') {
           setDetailType('profit-loss');
         } else if (actionId === 'cash-flow') {

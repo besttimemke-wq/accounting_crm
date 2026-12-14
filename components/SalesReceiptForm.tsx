@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useWorkspace } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 interface CustomerOption {
   id: string;
@@ -139,6 +140,7 @@ export default function SalesReceiptForm() {
   const [helpOpen, setHelpOpen] = useState(false);
   const [recordMenuOpen, setRecordMenuOpen] = useState(false);
   const [feedbackText, setFeedbackText] = useState('');
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   // Customize form visibility flags
   const [showRefField, setShowRefField] = useState(true);
@@ -985,7 +987,7 @@ export default function SalesReceiptForm() {
             </button>
             <button
               type="button"
-              onClick={() => setCustomizeOpen(true)}
+              onClick={() => setLayoutCustomizeOpen(true)}
               className="inline-flex items-center gap-1.5 hover:text-neutral-950 hover:underline whitespace-nowrap"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
@@ -1313,6 +1315,24 @@ export default function SalesReceiptForm() {
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Sales Receipt"
+        docNumber={receiptNo}
+        recipientName={selectedCustomerName}
+        docDate={receiptDate}
+        lines={lines.map((l) => ({
+          title: l.product || 'Item',
+          description: l.description,
+          qty: Number(l.qty) || 1,
+          rate: Number(l.rate) || 0,
+          amount: computeLineAmount(l),
+        }))}
+        subtotal={subtotal}
+        total={total}
+      />
     </div>
   );
 }

@@ -180,7 +180,7 @@ export default function NavigationFlyout({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.985, y: 8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex h-[92vh] w-full max-w-[1380px] flex-col overflow-hidden rounded-xl border border-neutral-200 bg-neutral-50 shadow-2xl"
+            className="relative z-10 flex h-[92vh] w-full max-w-[1380px] flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl"
           >
             {/* Flyout Top Header */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 py-3.5 sm:px-6">
@@ -276,9 +276,9 @@ export default function NavigationFlyout({
               </div>
 
               <div className="hidden lg:flex items-center gap-2 text-[11.5px] text-neutral-500 tabular-nums whitespace-nowrap">
-                <span>9 modules</span>
+                <span>{FLYOUT_MODULES.length} modules</span>
                 <span aria-hidden="true">·</span>
-                <span>108 workspace routes</span>
+                <span>All workspace routes</span>
               </div>
             </div>
 

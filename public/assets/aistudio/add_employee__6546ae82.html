@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Utility Classes */
+        .hidden { display: none !important; }
+
+        /* Views */
+        .view-container { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+        .view-container.active { display: flex; }
+
+        /* Top Nav */
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .nav-left { font-weight: 500; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .nav-left svg { width: 20px; height: 20px; stroke: #111; fill: none; }
+        .nav-left h1 { font-size: 20px; font-weight: 400; }
+        .nav-right { display: flex; align-items: center; gap: 16px; color: #555; }
+        .nav-right .icon-btn { cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: none; border: none; color: #555; }
+        .nav-right .icon-btn:hover { background: #f0f0f0; }
+        .nav-right .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            background: #ffffff;
+        }
+
+        /* ---------- LANDING VIEW ---------- */
+        .landing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        .landing-header h1 { font-size: 28px; font-weight: 400; }
+        
+        .promo-banner {
+            background: #f4f5f7;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 32px;
+            position: relative;
+        }
+        .promo-img { width: 120px; height: 80px; background: #fff; border: 1px solid #ccc; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #777; }
+        .promo-text h2 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+        .promo-text p { font-size: 13px; color: #555; margin-bottom: 16px; }
+        .btn-promo { background: #0d472b; color: #fff; border: none; padding: 8px 16px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; }
+
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .controls-left { display: flex; gap: 16px; align-items: center; }
+        .search-input-wrap {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 12px;
+            background: #fff;
+            width: 240px;
+        }
+        .search-input-wrap input { border: none; outline: none; width: 100%; margin-left: 8px; font-family: inherit; font-size: 13px; }
+        .filter-select { border: 1px solid #ccc; border-radius: 4px; padding: 6px 12px; font-family: inherit; font-size: 13px; background: #fff; cursor: pointer; }
+        
+        .controls-right { display: flex; gap: 16px; align-items: center; }
+        .btn-outline { background: #fff; border: 1px solid #ccc; color: #111; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .btn-outline:hover { border-color: #888; }
+        
+        .table-container { border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 11px; font-weight: 600; color: #555; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+        td { padding: 12px 16px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; }
+        tr:hover td { background-color: #fafafa; cursor: pointer; }
+        
+        .avatar-sm { width: 32px; height: 32px; background: #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #555; font-weight: 500; }
+        .user-cell { display: flex; align-items: center; gap: 12px; }
+        .user-name { font-weight: 500; }
+        .user-role { font-size: 11px; color: #777; }
+        
+        .row-actions-dots { color: #555; cursor: pointer; text-align: right; font-size: 18px; }
+
+        /* ---------- PROFILE VIEW ---------- */
+        .profile-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .profile-left { display: flex; align-items: center; gap: 16px; }
+        .avatar-lg { width: 48px; height: 48px; background: #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #555; font-weight: 500; }
+        .profile-title { display: flex; align-items: center; gap: 12px; }
+        .profile-title h1 { font-size: 24px; font-weight: 500; }
+        .status-badge { background: #e8f5e9; color: #1b5e20; padding: 2px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+        .profile-actions { display: flex; align-items: center; gap: 16px; font-size: 13px; color: #555; }
+        
+        .back-link { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #111; margin-bottom: 16px; cursor: pointer; font-weight: 500; }
+        .back-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+        .profile-tabs { display: flex; gap: 32px; border-bottom: 1px solid #e0e0e0; margin-bottom: 24px; }
+        .profile-tab { padding: 12px 0; font-size: 13px; font-weight: 500; color: #555; cursor: pointer; border-bottom: 2px solid transparent; display: flex; align-items: center; gap: 6px; }
+        .profile-tab.active { color: #111; border-bottom-color: #111; }
+        .profile-tab:hover:not(.active) { color: #111; }
+
+        /* Profile Grid */
+        .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .profile-card { border: 1px solid #e0e0e0; border-radius: 8px; padding: 24px; background: #fff; min-height: 200px; display: flex; flex-direction: column; position: relative; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .card-header h3 { font-size: 16px; font-weight: 500; }
+        .edit-btn { background: none; border: none; cursor: pointer; color: #555; padding: 4px; border-radius: 4px; }
+        .edit-btn:hover { background: #f0f0f0; }
+
+        .data-row { display: flex; margin-bottom: 16px; }
+        .data-col { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+        .data-label { font-size: 11px; color: #555; }
+        .data-value { font-size: 13px; color: #111; font-weight: 500; }
+        .data-value.empty { color: #999; font-weight: 400; }
+
+        .empty-state-card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; flex: 1; color: #555; gap: 12px; }
+        .empty-icon { width: 40px; height: 40px; background: #f4f5f7; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #777; font-size: 18px; }
+
+        /* Background Check Card */
+        .bg-check-card { background: #fafafa; grid-column: span 1; }
+        .bg-check-card .card-header { margin-bottom: 12px; }
+        .bg-check-text { font-size: 13px; color: #555; margin-bottom: 16px; }
+        .powered-by { font-size: 11px; color: #777; margin-top: auto; display: flex; align-items: center; gap: 4px; }
+        .powered-by strong { color: #111; }
+
+        /* ---------- CUSTOMIZE PANEL ---------- */
+        .customize-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 340px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.2s ease-in-out;
+            border-left: 1px solid #e0e0e0;
+        }
+        .customize-panel.open { transform: translateX(0); }
+        .customize-header { padding: 16px 24px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
+        .customize-header h2 { font-size: 16px; font-weight: 400; }
+        .customize-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #555; }
+        .customize-body { padding: 0; flex: 1; overflow-y: auto; }
+        
+        .acc-section { border-bottom: 1px solid #e0e0e0; }
+        .acc-header { padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 13px; font-weight: 500; }
+        .acc-header:hover { background: #fafafa; }
+        .acc-content { padding: 0 24px 16px 24px; display: none; }
+        .acc-section.open .acc-content { display: block; }
+        .acc-section.open .acc-header svg { transform: rotate(90deg); }
+        
+        .checkbox-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 13px; cursor: pointer; }
+        .checkbox-row input { width: 16px; height: 16px; accent-color: #0d472b; }
+
+        /* ---------- ADD EMPLOYEE MODAL ---------- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-content {
+            background: #fff;
+            border-radius: 8px;
+            width: 500px;
+            padding: 32px;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .modal-close { position: absolute; top: 16px; right: 16px; cursor: pointer; font-size: 20px; color: #555; background: none; border: none; }
+        .modal-content h2 { font-size: 20px; font-weight: 500; margin-bottom: 24px; }
+        
+        .modal-form-row { display: flex; gap: 16px; margin-bottom: 16px; }
+        .modal-form-group { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+        .modal-form-group label { font-size: 11px; color: #555; }
+        .modal-form-group input { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 13px; }
+        .modal-form-group input:focus { border-color: #0d472b; outline: none; }
+        
+        .modal-footer { margin-top: 24px; display: flex; justify-content: center; }
+        .modal-footer .btn-primary { padding: 10px 24px; }
+
+        .btn-primary { background-color: #0d472b; color: #fff; border: 1px solid #0d472b; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; }
+        .btn-primary:hover { background-color: #082d1b; }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         LANDING VIEW
+         ========================================= -->
+    <div id="landingView" class="view-container active">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <h1>Employees</h1>
+            </div>
+            <div class="nav-right">
+                <span style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    Give feedback
+                </span>
+            </div>
+        </nav>
+
+        <div class="main-layout">
+            
+            <!-- Promo Banner -->
+            <div class="promo-banner">
+                <div class="promo-img">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                </div>
+                <div class="promo-text">
+                    <h2>Pay and manage your team with Workforce</h2>
+                    <p>Run payroll, track time, and handle HR for the employees you add. Intuit Intelligence handles the routine work.</p>
+                    <button class="btn-promo">Explore Workforce plans</button>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls-bar">
+                <div class="controls-left">
+                    <div class="search-input-wrap">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search by name">
+                    </div>
+                    <select class="filter-select">
+                        <option>Active (1)</option>
+                        <option>All</option>
+                    </select>
+                </div>
+                <div class="controls-right">
+                    <button class="btn-outline" onclick="openModal()">Add employee</button>
+                    <button class="btn-outline" onclick="toggleCustomize()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                        Customize
+                    </button>
+                </div>
+            </div>
+            
+            <p style="font-size:12px; color:#555; margin-bottom:16px;">Showing 1 of 1 employee | <a href="#">Show all employees</a></p>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email address</th>
+                            <th>Phone number</th>
+                            <th>Status</th>
+                            <th style="text-align:right;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="switchView('profileView')">
+                            <td>
+                                <div class="user-cell">
+                                    <div class="avatar-sm">S</div>
+                                    <div>
+                                        <div class="user-name">Brannon, Sunny</div>
+                                        <div class="user-role">-</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>Active</td>
+                            <td style="text-align:right;"><span class="row-actions-dots">⋮</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align:right; margin-top:16px; font-size:12px; color:#555;">
+                1-1 of 1 items &nbsp;&nbsp; Page 1 of 1
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================================
+         PROFILE VIEW
+         ========================================= -->
+    <div id="profileView" class="view-container">
+        <nav class="top-nav">
+            <div class="nav-left" onclick="switchView('landingView')" style="cursor:pointer;">
+                <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <h1 style="font-size: 14px; font-weight: 400; color: #555;">Employee list</h1>
+            </div>
+            <div class="nav-right">
+                <span style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    Give feedback
+                </span>
+            </div>
+        </nav>
+
+        <div class="main-layout">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-left">
+                    <div class="avatar-lg">S</div>
+                    <div class="profile-title">
+                        <h1>Sunny Brannon (Sunny)</h1>
+                        <span class="status-badge">Active</span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <span style="cursor:pointer;">✎ Notes</span>
+                    <span style="cursor:pointer; font-size:18px;">⋮</span>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="profile-tabs">
+                <div class="profile-tab" onclick="switchProfileTab('personalTab', this)">Personal</div>
+                <div class="profile-tab active" onclick="switchProfileTab('jobPayTab', this)">Job & pay</div>
+                <div class="profile-tab" onclick="switchProfileTab('timeOffTab', this)">Time off ▾</div>
+                <div class="profile-tab" onclick="switchProfileTab('performanceTab', this)">Performance ▾</div>
+                <div class="profile-tab" onclick="switchProfileTab('documentsTab', this)">Documents ▾</div>
+            </div>
+
+            <!-- TAB: Job & pay (Default Active) -->
+            <div id="jobPayTab" class="profile-tab-content active">
+                <div class="profile-grid">
+                    <!-- Employment Details -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>Employment details</h3>
+                            <button class="edit-btn">✎</button>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-col">
+                                <span class="data-label">Hire date</span>
+                                <span class="data-value">10/01/2024</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-col">
+                                <span class="data-label">Employee ID</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                        </div>
+                        <div class="data-row" style="margin-bottom:0;">
+                            <div class="data-col">
+                                <span class="data-label">Name to print on checks</span>
+                                <span class="data-value">Sunny Brannon</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Details -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>Job details</h3>
+                            <button class="edit-btn">✎</button>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-col">
+                                <span class="data-label">Job title</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                            <div class="data-col">
+                                <span class="data-label">Employment status</span>
+                                <span class="data-value">Active</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-col">
+                                <span class="data-label">Manager</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                            <div class="data-col">
+                                <span class="data-label">Employment type</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                        </div>
+                        <div class="data-row" style="margin-bottom:0;">
+                            <div class="data-col">
+                                <span class="data-label">Department</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Background Check -->
+                    <div class="profile-card bg-check-card">
+                        <div class="card-header">
+                            <h3>Background check</h3>
+                            <button class="btn-outline" style="font-size:11px; padding: 4px 8px;">Sign up ↗</button>
+                        </div>
+                        <p class="bg-check-text">Sign up to run your first background check. Starts at $29.99. Checkr's terms apply.</p>
+                        <div class="powered-by">Powered by <strong>checkr</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: Personal (Hidden initially) -->
+            <div id="personalTab" class="profile-tab-content hidden">
+                <div class="profile-grid">
+                    <!-- Personal Info -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>Personal info</h3>
+                            <button class="edit-btn">✎</button>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-col">
+                                <span class="data-label">Title</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                            <div class="data-col">
+                                <span class="data-label">Gender</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-col">
+                                <span class="data-label">Name</span>
+                                <span class="data-value">Sunny Brannon</span>
+                            </div>
+                            <div class="data-col">
+                                <span class="data-label">Social Security number</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-col">
+                                <span class="data-label">Preferred first name</span>
+                                <span class="data-value">Sunny</span>
+                            </div>
+                        </div>
+                        <div class="data-row" style="margin-bottom:0;">
+                            <div class="data-col">
+                                <span class="data-label">Birthdate</span>
+                                <span class="data-value empty">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>Contact info</h3>
+                            <button class="btn-outline" style="font-size:11px; padding: 4px 8px;">Add</button>
+                        </div>
+                        <div class="empty-state-card">
+                            <div class="empty-icon">📞</div>
+                            <p>Add Sunny's contact info so you can reach out if you need to.</p>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3>Emergency contact</h3>
+                            <button class="btn-outline" style="font-size:11px; padding: 4px 8px;">Add</button>
+                        </div>
+                        <div class="empty-state-card">
+                            <div class="empty-icon">+</div>
+                            <p>Add someone to reach if there's an emergency, like a spouse, partner, or friend.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholders for other tabs -->
+            <div id="timeOffTab" class="profile-tab-content hidden"><h2>Time off</h2><p>No data available.</p></div>
+            <div id="performanceTab" class="profile-tab-content hidden"><h2>Performance</h2><p>No data available.</p></div>
+            <div id="documentsTab" class="profile-tab-content hidden"><h2>Documents</h2><p>No data available.</p></div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         CUSTOMIZE PANEL
+         ========================================= -->
+    <div class="customize-panel" id="customizePanel">
+        <div class="customize-header">
+            <h2>Customize</h2>
+            <button class="customize-close" onclick="toggleCustomize()">✕</button>
+        </div>
+        <div class="customize-body">
+            <div class="acc-section">
+                <div class="acc-header" onclick="toggleAccordion(this)">
+                    Rows
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.2s;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+                <div class="acc-content">
+                    <label class="checkbox-row"><input type="checkbox" checked> 10 rows per page</label>
+                    <label class="checkbox-row"><input type="checkbox"> 25 rows per page</label>
+                    <label class="checkbox-row"><input type="checkbox"> 50 rows per page</label>
+                </div>
+            </div>
+            <div class="acc-section">
+                <div class="acc-header" onclick="toggleAccordion(this)">
+                    Columns
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transition: transform 0.2s;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </div>
+                <div class="acc-content">
+                    <label class="checkbox-row"><input type="checkbox" checked> Name</label>
+                    <label class="checkbox-row"><input type="checkbox" checked> Email address</label>
+                    <label class="checkbox-row"><input type="checkbox" checked> Phone number</label>
+                    <label class="checkbox-row"><input type="checkbox" checked> Status</label>
+                    <label class="checkbox-row"><input type="checkbox"> Hire date</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         ADD EMPLOYEE MODAL
+         ========================================= -->
+    <div class="modal-overlay" id="addEmployeeModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2>Who's your new team member?</h2>
+            
+            <div class="modal-form-row">
+                <div class="modal-form-group" style="flex:2;">
+                    <label>First name *</label>
+                    <input type="text">
+                </div>
+                <div class="modal-form-group" style="flex:0.5;">
+                    <label>M.I.</label>
+                    <input type="text">
+                </div>
+                <div class="modal-form-group" style="flex:2;">
+                    <label>Last name *</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <div class="modal-form-row">
+                <div class="modal-form-group">
+                    <label>Email</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <div class="modal-form-row">
+                <div class="modal-form-group" style="flex:0.5;">
+                    <label>Hire date</label>
+                    <input type="text" placeholder="mm/dd/yyyy">
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal()">Add employee</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // View Switcher
+        function switchView(viewId) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+
+        // Profile Tab Switcher
+        function switchProfileTab(tabId, tabElement) {
+            // Update tabs
+            document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+            tabElement.classList.add('active');
+
+            // Update content
+            document.querySelectorAll('.profile-tab-content').forEach(c => c.classList.add('hidden'));
+            const target = document.getElementById(tabId);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+        }
+
+        // Customize Panel
+        function toggleCustomize() {
+            document.getElementById('customizePanel').classList.toggle('open');
+        }
+
+        // Accordion
+        function toggleAccordion(header) {
+            const section = header.closest('.acc-section');
+            section.classList.toggle('open');
+        }
+
+        // Modal
+        function openModal() {
+            document.getElementById('addEmployeeModal').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('addEmployeeModal').classList.remove('open');
+        }
+
+        // Close customize panel when clicking outside
+        document.addEventListener('click', function(e) {
+            const panel = document.getElementById('customizePanel');
+            if (panel.classList.contains('open') && !e.target.closest('#customizePanel') && !e.target.closest('.controls-right .btn-outline')) {
+                panel.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

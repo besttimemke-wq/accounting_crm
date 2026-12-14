@@ -15,9 +15,11 @@ import {
   ShieldCheck,
   AlertCircle,
   Trash2,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useWorkspace } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 interface AttachedFile {
   id: string;
@@ -102,6 +104,7 @@ export default function RecordPaymentForm({
   const [feedbackText, setFeedbackText] = useState<string>('');
   const [helpOpen, setHelpOpen] = useState<boolean>(false);
   const [privacyOpen, setPrivacyOpen] = useState<boolean>(false);
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState<boolean>(false);
 
   const selectedCustomer = useMemo(
     () => customers.find((c) => c.id === customerId) || null,
@@ -835,14 +838,24 @@ export default function RecordPaymentForm({
           Cancel
         </button>
 
-        <button
-          type="button"
-          onClick={() => setPreviewOpen(true)}
-          className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-neutral-800 transition-colors hover:bg-neutral-100 whitespace-nowrap"
-        >
-          <Printer className="h-3.5 w-3.5 text-neutral-500" />
-          <span>Print</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setPreviewOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-neutral-800 transition-colors hover:bg-neutral-100 whitespace-nowrap"
+          >
+            <Printer className="h-3.5 w-3.5 text-neutral-500" />
+            <span>Print</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setLayoutCustomizeOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium text-neutral-800 transition-colors hover:bg-neutral-100 whitespace-nowrap"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+            <span>Customize</span>
+          </button>
+        </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <button
@@ -1231,6 +1244,28 @@ export default function RecordPaymentForm({
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Payment"
+        docNumber={referenceNo || linkedInvoiceNo || 'PMT-1'}
+        recipientName={selectedCustomer?.displayName || 'Customer'}
+        docDate={paymentDate}
+        lines={[
+          {
+            title: linkedInvoiceNo
+              ? `Payment for Invoice #${linkedInvoiceNo}`
+              : 'Customer Payment',
+            description: paymentMethod || 'Payment received',
+            qty: 1,
+            rate: parsedAmount,
+            amount: parsedAmount,
+          },
+        ]}
+        subtotal={parsedAmount}
+        total={parsedAmount}
+      />
     </div>
   );
 }

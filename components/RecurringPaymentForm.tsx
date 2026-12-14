@@ -15,9 +15,11 @@ import {
   ChevronDown,
   Check,
   AlertCircle,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useWorkspace } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 interface ChartAccountOption {
   name: string;
@@ -194,6 +196,7 @@ export default function RecurringPaymentForm({
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   const selectedCustomer = useMemo(
     () => customers.find((c) => c.id === customerId) || null,
@@ -1157,10 +1160,11 @@ export default function RecurringPaymentForm({
 
         <button
           type="button"
-          onClick={() => setCustomizeOpen(true)}
-          className="text-[12.5px] font-medium text-neutral-600 hover:text-neutral-950"
+          onClick={() => setLayoutCustomizeOpen(true)}
+          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-600 hover:text-neutral-950"
         >
-          Customize
+          <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+          <span>Customize</span>
         </button>
 
         <button
@@ -1300,6 +1304,24 @@ export default function RecurringPaymentForm({
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Recurring Payment"
+        docNumber={templateName || 'Template'}
+        recipientName={selectedCustomer?.displayName || 'Customer'}
+        docDate={startDate}
+        lines={lines.map((l) => ({
+          title: l.item || 'Payment item',
+          description: l.description,
+          qty: Number(l.qty) || 1,
+          rate: Number(l.rate) || 0,
+          amount: computeLineAmount(l),
+        }))}
+        subtotal={subtotal}
+        total={total}
+      />
     </div>
   );
 }

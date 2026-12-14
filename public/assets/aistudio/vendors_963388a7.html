@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Hub - Complete Flow</title>
+    <style>
+        /* Base Reset & Monochrome Tokens */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a {
+            color: #0056b3;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a:hover { text-decoration: underline; }
+
+        /* Top Navigation */
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 16px; }
+        .nav-right { display: flex; align-items: center; gap: 16px; }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #f4f5f7;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 400px;
+        }
+        .search-bar input {
+            border: none; background: transparent; margin-left: 8px; padding: 0; width: 100%;
+            outline: none; font-family: inherit; font-size: 13px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #555;
+            padding: 6px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn:hover { background-color: #f4f5f7; color: #111; }
+
+        /* Main Content Layout */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            padding: 24px;
+            position: relative;
+        }
+
+        /* Views */
+        .view {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+        .view.active { display: flex; }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .page-title-section h1 {
+            font-size: 26px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            position: relative;
+            margin-top: 4px;
+        }
+
+        .btn-outline {
+            background-color: #fff;
+            color: #111;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-outline:hover { border-color: #888; }
+
+        .btn-primary {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-primary:hover { background-color: #082d1b; }
+        
+        .btn-primary-group {
+            display: flex;
+        }
+        .btn-primary-group .btn-primary:first-child {
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            border-right: none;
+        }
+        .btn-primary-group .btn-primary:last-child {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            padding: 8px 10px;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 220px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+            margin-top: 4px;
+        }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-menu a {
+            padding: 8px 16px;
+            color: #111;
+            font-size: 13px;
+            text-align: left;
+        }
+        .dropdown-menu a:hover { background-color: #f4f5f7; text-decoration: none; }
+
+        /* Summary Bar (Vendor List) */
+        .summary-bar {
+            display: flex;
+            height: 60px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        
+        .summary-segment {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 16px;
+        }
+        
+        .summary-segment.overdue { background-color: #e65100; color: white; width: 25%; }
+        .summary-segment.open-bills { background-color: #f4f5f7; color: #111; width: 25%; }
+        .summary-segment.paid { background-color: #1b5e20; color: white; width: 50%; }
+        
+        .summary-amount { font-size: 16px; font-weight: 500; }
+        .summary-label { font-size: 11px; opacity: 0.9; }
+
+        /* Filter Toolbar */
+        .filter-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 280px;
+        }
+        .search-input-wrapper input {
+            border: none; outline: none; margin-left: 8px; width: 100%; font-family: inherit; font-size: 13px;
+        }
+
+        .toolbar-right { display: flex; gap: 16px; align-items: center; color: #555; position: relative; }
+
+        /* Data Table */
+        .table-container {
+            flex: 1;
+            overflow-y: auto;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 10;
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 500;
+            color: #555;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            white-space: nowrap;
+        }
+        
+        th.sortable { cursor: pointer; }
+        th.sortable:hover { color: #111; }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        
+        tr:hover td { background-color: #fafafa; }
+
+        /* Action Button in Table */
+        .action-btn-container { position: relative; display: inline-block; }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #0056b3;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            width: 100%;
+            justify-content: flex-end;
+        }
+        .action-btn:hover { text-decoration: underline; }
+        
+        .action-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 220px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+            text-align: left;
+        }
+        .action-dropdown.open { display: flex; }
+        .action-dropdown a {
+            padding: 8px 16px;
+            color: #111;
+            font-size: 13px;
+        }
+        .action-dropdown a:hover { background-color: #f4f5f7; text-decoration: none; }
+
+        /* Footer / Pagination */
+        .pagination-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 16px;
+            font-size: 12px;
+            color: #555;
+            border-top: 1px solid #e0e0e0;
+            background-color: #fff;
+        }
+        
+        .pagination-footer span { cursor: pointer; }
+        .pagination-footer span:hover { color: #111; }
+        .pagination-footer span.disabled { color: #ccc; cursor: default; }
+
+        /* =========================================
+           NEW: VENDOR PROFILE VIEW (Accurate Layout)
+           ========================================= */
+        .profile-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            gap: 24px;
+        }
+
+        /* Left Sidebar */
+        .profile-sidebar {
+            width: 260px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: #fff;
+        }
+
+        .sidebar-header {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header span {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .sidebar-search {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .sidebar-search .search-input-wrapper {
+            width: 100%;
+            background: #fff;
+        }
+
+        .sidebar-sort {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .sidebar-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .sidebar-item {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .sidebar-item.active {
+            background-color: #e3f2fd;
+        }
+
+        .sidebar-item-title { font-weight: 500; font-size: 13px; }
+        .sidebar-item-sub { font-size: 11px; color: #555; }
+
+        /* Right Content Area */
+        .profile-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            overflow-y: auto;
+        }
+
+        /* Profile Header Card */
+        .profile-header-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            background: #fff;
+        }
+
+        .profile-header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .profile-header-left h2 {
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        .profile-meta-grid {
+            display: flex;
+            gap: 48px;
+        }
+
+        .profile-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .profile-meta-label {
+            font-size: 11px;
+            color: #555;
+        }
+
+        .profile-meta-value {
+            font-size: 13px;
+            color: #111;
+        }
+
+        /* Right Summary Card */
+        .profile-summary-card {
+            width: 280px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            background: #fff;
+            height: fit-content;
+        }
+
+        .summary-block {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 3px solid #f0f0f0;
+            padding-left: 12px;
+        }
+
+        .summary-block.yellow { border-left-color: #fbc02d; }
+        .summary-block.red { border-left-color: #d32f2f; }
+
+        .summary-block-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .summary-block-text .amount { font-weight: 500; font-size: 14px; }
+        .summary-block-text .label { font-size: 11px; color: #555; }
+
+        /* Tabs Area */
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid #e0e0e0;
+            gap: 24px;
+        }
+        
+        .profile-tab {
+            padding: 12px 0;
+            cursor: pointer;
+            color: #555;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+        .profile-tab:hover { color: #111; }
+        .profile-tab.active { color: #111; border-bottom-color: #111; }
+
+        /* Profile Content Area */
+        .profile-tab-content {
+            display: none;
+            flex-direction: column;
+            flex: 1;
+        }
+        .profile-tab-content.active { display: flex; }
+
+        /* Transaction List Filters */
+        .tx-filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .tx-filters-left { display: flex; gap: 12px; align-items: center; }
+
+        .tx-filter-btn {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 12px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .tx-filter-tag {
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            padding: 4px 12px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            color: #555;
+            gap: 8px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            font-weight: 400;
+            color: #111;
+        }
+
+        .empty-state p { font-size: 13px; }
+
+        /* Vendor Details Tab */
+        .details-layout {
+            display: flex;
+            gap: 48px;
+            padding-top: 24px;
+        }
+
+        .details-column { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+        
+        .details-section-title {
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 12px;
+            color: #111;
+        }
+
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+
+        .details-label { color: #555; width: 40%; }
+        .details-value { color: #111; width: 60%; text-align: left; }
+
+        .attachment-box {
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            padding: 32px;
+            text-align: center;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .attachment-box a { font-size: 13px; }
+
+        /* Notes Tab */
+        .notes-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 12px 0;
+            margin-bottom: 24px;
+        }
+        
+        .notes-toolbar-left { display: flex; gap: 16px; color: #555; }
+        .notes-toolbar-right { display: flex; gap: 8px; }
+
+        /* =========================================
+           RIGHT DRAWER (VENDOR EDIT - Existing)
+           ========================================= */
+        .right-drawer {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0;
+            width: 600px;
+            background-color: #fff;
+            border-left: 1px solid #e0e0e0;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .right-drawer.open { transform: translateX(0); }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+        .drawer-header h2 { font-size: 18px; font-weight: 400; color: #555; }
+        
+        .drawer-header-icons { display: flex; gap: 4px; }
+        
+        .drawer-header-icons .icon-btn {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            width: 32px;
+            height: 32px;
+        }
+        
+        .drawer-header-icons .icon-btn.active { border-color: #111; color: #111; }
+        
+        .close-btn { font-size: 20px; border: none; background: none; cursor: pointer; color: #555; margin-left: 8px; }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; margin-bottom: 16px; }
+        .form-group label { font-size: 12px; color: #333; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background-color: #fff;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 14px;
+            appearance: none;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #111; }
+        
+        .form-row { display: flex; gap: 16px; }
+        .form-row .form-group { flex: 1; }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 4px;
+        }
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #0d472b;
+        }
+
+        .help-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1px solid #888;
+            color: #888;
+            font-size: 10px;
+            margin-left: 4px;
+            cursor: pointer;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            color: #111;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 8px;
+        }
+        
+        .section-title svg { cursor: pointer; margin-left: auto; }
+
+        .drawer-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+        
+        .drawer-footer-right { display: flex; gap: 8px; }
+
+        .btn-save-group { display: flex; }
+
+        .btn-save {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 24px;
+            border-radius: 4px 0 0 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-save:hover { background-color: #082d1b; }
+
+        .btn-save-dropdown {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            border-left: 1px solid #1a5c3a;
+            padding: 8px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-save-dropdown:hover { background-color: #082d1b; }
+
+        /* Toast Notification */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            background-color: #323232;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 13px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideUp 0.3s ease-out forwards;
+            pointer-events: auto;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .icon-sm { width: 14px; height: 14px; stroke-width: 2; }
+        .icon-md { width: 16px; height: 16px; stroke-width: 2; }
+        
+        /* Customize Popover */
+        .customize-popover {
+            position: absolute;
+            top: 30px;
+            right: 0;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 250px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+        }
+        
+        .customize-popover.open { display: flex; }
+        
+        .popover-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .popover-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        /* Modal (for upload popout) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 150;
+        }
+        .modal-overlay.open { display: flex; }
+        
+        .modal-content {
+            background: #fff;
+            border-radius: 8px;
+            width: 500px;
+            padding: 24px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #555;
+        }
+        
+        .upload-box {
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            padding: 40px;
+            margin: 20px 0;
+            background: #fafafa;
+        }
+
+        /* Floating Privacy Link */
+        .privacy-link-container {
+            text-align: center;
+            padding: 24px 0;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Nav -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <span style="font-weight: 500;">ManageKube LLC</span>
+        </div>
+        <div class="search-bar">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#555"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" placeholder="Navigate. Find transactions, contacts, help, reports, and more.">
+        </div>
+        <div class="nav-right">
+            <button class="btn-outline" style="border-color: transparent; font-size: 12px;">Upgrade</button>
+            <button class="icon-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </button>
+            <button class="icon-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            </button>
+            <button class="icon-btn">
+                <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
+            <div style="width: 24px; height: 24px; border-radius: 50%; background-color: #e3f2fd; color: #1976d2; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold;">S</div>
+            <button class="icon-btn" style="background-color: #e3f2fd; color: #1976d2; border-radius: 50%; border: 1px solid #90caf9; padding: 4px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-layout">
+        
+        <!-- VIEW: Vendor List -->
+        <div id="view-vendors" class="view active">
+            <div class="breadcrumb">Expenses & Pay Bills / Vendors</div>
+            
+            <div class="page-header">
+                <div class="page-title-section">
+                    <h1>Vendors</h1>
+                </div>
+                
+                <div class="header-actions">
+                    <!-- Clickthrough 1: Pay Vendors Dropdown -->
+                    <button class="btn-outline" onclick="toggleDropdown('payVendorsDropdown', event)">Pay vendors <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    <div class="dropdown-menu" id="payVendorsDropdown">
+                        <a href="#" onclick="switchView('view-pay-bills')">Pay Bills</a>
+                        <a href="#">Prepare 1099s</a>
+                        <a href="#">Order checks</a>
+                    </div>
+
+                    <!-- Clickthrough 2: New Vendor Dropdown -->
+                    <div class="btn-primary-group">
+                        <button class="btn-primary" onclick="openVendorDrawer()">New vendor</button>
+                        <button class="btn-primary" onclick="toggleDropdown('newVendorDropdown', event)"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    </div>
+                    <div class="dropdown-menu" id="newVendorDropdown" style="width: 220px;">
+                        <a href="#">Import vendors</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary Bar -->
+            <div class="summary-bar">
+                <div class="summary-segment overdue">
+                    <div class="summary-amount">$0.00</div>
+                    <div class="summary-label">0 OVERDUE</div>
+                </div>
+                <div class="summary-segment open-bills">
+                    <div class="summary-amount">$0.00</div>
+                    <div class="summary-label">0 OPEN BILLS</div>
+                </div>
+                <div class="summary-segment paid">
+                    <div class="summary-amount">$0.00</div>
+                    <div class="summary-label">0 PAID LAST 30 DAYS</div>
+                </div>
+            </div>
+
+            <!-- Filter Toolbar -->
+            <div class="filter-toolbar">
+                <div class="search-input-wrapper">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#555"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Search">
+                </div>
+                
+                <div class="toolbar-right">
+                    <button class="icon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    </button>
+                    <button class="icon-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    </button>
+                    
+                    <!-- Clickthrough 3: Customize Settings Icon -->
+                    <button class="icon-btn" onclick="toggleCustomizePopover(event)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px;"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </button>
+
+                    <!-- Customize Popover -->
+                    <div class="customize-popover" id="customizePopover">
+                        <div class="popover-header">
+                            <span>Columns</span>
+                            <span style="cursor:pointer; color:#555;" onclick="toggleCustomizePopover(event)">&times;</span>
+                        </div>
+                        <div class="popover-body">
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="colCompany" checked>
+                                <label for="colCompany">Company name</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="colAddress">
+                                <label for="colAddress">Address</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="colPhone" checked>
+                                <label for="colPhone">Phone</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="colEmail" checked>
+                                <label for="colEmail">Email</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="col1099" checked>
+                                <label for="col1099">1099 Tracking</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="colAttach">
+                                <label for="colAttach">Attachments</label>
+                            </div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="colPayAch" checked>
+                                <label for="colPayAch">Bill Pay ACH info</label>
+                            </div>
+
+                            <!-- Added "Other" Section from screenshot -->
+                            <div style="font-size: 12px; font-weight: 500; color: #555; margin-top: 12px; margin-bottom: 4px;">Other</div>
+                            <div class="checkbox-wrapper">
+                                <input type="checkbox" id="colInactive">
+                                <label for="colInactive">Include inactive</label>
+                            </div>
+
+                            <!-- Added "Page size" Section from screenshot -->
+                            <div style="font-size: 12px; font-weight: 500; color: #555; margin-top: 12px; margin-bottom: 4px;">Page size</div>
+                            <div class="checkbox-wrapper" style="margin-top: 0;">
+                                <input type="radio" name="pagesize" id="ps50" checked>
+                                <label for="ps50">50</label>
+                            </div>
+                            <div class="checkbox-wrapper" style="margin-top: 0;">
+                                <input type="radio" name="pagesize" id="ps75">
+                                <label for="ps75">75</label>
+                            </div>
+                            <div class="checkbox-wrapper" style="margin-top: 0;">
+                                <input type="radio" name="pagesize" id="ps100">
+                                <label for="ps100">100</label>
+                            </div>
+                            <div class="checkbox-wrapper" style="margin-top: 0;">
+                                <input type="radio" name="pagesize" id="ps150">
+                                <label for="ps150">150</label>
+                            </div>
+                            <div class="checkbox-wrapper" style="margin-top: 0;">
+                                <input type="radio" name="pagesize" id="ps300">
+                                <label for="ps300">300</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox"></th>
+                            <th class="sortable">VENDOR <span style="font-size: 10px;">↑</span></th>
+                            <th class="sortable">COMPANY NAME</th>
+                            <th>PHONE</th>
+                            <th>EMAIL</th>
+                            <th>1099 TRACKING</th>
+                            <th style="text-align: right;" class="sortable">OPEN BALANCE</th>
+                            <th>BILL PAY ACH INFO</th>
+                            <th style="text-align: right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td><a href="#" onclick="switchView('view-vendor-profile')">Microsoft</a></td>
+                            <td>Microsoft</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td style="text-align: right;">$0.00</td>
+                            <td>
+                                <div style="font-size:11px;">Missing</div>
+                                <!-- Clickthrough 4: Open Side Drawer -->
+                                <a href="#" style="font-size:11px;" onclick="openVendorDrawer('ach')">Add payment info</a>
+                            </td>
+                            <td style="text-align: right;">
+                                <div class="action-btn-container">
+                                    <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                        Create bill <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                                    </button>
+                                    <div class="action-dropdown">
+                                        <a href="#" onclick="switchView('view-create-bill')">Create bill</a>
+                                        <a href="#">Create expense</a>
+                                        <a href="#">Create check</a>
+                                        <a href="#">Make inactive</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-footer">
+                <span>1-1 of 1</span>
+                <span class="disabled">‹</span>
+                <span style="background:#f0f0f0; padding:4px 8px; border-radius:4px;">1</span>
+                <span class="disabled">›</span>
+            </div>
+            
+            <!-- Privacy Link placed accurately -->
+            <div class="privacy-link-container">
+                <a href="#">Privacy</a>
+            </div>
+        </div>
+
+        <!-- VIEW: Vendor Profile (UPDATED) -->
+        <div id="view-vendor-profile" class="view">
+            <div class="breadcrumb"><a href="#" onclick="switchView('view-vendors')">Vendors</a></div>
+            
+            <!-- Profile Header Actions -->
+            <div class="page-header" style="margin-bottom: 16px; align-items: center;">
+                <div class="page-title-section"></div>
+                <div class="header-actions">
+                    <button class="btn-outline" onclick="openVendorDrawer('contact')">Edit</button>
+                    <div class="btn-primary-group">
+                        <button class="btn-primary">New transaction</button>
+                        <button class="btn-primary" onclick="toggleDropdown('newTransactionDropdown', event)"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+                    </div>
+                    <div class="dropdown-menu" id="newTransactionDropdown" style="width: 220px;">
+                        <a href="#" onclick="switchView('view-create-bill')">Bill</a>
+                        <a href="#">Expense</a>
+                        <a href="#">Check</a>
+                        <a href="#">Vendor Credit</a>
+                        <a href="#">Pay down credit card</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-layout">
+                <!-- Left Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="sidebar-header">
+                        <span>Filter by name or details</span>
+                        <div style="display:flex; gap:8px;">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                        </div>
+                    </div>
+                    <div class="sidebar-search">
+                        <div class="search-input-wrapper">
+                            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#555"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" placeholder="Search">
+                        </div>
+                    </div>
+                    <div class="sidebar-sort">
+                        Sort by name <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    <div class="sidebar-list">
+                        <div class="sidebar-item active">
+                            <div class="sidebar-item-title">Microsoft</div>
+                            <div class="sidebar-item-sub">$0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Main Content -->
+                <div class="profile-main">
+                    <!-- Header Card -->
+                    <div class="profile-header-card">
+                        <div class="profile-header-left">
+                            <h2>Microsoft</h2>
+                            <div class="profile-meta-grid">
+                                <div class="profile-meta-item">
+                                    <span class="profile-meta-label">Company</span>
+                                    <span class="profile-meta-value">Microsoft</span>
+                                </div>
+                                <div class="profile-meta-item">
+                                    <span class="profile-meta-label">Billing address</span>
+                                    <span class="profile-meta-value">-</span>
+                                </div>
+                                <div class="profile-meta-item">
+                                    <span class="profile-meta-label">Bill Pay ACH info</span>
+                                    <span class="profile-meta-value">-</span>
+                                </div>
+                            </div>
+                            <div class="profile-meta-item" style="margin-top: 8px;">
+                                <span class="profile-meta-label">Notes</span>
+                                <a href="#" style="font-size: 13px;">Add notes</a>
+                            </div>
+                        </div>
+                        
+                        <!-- Summary Card -->
+                        <div class="profile-summary-card">
+                            <div style="font-size: 11px; font-weight: 500; color: #555; text-transform: uppercase;">Summary</div>
+                            <div class="summary-block yellow">
+                                <div class="summary-block-text">
+                                    <span class="amount">$0.00</span>
+                                    <span class="label">Open balance</span>
+                                </div>
+                            </div>
+                            <div class="summary-block red">
+                                <div class="summary-block-text">
+                                    <span class="amount">$0.00</span>
+                                    <span class="label">Overdue payment</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="profile-tabs">
+                        <div class="profile-tab active" onclick="switchProfileTab('tab-transaction')">Transaction List</div>
+                        <div class="profile-tab" onclick="switchProfileTab('tab-details')">Vendor Details</div>
+                        <div class="profile-tab" onclick="switchProfileTab('tab-notes')">Notes</div>
+                    </div>
+
+                    <!-- Tab Content: Transaction List -->
+                    <div id="tab-transaction" class="profile-tab-content active">
+                        <div class="tx-filters">
+                            <div class="tx-filters-left">
+                                <select class="tx-filter-btn" style="padding-right: 32px; background-position: right 8px center; background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23333%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3e%3cpolyline points=%226 9 12 15 18 9%22%3e%3c/polyline%3e%3c/svg%3e'); background-repeat: no-repeat; background-size: 12px; appearance: none;">
+                                    <option>All transactions</option>
+                                </select>
+                                <div class="tx-filter-btn">
+                                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                                    Filter
+                                </div>
+                                <div class="tx-filter-tag">Dates: Last 12 months</div>
+                            </div>
+                            <div class="toolbar-right">
+                                <button class="icon-btn"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg></button>
+                                <button class="icon-btn"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg></button>
+                                <button class="icon-btn"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                            </div>
+                        </div>
+                        <div class="empty-state">
+                            <h3>No expenses found</h3>
+                            <p>Try to change some filters to see more results.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Vendor Details -->
+                    <div id="tab-details" class="profile-tab-content">
+                        <div class="details-layout">
+                            <!-- Left Column -->
+                            <div class="details-column">
+                                <div>
+                                    <div class="details-section-title">Contact info</div>
+                                    <div class="details-row">
+                                        <div class="details-label">Vendor</div>
+                                        <div class="details-value">Microsoft</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Email</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Cc</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Bcc</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Phone</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Mobile</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Fax</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Other</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                    <div class="details-row">
+                                        <div class="details-label">Website</div>
+                                        <div class="details-value">-</div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <div class="details-section-title">Attachments</div>
+                                    <div class="attachment-box">
+                                        <a href="#">Add attachment</a>
+                                        <span style="font-size: 11px; color: #555;">Max file size: 20 MB</span>
+                                    </div>
+                                    <a href="#" style="display: block; margin-top: 12px; font-size: 13px;">Show existing attachments</a>
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column -->
+                            <div class="details-column">
+                                <div class="details-section-title">Additional info</div>
+                                <div class="details-row">
+                                    <div class="details-label">Bill Pay ACH info</div>
+                                    <div class="details-value">-</div>
+                                </div>
+                                <div class="details-row">
+                                    <div class="details-label">Billing address</div>
+                                    <div class="details-value">-</div>
+                                </div>
+                                <div class="details-row">
+                                    <div class="details-label">Terms</div>
+                                    <div class="details-value">-</div>
+                                </div>
+                                <div class="details-row">
+                                    <div class="details-label">Company</div>
+                                    <div class="details-value">Microsoft</div>
+                                </div>
+                                <div class="details-row">
+                                    <div class="details-label">Notes</div>
+                                    <div class="details-value">-</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Notes -->
+                    <div id="tab-notes" class="profile-tab-content">
+                        <div class="notes-toolbar">
+                            <div class="notes-toolbar-left">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M23 4v6h-6"></path><path d="M1 20v-6h6"></path><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+                            </div>
+                            <div class="notes-toolbar-right">
+                                <a href="#" style="font-size: 13px;">+ Add note</a>
+                            </div>
+                        </div>
+                        <div class="empty-state">
+                            <div style="width: 80px; height: 80px; border-radius: 50%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; margin-bottom: 8px;">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                            </div>
+                            <p>No notes yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: Create Bill (Existing) -->
+        <div id="view-create-bill" class="view">
+            <div class="breadcrumb"><a href="#" onclick="switchView('view-vendors')">Vendors</a> / Create Bill</div>
+            <div class="page-header">
+                <h1>Create Bill</h1>
+                <button class="btn-outline" onclick="switchView('view-vendors')">Cancel</button>
+            </div>
+            <div class="table-container" style="padding: 24px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Vendor</label>
+                        <select><option>Microsoft</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mailing address</label>
+                        <textarea rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Terms</label>
+                        <select><option>Net 30</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Bill date</label>
+                        <input type="date" value="2026-11-22">
+                    </div>
+                    <div class="form-group">
+                        <label>Due date</label>
+                        <input type="date" value="2026-12-22">
+                    </div>
+                    <div class="form-group">
+                        <label>Bill no.</label>
+                        <input type="text" value="1001">
+                    </div>
+                </div>
+                <div class="table-container" style="margin-top:24px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th style="text-align: right;">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td><input type="text"></td>
+                                <td><input type="text"></td>
+                                <td style="text-align: right;"><input type="text" style="text-align: right;"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top:24px; text-align: right;">
+                    <button class="btn-primary">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW: Pay Bills (Existing) -->
+        <div id="view-pay-bills" class="view">
+            <div class="breadcrumb"><a href="#" onclick="switchView('view-vendors')">Vendors</a> / Pay Bills</div>
+            <div class="page-header">
+                <h1>Pay Bills</h1>
+                <button class="btn-outline" onclick="switchView('view-vendors')">Back to Vendors</button>
+            </div>
+            <div class="table-container" style="padding: 24px;">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Payment account</label>
+                        <select><option>Cash</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment date</label>
+                        <input type="date" value="2026-11-22">
+                    </div>
+                    <div class="form-group">
+                        <label>Starting check no.</label>
+                        <input type="text" value="1">
+                    </div>
+                </div>
+                <div style="text-align: right; font-size: 24px; font-weight: 500; margin-top: 24px;">
+                    TOTAL PAYMENT AMOUNT $0.00
+                </div>
+                <div style="text-align: center; margin-top: 40px; color: #555;">
+                    No results found
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- =========================================
+         RIGHT DRAWER (VENDOR EDIT)
+         ========================================= -->
+    <div class="right-drawer" id="vendorDrawer">
+        <div class="drawer-header">
+            <h2>Vendor</h2>
+            <div class="drawer-header-icons">
+                <button class="icon-btn active" onclick="switchVendorTab('contact', this)">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                </button>
+                <button class="icon-btn" onclick="switchVendorTab('address', this)">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </button>
+                <button class="icon-btn" onclick="switchVendorTab('notes', this)">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </button>
+                <button class="icon-btn" onclick="switchVendorTab('ach', this)">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                </button>
+                <button class="icon-btn" onclick="switchVendorTab('additional', this)">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                </button>
+                
+                <button class="close-btn" onclick="closeVendorDrawer()">&times;</button>
+            </div>
+        </div>
+        
+        <div class="drawer-body">
+            
+            <!-- SECTION 1: Name & Contact -->
+            <div id="section-contact" class="vendor-section" style="display: block;">
+                <div class="section-title">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Name and contact
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Company name</label>
+                        <input type="text" id="vCompany">
+                    </div>
+                    <div class="form-group" style="flex: 2;">
+                        <label>Vendor display name *</label>
+                        <select id="vDisplayName">
+                            <option></option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 0 0 80px;">
+                        <label>Title</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>First name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Middle name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Last name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group" style="flex: 0 0 80px;">
+                        <label>Suffix</label>
+                        <input type="text">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Email</label>
+                        <input type="text">
+                        <div style="font-size:11px; color:#555; margin-top:4px;">In Bill Pay, this email is used to get payments. <span class="help-icon">?</span></div>
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Phone number</label>
+                        <input type="text">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Cc</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Bcc</label>
+                        <input type="text">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Mobile number</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Fax</label>
+                        <input type="text">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Other</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Website</label>
+                        <input type="text">
+                    </div>
+                </div>
+                
+                <div class="form-group" style="max-width: 250px;">
+                    <label>Name to print on checks</label>
+                    <input type="text">
+                </div>
+            </div>
+
+            <!-- SECTION 2: Address -->
+            <div id="section-address" class="vendor-section" style="display: none;">
+                <div class="section-title">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    Address
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Street address 1</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Street address 2</label>
+                        <input type="text">
+                    </div>
+                </div>
+                <div style="cursor:pointer; margin-bottom: 16px; font-size:12px; display:flex; align-items:center; gap:4px; color:#555;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px; height:12px;"><polyline points="6 9 12 15 18 9"></polyline></svg> Add lines
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>ZIP code</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <input type="text">
+                    </div>
+                </div>
+                <a href="#" style="margin-bottom: 24px; display:block;">Preview address</a>
+            </div>
+
+            <!-- SECTION 3: Notes -->
+            <div id="section-notes" class="vendor-section" style="display: none;">
+                <div class="section-title">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    Notes and attachments
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attachments</label>
+                    <div style="border: 1px dashed #ccc; border-radius: 4px; padding: 24px; text-align: center; color: #555; background-color: #fff; font-size: 13px;">
+                        <a href="#">Add attachment</a><br>
+                        <span style="font-size:12px; color:#666;">Max file size: 20 MB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: ACH Info -->
+            <div id="section-ach" class="vendor-section" style="display: none;">
+                <div class="section-title">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    Bill Pay ACH info
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bank account number</label>
+                        <input type="text">
+                        <div style="font-size:11px; color:#555; margin-top:4px;">Bank account number is 5-17 digits.</div>
+                    </div>
+                    <div class="form-group">
+                        <label>Routing number</label>
+                        <input type="text">
+                        <div style="font-size:11px; color:#555; margin-top:4px;">Routing number is 9 digits.</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:24px; font-size:12px;">
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#555" style="margin-top:2px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>Check the payment info. Payments sent to the wrong recipient may not be recoverable.</span>
+                </div>
+            </div>
+
+            <!-- SECTION 5: Additional Info -->
+            <div id="section-additional" class="vendor-section" style="display: none;">
+                <div class="section-title">
+                    <svg class="icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Additional info
+                    <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                </div>
+
+                <div style="font-weight: 600; margin-bottom: 12px; font-size:13px;">Sales tax</div>
+                <div class="form-group" style="max-width: 300px;">
+                    <label>Business ID No. / Social Security No.</label>
+                    <input type="text">
+                </div>
+                
+                <div style="font-weight: 600; margin-top: 24px; margin-bottom: 12px; font-size:13px;">Expense rates</div>
+                
+                <div style="font-weight: 600; margin-top: 24px; margin-bottom: 12px; font-size:13px;">Payments</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Terms</label>
+                        <select><option></option></select>
+                    </div>
+                    <div class="form-group">
+                        <label><a href="#">Account no.</a></label>
+                        <input type="text">
+                    </div>
+                </div>
+                
+                <div style="font-weight: 600; margin-top: 24px; margin-bottom: 12px; font-size:13px;">Accounting</div>
+                <div class="form-group">
+                    <label>Default expense category</label>
+                    <select><option>Choose account</option></select>
+                </div>
+                
+                <div style="font-weight: 600; margin-top: 24px; margin-bottom: 12px; font-size:13px;">Opening balance <span class="help-icon">?</span></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Opening balance</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>As of</label>
+                        <input type="date" value="2026-11-22">
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 24px;">
+                <a href="#">Privacy</a>
+            </div>
+
+        </div>
+
+        <div class="drawer-footer">
+            <div class="drawer-footer-right">
+                <div class="btn-save-group">
+                    <button class="btn-save" onclick="saveVendor()">Save</button>
+                    <button class="btn-save-dropdown">
+                        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="#fff"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // --- View Switching Logic ---
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+
+        // --- Profile Tabs Switching Logic ---
+        function switchProfileTab(tabId) {
+            // Update tab active state
+            document.querySelectorAll('.profile-tab').forEach(tab => tab.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            // Update content active state
+            document.querySelectorAll('.profile-tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // --- Dropdown Logic ---
+        function toggleDropdown(dropdownId, event) {
+            if(event) event.stopPropagation();
+            
+            document.querySelectorAll('.dropdown-menu').forEach(d => {
+                if(d.id !== dropdownId) d.classList.remove('open');
+            });
+
+            const dropdown = document.getElementById(dropdownId);
+            if(dropdown) dropdown.classList.toggle('open');
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.header-actions')) {
+                document.querySelectorAll('.header-actions .dropdown-menu').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+        // --- Action Table Dropdown Logic ---
+        function toggleActionDropdown(event) {
+            event.stopPropagation();
+            const dropdown = event.currentTarget.nextElementSibling;
+            
+            document.querySelectorAll('.action-dropdown').forEach(d => {
+                if(d !== dropdown) d.classList.remove('open');
+            });
+            
+            dropdown.classList.toggle('open');
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.action-btn-container')) {
+                document.querySelectorAll('.action-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+        
+        // --- Customize Popover Logic ---
+        function toggleCustomizePopover(event) {
+            if(event) event.stopPropagation();
+            const popover = document.getElementById('customizePopover');
+            popover.classList.toggle('open');
+        }
+        
+        document.addEventListener('click', function(event) {
+            const popover = document.getElementById('customizePopover');
+            if (popover && !popover.contains(event.target) && !event.target.closest('button[onclick="toggleCustomizePopover(event)"]')) {
+                popover.classList.remove('open');
+            }
+        });
+
+        // --- Right Drawer (Vendor) Logic ---
+        function openVendorDrawer(tabToOpen) {
+            const drawer = document.getElementById('vendorDrawer');
+            
+            // Reset to contact tab by default
+            const defaultBtn = document.querySelectorAll('.drawer-header-icons .icon-btn')[0];
+            switchVendorTab('contact', defaultBtn);
+            
+            // If a specific tab was requested (like 'ach'), open it
+            if (tabToOpen === 'ach') {
+                const achBtn = document.querySelectorAll('.drawer-header-icons .icon-btn')[3];
+                switchVendorTab('ach', achBtn);
+            }
+
+            drawer.classList.add('open');
+        }
+
+        function closeVendorDrawer() {
+            document.getElementById('vendorDrawer').classList.remove('open');
+        }
+
+        function saveVendor() {
+            const name = document.getElementById('vCompany').value || 'New Vendor';
+            showToast(`Vendor "${name}" saved successfully.`);
+            closeVendorDrawer();
+        }
+
+        // Switch Vendor Drawer Sections
+        function switchVendorTab(tabId, btnElement) {
+            // Update icons
+            const icons = document.querySelectorAll('.drawer-header-icons .icon-btn');
+            icons.forEach(icon => icon.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+
+            // Update sections
+            const sections = document.querySelectorAll('.vendor-section');
+            sections.forEach(sec => sec.style.display = 'none');
+            
+            const targetSection = document.getElementById('section-' + tabId);
+            if(targetSection) targetSection.style.display = 'block';
+        }
+
+        // --- Toast Notification Logic ---
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `<span>ℹ️</span> ${message}`;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

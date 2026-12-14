@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products & Services - QuickBooks</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Utility */
+        .hidden { display: none !important; }
+
+        /* Views */
+        .view-container { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+        .view-container.active { display: flex; }
+
+        /* Top Header */
+        .top-header {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+            z-index: 10;
+        }
+        .header-left { font-weight: 500; display: flex; align-items: center; gap: 12px; }
+        .header-left svg { width: 20px; height: 20px; stroke: #111; fill: none; }
+        .header-left h1 { font-size: 16px; font-weight: 500; color: #111; }
+        .header-right { display: flex; align-items: center; gap: 16px; color: #555; }
+        .nav-link { font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+        .nav-link:hover { color: #111; }
+
+        /* Main Content (Landing) */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            background: #ffffff;
+            padding: 24px 32px;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+        .page-header h1 { font-size: 24px; font-weight: 400; }
+        .page-header-actions { display: flex; align-items: center; gap: 16px; }
+        
+        .btn-outline {
+            background-color: #fff;
+            color: #111;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-outline:hover { border-color: #888; }
+        
+        .btn-primary {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary:hover { background-color: #082d1b; }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .filter-group { display: flex; align-items: center; gap: 12px; }
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 280px;
+        }
+        .search-box input { border: none; outline: none; width: 100%; margin-left: 8px; font-family: inherit; font-size: 13px; }
+        
+        .filter-select {
+            padding: 6px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+            cursor: pointer;
+            min-width: 120px;
+        }
+        
+        .filter-actions { display: flex; align-items: center; gap: 16px; }
+        .filter-link { font-size: 13px; font-weight: 500; color: #0056b3; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+
+        /* Table Area */
+        .table-container {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            background: #fff;
+            flex: 1;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #fafafa;
+            white-space: nowrap;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        tr:hover td { background-color: #fafafa; }
+        .row-checkbox { width: 16px; height: 16px; accent-color: #0d472b; cursor: pointer; }
+        
+        .name-cell { display: flex; align-items: center; gap: 12px; }
+        .img-placeholder {
+            width: 32px;
+            height: 32px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+        }
+        .img-placeholder svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+        .item-name { color: #0056b3; font-weight: 500; cursor: pointer; }
+        .item-name:hover { text-decoration: underline; }
+        
+        .action-cell { text-align: right; font-size: 12px; color: #0056b3; cursor: pointer; }
+
+        /* Table Footer */
+        .table-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 12px 16px;
+            font-size: 12px;
+            color: #555;
+            gap: 16px;
+        }
+        .page-btn { cursor: pointer; padding: 2px 8px; border-radius: 4px; }
+        .page-btn:hover { background: #f0f0f0; }
+        .page-btn.disabled { color: #ccc; cursor: default; }
+
+        /* =========================================
+           CUSTOMIZE DRAWER
+           ========================================= */
+        .drawer-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.3);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+        .drawer-overlay.open { display: flex; }
+
+        .drawer {
+            width: 380px;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.2s ease-in-out;
+        }
+        .drawer-overlay.open .drawer { transform: translateX(0); }
+
+        .drawer-header {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .drawer-header h2 { font-size: 16px; font-weight: 400; }
+        .drawer-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #555; }
+
+        .drawer-body { flex: 1; overflow-y: auto; padding: 0; }
+
+        .acc-section { border-bottom: 1px solid #e0e0e0; }
+        .acc-header {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .acc-header:hover { background: #fafafa; }
+        .acc-header svg { width: 16px; height: 16px; stroke: #555; fill: none; transition: transform 0.2s; }
+        .acc-section.open .acc-header svg { transform: rotate(90deg); }
+        
+        .acc-content { padding: 0 24px 16px 24px; display: none; }
+        .acc-section.open .acc-content { display: block; }
+
+        .checkbox-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 13px; cursor: pointer; color: #333; }
+        .checkbox-row input { width: 16px; height: 16px; accent-color: #0d472b; cursor: pointer; }
+
+        /* =========================================
+           PRODUCT DRAWER (New/Edit)
+           ========================================= */
+        .product-drawer {
+            width: 480px;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.2s ease-in-out;
+        }
+        .drawer-overlay.open .product-drawer { transform: translateX(0); }
+        
+        .product-drawer .drawer-section {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 24px;
+        }
+        .product-drawer .drawer-section:last-child { border-bottom: none; }
+        
+        .product-drawer .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+        .product-drawer .section-header h3 { font-size: 14px; font-weight: 600; color: #111; }
+        .product-drawer .section-header svg { width: 16px; height: 16px; stroke: #555; fill: none; transition: transform 0.2s; }
+        .product-drawer .drawer-section.collapsed .section-header svg { transform: rotate(180deg); }
+        .product-drawer .drawer-section.collapsed .section-content { display: none; }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+        .form-group:last-child { margin-bottom: 0; }
+        .form-group label { font-size: 12px; color: #555; }
+        .form-group input[type="text"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+            color: #111;
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: #0d472b; }
+        
+        .form-row { display: flex; gap: 16px; }
+        .form-row .form-group { flex: 1; }
+
+        .image-upload-area {
+            width: 120px;
+            height: 120px;
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #0056b3;
+            font-size: 12px;
+            background: #fafafa;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .image-upload-area:hover { background: #f0f0f0; }
+        .image-upload-area svg { width: 24px; height: 24px; stroke: currentColor; fill: none; }
+
+        .product-drawer .drawer-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+        .footer-right-actions { display: flex; gap: 12px; }
+
+        /* =========================================
+           SERVICES DETAIL VIEW
+           ========================================= */
+        .detail-layout { display: flex; flex-direction: column; flex: 1; overflow-y: auto; background: #f4f5f7; padding: 24px 32px; }
+        
+        .back-link { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #111; margin-bottom: 24px; cursor: pointer; font-weight: 500; }
+        .back-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+        .detail-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+        .detail-title-area { display: flex; align-items: center; gap: 16px; }
+        .detail-title-area h1 { font-size: 24px; font-weight: 400; }
+        
+        .detail-header-actions { display: flex; gap: 12px; align-items: center; position: relative; }
+        
+        .more-actions-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 180px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            padding: 4px 0;
+            margin-top: 4px;
+        }
+        .more-actions-dropdown.open { display: flex; }
+        .more-actions-dropdown a { padding: 8px 16px; color: #111; font-size: 13px; }
+        .more-actions-dropdown a:hover { background: #f4f5f7; text-decoration: none; }
+
+        .detail-tabs { display: flex; gap: 32px; border-bottom: 1px solid #e0e0e0; margin-bottom: 24px; }
+        .detail-tab { padding: 12px 0; font-size: 13px; font-weight: 500; color: #555; cursor: pointer; border-bottom: 2px solid transparent; }
+        .detail-tab.active { color: #111; border-bottom-color: #0d472b; }
+
+        .detail-cards { display: flex; flex-direction: column; gap: 16px; }
+
+        .detail-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            position: relative;
+        }
+        .detail-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+        .detail-card-header h3 { font-size: 16px; font-weight: 500; }
+        .edit-link { color: #0056b3; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+        .data-grid { display: flex; gap: 48px; }
+        .data-col { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+        .data-label { font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 0.04em; }
+        .data-value { font-size: 13px; color: #111; font-weight: 500; }
+        .data-value.empty { color: #999; font-weight: 400; }
+
+        /* =========================================
+           INVENTORY ADJUSTMENT VIEW
+           ========================================= */
+        .adjustment-view {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            background: #f4f5f7;
+            overflow: hidden;
+        }
+        
+        .adjustment-header {
+            background: #e8eaed;
+            padding: 16px 24px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            border-bottom: 1px solid #d0d0d0;
+        }
+        .adjustment-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .adjustment-header-top h1 { font-size: 20px; font-weight: 400; display: flex; align-items: center; gap: 8px; }
+        .beta-tag { background: #00bfa5; color: #fff; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; }
+        
+        .adjustment-form-row {
+            display: flex;
+            gap: 24px;
+            align-items: flex-end;
+        }
+        .adjustment-form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .adjustment-form-group label { font-size: 12px; color: #555; font-weight: 500; }
+        .adjustment-form-group input,
+        .adjustment-form-group select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+        }
+        .adjustment-form-group input:focus,
+        .adjustment-form-group select:focus { border-color: #0d472b; outline: none; }
+        .adjustment-form-group .input-with-icon { position: relative; }
+        .adjustment-form-group .input-with-icon svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; stroke: #555; fill: none; pointer-events: none; }
+
+        .adjustment-table-container {
+            flex: 1;
+            background: #fff;
+            overflow-y: auto;
+        }
+        .adjustment-table th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            border-top: 1px solid #e0e0e0;
+            background: #fafafa;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .adjustment-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        .adjustment-table tr:hover td { background-color: #fafafa; }
+        .adjustment-table .drag-cell { width: 24px; color: #999; cursor: grab; text-align: center; }
+        .adjustment-table .trash-icon { color: #555; cursor: pointer; text-align: right; }
+        
+        .adjustment-footer {
+            background: #fff;
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .adjustment-footer .left-actions { display: flex; gap: 16px; align-items: center; }
+        .btn-link { background: none; border: none; color: #0056b3; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; }
+        .btn-link:hover { text-decoration: underline; }
+        .btn-save { background: #fff; border: 1px solid #0d472b; color: #0d472b; padding: 8px 24px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; margin-right: 12px; }
+        .btn-save:hover { background: #e8f5e9; }
+        .btn-save-close { background: #0d472b; border: 1px solid #0d472b; color: #fff; padding: 8px 24px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; }
+        .btn-save-close:hover { background: #082d1b; }
+
+        /* =========================================
+           ORDERS TABLE VIEW
+           ========================================= */
+        .orders-layout { display: flex; flex-direction: column; flex: 1; overflow-y: auto; background: #f4f5f7; padding: 24px 32px; }
+        .orders-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+        .orders-header h1 { font-size: 24px; font-weight: 400; }
+        .orders-table-container { background: #fff; border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; flex: 1; }
+        .orders-table th { text-align: left; font-size: 11px; font-weight: 600; color: #555; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; background: #fafafa; white-space: nowrap;}
+        .orders-table td { padding: 12px 16px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; }
+        .orders-table tr:hover td { background-color: #fafafa; cursor: pointer; }
+        
+        .channel-icon { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 4px; background: #f0f0f0; margin-right: 6px; }
+        .channel-icon.ebay { background: #e5f4ff; color: #0066cc; font-weight: bold; font-size: 10px; }
+        .channel-icon.shopify { background: #e8f5e9; color: #2e7d32; font-weight: bold; font-size: 10px; }
+
+        /* =========================================
+           ORDER DETAIL VIEW (#SO100)
+           ========================================= */
+        .order-detail-layout { display: flex; flex-direction: column; flex: 1; overflow: hidden; background: #f4f5f7; }
+        .order-detail-header {
+            height: 56px; background: #fff; border-bottom: 1px solid #e0e0e0;
+            display: flex; justify-content: space-between; align-items: center; padding: 0 24px;
+        }
+        .order-detail-header h1 { font-size: 18px; font-weight: 500; }
+        .order-detail-header-actions { display: flex; gap: 12px; }
+        
+        .order-detail-body { flex: 1; overflow-y: auto; padding: 24px; display: flex; gap: 24px; }
+        .order-main-content { flex: 2; background: #fff; border-radius: 8px; padding: 24px; border: 1px solid #e0e0e0; }
+        .order-sidebar { flex: 1; background: #fff; border-radius: 8px; padding: 24px; border: 1px solid #e0e0e0; display: flex; flex-direction: column; gap: 24px; }
+
+        .order-info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid #e0e0e0; padding-bottom: 24px; }
+        .order-info-item { display: flex; flex-direction: column; gap: 4px; }
+        .order-info-item .label { font-size: 11px; color: #777; text-transform: uppercase; }
+        .order-info-item .value { font-size: 13px; font-weight: 500; }
+
+        .order-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+        .order-table th { text-align: left; font-size: 11px; color: #777; text-transform: uppercase; padding: 12px 8px; border-bottom: 1px solid #e0e0e0; }
+        .order-table td { padding: 12px 8px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+        .order-table td.qty { text-align: right; }
+        .order-table td.price { text-align: right; }
+        .order-table td.total { text-align: right; font-weight: 500; }
+        .item-cell { display: flex; align-items: center; gap: 12px; }
+        .item-img { width: 40px; height: 40px; background: #f0f0f0; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+        
+        .order-totals { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; font-size: 13px; }
+        .order-totals .row { display: flex; justify-content: space-between; width: 250px; }
+        .order-totals .row.total { font-weight: 600; font-size: 14px; border-top: 1px solid #e0e0e0; padding-top: 8px; margin-top: 8px; }
+
+        .sidebar-section { border-bottom: 1px solid #e0e0e0; padding-bottom: 16px; }
+        .sidebar-section:last-child { border-bottom: none; padding-bottom: 0; }
+        .sidebar-section h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; }
+        .sidebar-action { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #0056b3; cursor: pointer; margin-bottom: 8px; }
+        .sidebar-action:hover { text-decoration: underline; }
+
+        /* =========================================
+           PRODUCT CATEGORIES VIEW
+           ========================================= */
+        .categories-layout { display: flex; flex-direction: column; flex: 1; overflow-y: auto; background: #ffffff; padding: 24px 32px; }
+        .categories-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+        .categories-header h1 { font-size: 24px; font-weight: 400; }
+        .categories-back { display: flex; align-items: center; gap: 4px; font-size: 13px; color: #0056b3; cursor: pointer; font-weight: 500; margin-top: 4px; }
+        .categories-back:hover { text-decoration: underline; }
+        .categories-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+        
+        .categories-table-container { border: 1px solid #e0e0e0; border-radius: 4px; overflow: visible; background: #fff; flex: 1; display: flex; flex-direction: column; }
+        .categories-table { width: 100%; border-collapse: collapse; }
+        .categories-table th { text-align: left; font-size: 11px; font-weight: 600; color: #555; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; background: #e8eaf6; text-transform: uppercase; }
+        .categories-table td { padding: 12px 16px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; color: #111; }
+        .categories-table tr:hover td { background-color: #fafafa; }
+        
+        .indent-1 { padding-left: 32px; }
+        .indent-2 { padding-left: 64px; }
+        .indent-3 { padding-left: 96px; }
+        
+        .action-cell { text-align: right; position: relative; }
+        .edit-btn { color: #0056b3; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+        .edit-btn:hover { text-decoration: underline; }
+        
+        .dropdown-menu { position: absolute; top: 100%; right: 16px; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 120px; z-index: 100; display: none; flex-direction: column; padding: 4px 0; margin-top: 4px; }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-menu a { padding: 8px 16px; color: #111; font-size: 13px; text-align: left; }
+        .dropdown-menu a:hover { background: #0056b3; color: #fff; text-decoration: none; }
+
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         LANDING VIEW (Products & Services)
+         ========================================= -->
+    <div id="landingView" class="view-container active">
+        
+        <nav class="top-header">
+            <div class="header-left">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Products & services</h1>
+            </div>
+            <div class="header-right">
+                <span class="nav-link">Give feedback</span>
+                <span class="nav-link">⚙️</span>
+                <span class="nav-link">?</span>
+            </div>
+        </nav>
+
+        <div class="main-layout">
+            
+            <div class="page-header">
+                <h1>Products & services</h1>
+                <div class="page-header-actions">
+                    <div class="more-dropdown-wrapper" style="position:relative;">
+                        <button class="btn-outline" onclick="toggleMoreDropdown(event)">More ▾</button>
+                        <!-- ADDED: Manage categories link -->
+                        <div class="more-actions-dropdown" id="moreDropdown" style="right: auto; left: 0;">
+                            <a href="#" onclick="switchView('categoriesView'); event.preventDefault();">Manage categories</a>
+                            <a href="#">Run reports</a>
+                            <a href="#" onclick="switchView('ordersView'); event.preventDefault();">Orders</a>
+                            <a href="#" onclick="switchView('inventoryAdjustmentView'); event.preventDefault();">Adjust</a>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="openProductDrawer()">New product/service</button>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <div class="search-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" placeholder="Search by name, SKU or category">
+                    </div>
+                    <select class="filter-select">
+                        <option>All</option>
+                        <option>Service</option>
+                        <option>Inventory</option>
+                        <option>Non-inventory</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Active</option>
+                        <option>Inactive</option>
+                    </select>
+                    <div class="filter-link" id="filterBtn" onclick="toggleFiltersPopover(event)">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+                        Filters
+                    </div>
+                </div>
+                <div class="filter-actions">
+                    <span class="customize-link" onclick="toggleCustomize()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                        Customize
+                    </span>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:40px;"><input type="checkbox" class="row-checkbox"></th>
+                            <th>NAME</th>
+                            <th>SALES DESCRIPTION</th>
+                            <th>CATEGORY</th>
+                            <th>SKU</th>
+                            <th>TYPE</th>
+                            <th style="text-align:right;">PRICE</th>
+                            <th style="text-align:right;">COST</th>
+                            <th style="text-align:right;">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox" class="row-checkbox"></td>
+                            <td>
+                                <div class="name-cell">
+                                    <div class="img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
+                                    <span class="item-name" onclick="switchView('servicesDetailView')">Services</span>
+                                </div>
+                            </td>
+                            <td></td>
+                            <td>Uncategorized</td>
+                            <td></td>
+                            <td>Service</td>
+                            <td style="text-align:right;">0</td>
+                            <td style="text-align:right;">0</td>
+                            <td style="text-align:right;">
+                                <span style="color:#0056b3; cursor:pointer; font-weight:500;">Edit ▾</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox" class="row-checkbox"></td>
+                            <td>
+                                <div class="name-cell">
+                                    <div class="img-placeholder"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg></div>
+                                    <span class="item-name">Software Licensing</span>
+                                </div>
+                            </td>
+                            <td>office 365</td>
+                            <td>Software</td>
+                            <td>sfr-5897</td>
+                            <td>Service</td>
+                            <td style="text-align:right;">24</td>
+                            <td style="text-align:right;">18</td>
+                            <td style="text-align:right;">
+                                <span style="color:#0056b3; cursor:pointer; font-weight:500;">Edit ▾</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <span>1 - 2 of 2 items</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="page-btn disabled">‹</span>
+                        <span>Page</span>
+                        <span class="page-btn">1</span>
+                        <span>of 1</span>
+                        <span class="page-btn disabled">›</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Filters Popover (Hidden by default) -->
+        <div class="filters-popover" id="filtersPopover" style="display:none; position:absolute; top:100px; left:450px; background:#fff; border:1px solid #ccc; padding:16px; border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,0.15); z-index:100; width:320px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                <strong>Filters</strong>
+                <span style="cursor:pointer;" onclick="toggleFiltersPopover(event)">✕</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+                <input type="text" placeholder="Search..." style="padding:6px; border:1px solid #ccc; border-radius:4px;">
+                <select style="padding:6px; border:1px solid #ccc; border-radius:4px;"><option>All Types</option></select>
+                <select style="padding:6px; border:1px solid #ccc; border-radius:4px;"><option>Active</option></select>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                <button style="padding:6px 12px; border:1px solid #ccc; background:#fff; border-radius:4px; cursor:pointer;">Reset</button>
+                <button style="padding:6px 12px; border:none; background:#0d472b; color:#fff; border-radius:4px; cursor:pointer;">Apply</button>
+            </div>
+        </div>
+
+        <!-- Customize Drawer (Hidden by default) -->
+        <div class="drawer-overlay" id="customizeDrawer" onclick="toggleCustomize(event)">
+            <div class="drawer" onclick="event.stopPropagation()">
+                <div class="drawer-header">
+                    <h2>Customize</h2>
+                    <button class="drawer-close" onclick="toggleCustomize()">✕</button>
+                </div>
+                <div class="drawer-body">
+                    <div class="acc-section">
+                        <div class="acc-header" onclick="toggleAccordion(this)">
+                            Sort
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                        <div class="acc-content">
+                            <label class="checkbox-row">Sort by Name (A-Z)</label>
+                        </div>
+                    </div>
+                    <div class="acc-section">
+                        <div class="acc-header" onclick="toggleAccordion(this)">
+                            Rows
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                        <div class="acc-content">
+                            <label class="checkbox-row">Show 10 rows</label>
+                            <label class="checkbox-row">Show 25 rows</label>
+                        </div>
+                    </div>
+                    <div class="acc-section">
+                        <div class="acc-header" onclick="toggleAccordion(this)">
+                            Columns
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                        <div class="acc-content">
+                            <label class="checkbox-row"><input type="checkbox" checked> Name</label>
+                            <label class="checkbox-row"><input type="checkbox" checked> Sales Description</label>
+                            <label class="checkbox-row"><input type="checkbox" checked> Category</label>
+                            <label class="checkbox-row"><input type="checkbox" checked> SKU</label>
+                            <label class="checkbox-row"><input type="checkbox" checked> Type</label>
+                            <label class="checkbox-row"><input type="checkbox" checked> Price</label>
+                            <label class="checkbox-row"><input type="checkbox" checked> Cost</label>
+                        </div>
+                    </div>
+                    <div class="acc-section open">
+                        <div class="acc-header" onclick="toggleAccordion(this)">
+                            Filters
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </div>
+                        <div class="acc-content">
+                            <label class="checkbox-row"><input type="checkbox"> Enable inline editing</label>
+                            <label class="checkbox-row"><input type="checkbox"> Group by category</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =========================================
+             PRODUCT DRAWER (New/Edit)
+             ========================================= -->
+        <div class="drawer-overlay" id="productDrawer" onclick="toggleProductDrawer(event)">
+            <div class="product-drawer" onclick="event.stopPropagation()">
+                <div class="drawer-header">
+                    <h2>Add a new product</h2>
+                    <button class="drawer-close" onclick="toggleProductDrawer()">✕</button>
+                </div>
+                <div class="drawer-body">
+                    
+                    <!-- Section 1: Basic Info -->
+                    <div class="drawer-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <h3>Basic info</h3>
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="section-content">
+                            <div style="display:flex; gap:16px; margin-bottom:16px;">
+                                <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+                                    <div class="form-group">
+                                        <label>Name*</label>
+                                        <input type="text" placeholder="Hooded Sweatshirt">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Item type</label>
+                                        <select>
+                                            <option>Inventory item</option>
+                                            <option>Service</option>
+                                            <option>Non-inventory item</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>SKU</label>
+                                        <input type="text">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Category</label>
+                                        <select>
+                                            <option>Athletic Clothing</option>
+                                            <option>Software</option>
+                                            <option>Uncategorized</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="image-upload-area">
+                                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                                    <span>Add an image</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Sales -->
+                    <div class="drawer-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <h3>Sales</h3>
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="section-content">
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea rows="2"></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Price/rate</label>
+                                    <input type="text" value="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Income account*</label>
+                                    <select>
+                                        <option>Services</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Purchasing -->
+                    <div class="drawer-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <h3>Purchasing</h3>
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="section-content">
+                            <label class="checkbox-row">
+                                <input type="checkbox"> I purchase this service from a vendor.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Inventory -->
+                    <div class="drawer-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <h3>Inventory</h3>
+                            <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </div>
+                        <div class="section-content">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Initial quantity on hand*</label>
+                                    <input type="text" placeholder="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>As of date*</label>
+                                    <input type="text" placeholder="MM/DD/YYYY">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Reorder point</label>
+                                    <input type="text" placeholder="0">
+                                </div>
+                                <div class="form-group">
+                                    <label>Inventory asset account*</label>
+                                    <select>
+                                        <option>Inventory Asset</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="drawer-footer">
+                    <button class="btn-outline" onclick="toggleProductDrawer()" style="border:none; color:#0056b3;">Cancel</button>
+                    <div class="footer-right-actions">
+                        <button class="btn-outline" style="padding: 8px 24px;">Save and new</button>
+                        <button class="btn-primary" onclick="toggleProductDrawer()">Save and close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- =========================================
+         PRODUCT CATEGORIES VIEW
+         ========================================= -->
+    <div id="categoriesView" class="view-container">
+        <div class="categories-layout">
+            
+            <!-- Header -->
+            <div class="categories-header">
+                <div>
+                    <h1>Product Categories</h1>
+                    <div class="categories-back" onclick="switchView('landingView')">
+                        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                        Products and Services
+                    </div>
+                </div>
+                <button class="btn-primary">New category</button>
+            </div>
+
+            <!-- Table -->
+            <div class="categories-table-container">
+                <table class="categories-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 60%;">NAME</th>
+                            <th style="text-align:right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row 1: Dog Beds -->
+                        <tr>
+                            <td>Dog Beds</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-1')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-1">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 2: Dogs - Adults Dogs -->
+                        <tr>
+                            <td class="indent-1">Dogs - Adults Dogs</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-2')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-2">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 3: Puppies - under 12 months old -->
+                        <tr>
+                            <td class="indent-1">Puppies - under 12 months old</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-3')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-3">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 4: Puppy Beds -->
+                        <tr>
+                            <td class="indent-2">Puppy Beds</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-4')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-4">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 5: Black Beds -->
+                        <tr>
+                            <td class="indent-3">Black Beds</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-5')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-5">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 6: padded -->
+                        <tr>
+                            <td class="indent-3">padded</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-6')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-6">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 7: Medium Beds -->
+                        <tr>
+                            <td class="indent-2">Medium Beds</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-7')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-7">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 8: Black Beds -->
+                        <tr>
+                            <td class="indent-3">Black Beds</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-8')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-8">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <!-- Row 9: Small Beds -->
+                        <tr>
+                            <td class="indent-2">Small Beds</td>
+                            <td class="action-cell">
+                                <span class="edit-btn" onclick="toggleDropdown(event, 'cat-dropdown-9')">Edit ▾</span>
+                                <div class="dropdown-menu" id="cat-dropdown-9">
+                                    <a href="#" onclick="event.preventDefault();">Remove</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         SERVICES DETAIL VIEW
+         ========================================= -->
+    <div id="servicesDetailView" class="view-container">
+        <div class="detail-layout">
+            
+            <div class="back-link" onclick="switchView('landingView')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                Back to Product & Services
+            </div>
+
+            <div class="detail-header">
+                <div class="detail-title-area">
+                    <div class="img-placeholder" style="width: 64px; height: 64px;">
+                        <svg viewBox="0 0 24 24" style="width: 32px; height: 32px;"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    </div>
+                    <h1>Services</h1>
+                </div>
+                <div class="detail-header-actions">
+                    <div class="more-dropdown-wrapper">
+                        <button class="btn-primary" onclick="toggleDetailMoreDropdown(event)">More actions ▾</button>
+                        <div class="more-actions-dropdown" id="detailMoreDropdown">
+                            <a href="#">Run report</a>
+                            <a href="#">View audit log</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-tabs">
+                <div class="detail-tab active">Details</div>
+            </div>
+
+            <div class="detail-cards">
+                <!-- Basic Info Card -->
+                <div class="detail-card">
+                    <div class="detail-card-header">
+                        <h3>Basic info</h3>
+                        <span class="edit-link">Edit</span>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-col">
+                            <span class="data-label">Name</span>
+                            <span class="data-value">Services</span>
+                        </div>
+                        <div class="data-col">
+                            <span class="data-label">Item type</span>
+                            <span class="data-value">Service</span>
+                        </div>
+                        <div class="data-col">
+                            <span class="data-label">SKU</span>
+                            <span class="data-value empty">-</span>
+                        </div>
+                        <div class="data-col">
+                            <span class="data-label">Category</span>
+                            <span class="data-value empty">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Card -->
+                <div class="detail-card">
+                    <div class="detail-card-header">
+                        <h3>Sales</h3>
+                        <span class="edit-link">Edit</span>
+                    </div>
+                    <div class="data-grid">
+                        <div class="data-col">
+                            <span class="data-label">Description</span>
+                            <span class="data-value empty">-</span>
+                        </div>
+                        <div class="data-col">
+                            <span class="data-label">Price/rate</span>
+                            <span class="data-value">$0.00</span>
+                        </div>
+                        <div class="data-col">
+                            <span class="data-label">Income account</span>
+                            <span class="data-value">Services</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- =========================================
+         INVENTORY ADJUSTMENT VIEW
+         ========================================= -->
+    <div id="inventoryAdjustmentView" class="view-container">
+        <div class="adjustment-view">
+            <div class="adjustment-header">
+                <div class="adjustment-header-top">
+                    <h1>Inventory Quantity Adjustment #87 <span class="beta-tag">BETA</span></h1>
+                    <div style="display:flex; gap:12px; color:#555;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="cursor:pointer;" onclick="switchView('landingView')"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </div>
+                </div>
+
+                <div class="adjustment-form-row">
+                    <div class="adjustment-form-group">
+                        <label>Adjustment date</label>
+                        <div class="input-with-icon">
+                            <input type="text" value="11/15/2023">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                        </div>
+                    </div>
+                    <div class="adjustment-form-group">
+                        <label>Reference number</label>
+                        <input type="text" value="87">
+                    </div>
+                    <div class="adjustment-form-group">
+                        <label>Store</label>
+                        <select>
+                            <option>Select...</option>
+                            <option>Main Store</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="adjustment-form-row">
+                    <div class="adjustment-form-group">
+                        <label>Adjustment Reason</label>
+                        <select>
+                            <option>Damaged Goods</option>
+                            <option>Theft</option>
+                            <option>Inventory Count</option>
+                        </select>
+                    </div>
+                    <div class="adjustment-form-group">
+                        <label>Inventory Adjustment Account <span>?</span></label>
+                        <select>
+                            <option>Inventory Shrinkage</option>
+                            <option>Cost of Goods Sold</option>
+                        </select>
+                    </div>
+                    <div style="flex:1;"></div>
+                </div>
+            </div>
+
+            <div class="adjustment-table-container">
+                <table class="adjustment-table">
+                    <thead>
+                        <tr>
+                            <th style="width:24px;"></th>
+                            <th style="width:40px;">#</th>
+                            <th>VARIANT NAME</th>
+                            <th>SKU</th>
+                            <th style="text-align:right;">QTY ON HAND</th>
+                            <th style="text-align:right;">NEW QTY</th>
+                            <th style="text-align:right;">CHANGE IN QTY</th>
+                            <th style="width:40px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="drag-cell">⣿</td>
+                            <td>1</td>
+                            <td>Collapsible Lunchbox-Blue</td>
+                            <td>CLPS-LB-GRN</td>
+                            <td style="text-align:right;">61</td>
+                            <td style="text-align:right;">61</td>
+                            <td style="text-align:right;">0</td>
+                            <td class="trash-icon">🗑</td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⣿</td>
+                            <td>2</td>
+                            <td>Bottle - Eco-Warrior-Blue/12 oz</td>
+                            <td>EW-WB-WHT-12</td>
+                            <td style="text-align:right;">0</td>
+                            <td style="text-align:right;">0</td>
+                            <td style="text-align:right;">0</td>
+                            <td class="trash-icon">🗑</td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⣿</td>
+                            <td>3</td>
+                            <td>Bottle - Eco-Warrior-Blue/18 oz</td>
+                            <td>EW-WB-WHT-18</td>
+                            <td style="text-align:right;">15</td>
+                            <td style="text-align:right;">15</td>
+                            <td style="text-align:right;">0</td>
+                            <td class="trash-icon">🗑</td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⣿</td>
+                            <td>4</td>
+                            <td>Bottle - Eco-Warrior-Blue/32 oz</td>
+                            <td>EW-WB-WHT-32</td>
+                            <td style="text-align:right;">63</td>
+                            <td style="text-align:right;">63</td>
+                            <td style="text-align:right;">0</td>
+                            <td class="trash-icon">🗑</td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⣿</td>
+                            <td>5</td>
+                            <td>Canvas Tote Bag</td>
+                            <td>CNVS-TTE</td>
+                            <td style="text-align:right;">20</td>
+                            <td style="text-align:right;">20</td>
+                            <td style="text-align:right;">0</td>
+                            <td class="trash-icon">🗑</td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⣿</td>
+                            <td>6</td>
+                            <td>Collapsible Lunchbox-Green</td>
+                            <td>CLPS-LB-BLU</td>
+                            <td style="text-align:right;">60</td>
+                            <td style="text-align:right;">60</td>
+                            <td style="text-align:right;">0</td>
+                            <td class="trash-icon">🗑</td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⣿</td>
+                            <td>7</td>
+                            <td>Bottle - Eco-Warrior-Green/12 oz</td>
+                            <td>EW-WB-GRN-12</td>
+                            <td style="text-align:right;">13</td>
+                            <td style="text-align:right;">13</td>
+                            <td style="text-align:right;">0</td>
+                            <td class="trash-icon">🗑</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="adjustment-footer">
+                <div class="left-actions">
+                    <button class="btn-link" onclick="switchView('landingView')">Cancel</button>
+                </div>
+                <div class="footer-right-actions">
+                    <button class="btn-save">Save</button>
+                    <button class="btn-save-close" onclick="switchView('landingView')">Save and close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         ORDERS TABLE VIEW
+         ========================================= -->
+    <div id="ordersView" class="view-container">
+        <nav class="top-header">
+            <div class="header-left">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Orders</h1>
+            </div>
+            <div class="header-right">
+                <span class="nav-link">Give feedback</span>
+                <span class="nav-link">⚙️</span>
+                <span class="nav-link">?</span>
+            </div>
+        </nav>
+        <div class="orders-layout">
+            <div class="orders-header">
+                <h1>Orders</h1>
+            </div>
+            <div class="orders-table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>ORDER #</th>
+                            <th>DATE</th>
+                            <th>CUSTOMER</th>
+                            <th>CHANNELS</th>
+                            <th>TOTAL</th>
+                            <th>STATUS</th>
+                            <th style="text-align:right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr onclick="switchView('orderDetailView')">
+                            <td style="font-weight:500; color:#0056b3;">#SO100</td>
+                            <td>September 16 2020</td>
+                            <td>The Coffee Store</td>
+                            <td>
+                                <span class="channel-icon shopify">S</span> Shopify
+                            </td>
+                            <td>$1,696.54</td>
+                            <td><span style="background:#e8f5e9; color:#1b5e20; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">Finalized</span></td>
+                            <td style="text-align:right;"><span style="color:#0056b3; font-weight:500; cursor:pointer;">Edit ▾</span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:500; color:#0056b3;">#SO101</td>
+                            <td>September 17 2020</td>
+                            <td>Acme Corp</td>
+                            <td>
+                                <span class="channel-icon ebay">e</span> eBay
+                            </td>
+                            <td>$540.00</td>
+                            <td><span style="background:#fff3e0; color:#e65100; padding:2px 8px; border-radius:12px; font-size:11px; font-weight:600;">Draft</span></td>
+                            <td style="text-align:right;"><span style="color:#0056b3; font-weight:500; cursor:pointer;">Edit ▾</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <span>1 - 2 of 2 items</span>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <span class="page-btn disabled">‹</span>
+                        <span>Page</span>
+                        <span class="page-btn">1</span>
+                        <span>of 1</span>
+                        <span class="page-btn disabled">›</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         ORDER DETAIL VIEW (#SO100)
+         ========================================= -->
+    <div id="orderDetailView" class="view-container">
+        <div class="order-detail-layout">
+            
+            <div class="order-detail-header">
+                <h1>Orders / #SO100</h1>
+                <div class="order-detail-header-actions">
+                    <button class="btn-outline">Clone sales order</button>
+                    <button class="btn-primary">New sales order</button>
+                    <button class="btn-outline" style="padding: 8px 12px; border-radius: 50%;">?</button>
+                    <button class="btn-outline" style="padding: 8px 12px; border-radius: 50%;">Help</button>
+                </div>
+            </div>
+
+            <div class="order-detail-body">
+                
+                <!-- Main Content Area -->
+                <div class="order-main-content">
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                        <div style="display:flex; align-items:center; gap:16px;">
+                            <h2 style="font-size:22px; font-weight:500;">The Coffee Store</h2>
+                            <span style="background:#e8f5e9; color:#1b5e20; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600;">Finalized</span>
+                            <span style="background:#e0f2f1; color:#00695c; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600;">B2B eCommerce</span>
+                            <span style="background:#f0f0f0; padding:4px 8px; border-radius:4px; font-size:12px; display:flex; align-items:center; gap:4px;">
+                                <span class="channel-icon shopify" style="width:16px; height:16px; font-size:10px;">S</span> Shopify
+                            </span>
+                        </div>
+                        <div style="display:flex; gap:8px;">
+                            <button class="btn-outline" style="padding:4px 12px;">Email</button>
+                            <button class="btn-outline" style="padding:4px 12px;">Print</button>
+                            <button class="btn-outline" style="padding:4px 12px;">Preview ▾</button>
+                            <button class="btn-outline" style="padding:4px 12px;">Edit Order</button>
+                            <button class="btn-outline" style="padding:4px 12px;">Void</button>
+                        </div>
+                    </div>
+
+                    <div class="order-info-grid">
+                        <div>
+                            <div class="order-info-item" style="margin-bottom:12px;">
+                                <span class="label">Bill To</span>
+                                <span class="value">Head Office</span>
+                            </div>
+                            <div class="order-info-item" style="margin-bottom:12px;">
+                                <span class="label">Ship To</span>
+                                <span class="value">The Coffee Store</span>
+                            </div>
+                            <div class="order-info-item">
+                                <span class="label">Ship From</span>
+                                <span class="value">Primary Warehouse</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="order-info-item" style="margin-bottom:12px;">
+                                <span class="label">Issue Date</span>
+                                <span class="value">September 16 2020</span>
+                            </div>
+                            <div class="order-info-item" style="margin-bottom:12px;">
+                                <span class="label">Shipment Date</span>
+                                <span class="value">September 23 2020</span>
+                            </div>
+                            <div class="order-info-item">
+                                <span class="label">Email</span>
+                                <span class="value">hello@thecoffeestore.com</span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="order-info-item" style="margin-bottom:12px;">
+                                <span class="label">Currency</span>
+                                <span class="value">United States Dollar</span>
+                            </div>
+                            <div class="order-info-item">
+                                <span class="label">Totals Are</span>
+                                <span class="value">Tax Exclusive</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th style="text-align:right;">Quantity</th>
+                                <th style="text-align:right;">Available</th>
+                                <th style="text-align:right;">Price ($)</th>
+                                <th style="text-align:right;">Discount</th>
+                                <th style="text-align:right;">Tax</th>
+                                <th style="text-align:right;">Total ($)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="item-cell">
+                                        <div class="item-img">☕</div>
+                                        <div>
+                                            <div style="font-weight:500;">Smart Coffee Grinder</div>
+                                            <div style="font-size:11px; color:#777;">Medium / Aqua Blue</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="qty">1</td>
+                                <td class="qty">6</td>
+                                <td class="price">149.00</td>
+                                <td class="price">5%</td>
+                                <td class="price">7%</td>
+                                <td class="total">141.55</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-cell">
+                                        <div class="item-img">🍵</div>
+                                        <div>
+                                            <div style="font-weight:500;">Stonewear Mug</div>
+                                            <div style="font-size:11px; color:#777;">Small / Tan Finish</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="qty">16</td>
+                                <td class="qty">14</td>
+                                <td class="price">80.00</td>
+                                <td class="price">5%</td>
+                                <td class="price">7%</td>
+                                <td class="total">1,216.00</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="item-cell">
+                                        <div class="item-img">🥤</div>
+                                        <div>
+                                            <div style="font-weight:500;">Colorful Reusable Cups</div>
+                                            <div style="font-size:11px; color:#777;">Small / Teal - Red - Purple</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="qty">8</td>
+                                <td class="qty">12</td>
+                                <td class="price">30.00</td>
+                                <td class="price">5%</td>
+                                <td class="price">7%</td>
+                                <td class="total">228.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="order-totals">
+                        <div class="row">
+                            <span>Total Units</span>
+                            <span>25</span>
+                        </div>
+                        <div class="row">
+                            <span>Subtotal</span>
+                            <span>$1,585.55</span>
+                        </div>
+                        <div class="row">
+                            <span>Plus Tax (7%)</span>
+                            <span>$110.99</span>
+                        </div>
+                        <div class="row total">
+                            <span>Total (USD)</span>
+                            <span>$1,696.54</span>
+                        </div>
+                        <div class="row total">
+                            <span>Base Total (USD)</span>
+                            <span>$1,696.54</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Sidebar Area -->
+                <div class="order-sidebar">
+                    
+                    <div class="sidebar-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h3>Order #SO100</h3>
+                            <span style="color:#1b5e20; font-size:12px; font-weight:600;">Finalized</span>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h3>Invoices</h3>
+                            <span style="color:#c0392b; font-size:12px;">$1,696.54 to invoice</span>
+                        </div>
+                        <div class="sidebar-action">
+                            <span>+</span> Create a <a href="#">manual invoice</a> with any or all of the items in this order.
+                        </div>
+                        <div class="sidebar-action">
+                            <span>></span> Or <a href="#">automatically create one</a> with smart defaults.
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:12px;">
+                            <button class="btn-outline" style="flex:1; justify-content:center; padding:6px;">+ Manual</button>
+                            <button class="btn-primary" style="flex:1; justify-content:center; padding:6px;">▶ Invoice all</button>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h3>Payments</h3>
+                            <span style="color:#c0392b; font-size:12px;">$1,696.54 to pay</span>
+                        </div>
+                        <div class="sidebar-action">
+                            <span>></span> Create an invoice first before making a payment.
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h3>Shipments</h3>
+                            <span style="color:#1b5e20; font-size:12px;">25 to fulfill</span>
+                        </div>
+                        <div class="sidebar-action">
+                            <span>+</span> Create a <a href="#">partial shipment</a> or <a href="#">pack all of the products</a> in this order.
+                        </div>
+                        <div class="sidebar-action">
+                            <span>✓</span> Once packed, fulfill the shipment to reduce stock levels and add delivery details.
+                        </div>
+                        <div class="sidebar-action">
+                            <span>✓</span> After fulfilling your shipments, you will be able to create returns if needed
+                        </div>
+                        <div style="display:flex; gap:8px; margin-top:12px;">
+                            <button class="btn-outline" style="flex:1; justify-content:center; padding:6px;">+ Manual</button>
+                            <button class="btn-primary" style="flex:1; justify-content:center; padding:6px;">▶ Pack All</button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            
+            <div style="background:#333; color:#fff; padding:8px 24px; font-size:12px; text-align:center;">
+                Showing Order 1 of 6 &nbsp;&nbsp; <button style="background:#555; color:#fff; border:none; padding:4px 12px; border-radius:4px; cursor:pointer;">Previous</button> &nbsp; <button style="background:#555; color:#fff; border:none; padding:4px 12px; border-radius:4px; cursor:pointer;">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // View Switcher
+        function switchView(viewId) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+
+        // Toggle Product Drawer
+        function openProductDrawer() {
+            document.getElementById('productDrawer').classList.add('open');
+        }
+        function toggleProductDrawer(event) {
+            if (event) event.stopPropagation();
+            document.getElementById('productDrawer').classList.toggle('open');
+        }
+
+        // Toggle Customize Drawer
+        function toggleCustomize(event) {
+            if (event) event.stopPropagation();
+            const drawer = document.getElementById('customizeDrawer');
+            drawer.classList.toggle('open');
+        }
+
+        // Toggle Accordion in Drawer
+        function toggleAccordion(header) {
+            const section = header.closest('.acc-section');
+            section.classList.toggle('open');
+        }
+
+        // Toggle Sections in Product Drawer
+        function toggleSection(header) {
+            const section = header.closest('.drawer-section');
+            section.classList.toggle('collapsed');
+        }
+
+        // Toggle Filters Popover
+        function toggleFiltersPopover(event) {
+            if (event) event.stopPropagation();
+            const popover = document.getElementById('filtersPopover');
+            if (popover.style.display === 'none' || popover.style.display === '') {
+                popover.style.display = 'block';
+            } else {
+                popover.style.display = 'none';
+            }
+        }
+
+        // Toggle More Dropdown (Landing)
+        function toggleMoreDropdown(event) {
+            if (event) event.stopPropagation();
+            const dropdown = document.getElementById('moreDropdown');
+            dropdown.classList.toggle('open');
+        }
+
+        // Toggle More Dropdown (Detail)
+        function toggleDetailMoreDropdown(event) {
+            if (event) event.stopPropagation();
+            const dropdown = document.getElementById('detailMoreDropdown');
+            dropdown.classList.toggle('open');
+        }
+
+        // Categories Dropdown
+        function toggleDropdown(event, dropdownId) {
+            if (event) event.stopPropagation();
+            document.querySelectorAll('.dropdown-menu').forEach(d => {
+                if (d.id !== dropdownId) d.classList.remove('open');
+            });
+            const dropdown = document.getElementById(dropdownId);
+            if (dropdown) {
+                dropdown.classList.toggle('open');
+            }
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            // Close More Dropdown
+            if (!event.target.closest('.more-dropdown-wrapper')) {
+                document.getElementById('moreDropdown').classList.remove('open');
+                document.getElementById('detailMoreDropdown').classList.remove('open');
+            }
+            // Close Filters Popover
+            const filterPopover = document.getElementById('filtersPopover');
+            if (filterPopover.style.display === 'block' && !event.target.closest('.filters-popover') && !event.target.closest('.filter-link')) {
+                filterPopover.style.display = 'none';
+            }
+            // Close Categories Dropdowns
+            if (!event.target.closest('.edit-btn') && !event.target.closest('.dropdown-menu')) {
+                document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('open'));
+            }
+        });
+    </script>
+</body>
+</html>

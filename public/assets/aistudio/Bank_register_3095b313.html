@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Register</title>
+    <style>
+        /* Base Reset & Monochrome Tokens */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 13px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        a:hover { text-decoration: underline; }
+
+        /* Top Header Section */
+        .top-header {
+            background-color: #ffffff;
+            padding: 16px 24px;
+            border-bottom: 1px solid #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .title-row h1 {
+            font-size: 26px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .account-selector {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .account-selector select {
+            padding: 6px 32px 6px 12px;
+            border: 1px solid #000;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: #fff;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            background-size: 14px;
+            width: 140px;
+            cursor: pointer;
+        }
+
+        .balance-info {
+            font-size: 12px;
+            color: #555;
+            line-height: 1.2;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        .ending-balance-label {
+            font-size: 11px;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .ending-balance-amount {
+            font-size: 28px;
+            font-weight: 400;
+            color: #000;
+        }
+
+        /* Table Container */
+        .table-container {
+            flex: 1;
+            overflow: auto;
+            background-color: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background-color: #f9f9f9;
+            z-index: 10;
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #000;
+            padding: 10px 12px;
+            border-bottom: 1px solid #000;
+            border-right: 1px solid #e0e0e0;
+            white-space: nowrap;
+            vertical-align: top;
+        }
+        
+        th:last-child {
+            border-right: none;
+        }
+
+        .th-sub {
+            display: block;
+            font-size: 10px;
+            font-weight: 400;
+            color: #666;
+            text-transform: none;
+            margin-top: 4px;
+        }
+
+        /* Column Widths */
+        .col-date { width: 100px; }
+        .col-ref { width: 130px; }
+        .col-payee { width: 280px; }
+        .col-memo { width: 200px; }
+        .col-class { width: 120px; }
+        .col-foreign { width: 120px; }
+        .col-payment { width: 120px; text-align: right; }
+        .col-deposit { width: 120px; text-align: right; }
+        .col-check { width: 40px; text-align: center; border-right: 1px solid #e0e0e0; }
+        .col-balance { width: 100px; text-align: right; }
+
+        /* Table Body */
+        td {
+            padding: 6px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            border-right: 1px solid #f0f0f0;
+            color: #000;
+            white-space: nowrap;
+            vertical-align: middle;
+            font-size: 13px;
+        }
+        td:last-child {
+            border-right: none;
+        }
+
+        .row-main {
+            height: 32px;
+        }
+        
+        .row-sub {
+            height: 32px;
+        }
+
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .text-muted { color: #555; }
+        
+        .ref-text {
+            color: #000;
+            font-size: 12px;
+        }
+
+        .icon-copy {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            fill: #555;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .table-footer {
+            padding: 12px 24px;
+            background-color: #fff;
+            border-top: 1px solid #000;
+            font-size: 14px;
+            color: #000;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .table-footer:hover {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="header-left">
+            <div class="back-link">
+                <span>‹</span> <a href="#">Back to Chart of Accounts</a>
+            </div>
+            <div class="title-row">
+                <h1>Bank Register</h1>
+                <div class="account-selector">
+                    <select>
+                        <option>Checking</option>
+                    </select>
+                    <div class="balance-info">Bank Balance<br>$0.00</div>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="ending-balance-label">Ending Balance</div>
+            <div class="ending-balance-amount">$605,854.36</div>
+        </div>
+    </header>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th class="col-date">Date</th>
+                    <th class="col-ref">Ref No.<br><span class="th-sub">Type ▾</span></th>
+                    <th class="col-payee">Payee<br><span class="th-sub">Account</span></th>
+                    <th class="col-memo">Memo</th>
+                    <th class="col-class">Class<br><span class="th-sub">Location</span></th>
+                    <th class="col-foreign">Foreign Currency<br><span class="th-sub">Exchange Rate</span></th>
+                    <th class="col-payment">Payment (USD)</th>
+                    <th class="col-deposit">Deposit (USD)</th>
+                    <th class="col-check">
+                        <svg class="icon-copy" viewBox="0 0 24 24" style="width: 14px; height: 14px;"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    </th>
+                    <th class="col-balance">Balan...</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Row 1 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>101 Advertising</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td class="text-center"><svg class="icon-copy" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg></td>
+                    <td></td>
+                </tr>
+                <!-- Row 2 -->
+                <tr class="row-sub">
+                    <td>06/29/2018</td>
+                    <td></td>
+                    <td>Aldrin Sarco (vendor)</td>
+                    <td></td>
+                    <td>Department 1</td>
+                    <td></td>
+                    <td class="text-right">$500.00</td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 3 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>101 Advertising</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Row 4 -->
+                <tr class="row-sub">
+                    <td>06/29/2018</td>
+                    <td></td>
+                    <td>Aldrin Sarco (vendor)</td>
+                    <td></td>
+                    <td>Department 1</td>
+                    <td></td>
+                    <td class="text-right">$500.00</td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 5 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>101 Advertising</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Row 6 -->
+                <tr class="row-sub">
+                    <td>06/29/2018</td>
+                    <td></td>
+                    <td>Aldrin Sarco (vendor)</td>
+                    <td></td>
+                    <td>Condo 2</td>
+                    <td></td>
+                    <td class="text-right">$0.00</td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 7 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>101 Advertising</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Row 8 -->
+                <tr class="row-sub">
+                    <td>06/29/2018</td>
+                    <td></td>
+                    <td>Aldrin Sarco (vendor)</td>
+                    <td></td>
+                    <td>Condo 2</td>
+                    <td></td>
+                    <td class="text-right">$0.00</td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 9 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>101 Advertising</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Row 10 -->
+                <tr class="row-sub">
+                    <td>12/10/2018</td>
+                    <td></td>
+                    <td>002 Ana</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right">$300.00</td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 11 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td class="text-muted">-Split-</td>
+                    <td></td>
+                    <td>location 1</td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Row 12 -->
+                <tr class="row-sub">
+                    <td>12/11/2018</td>
+                    <td></td>
+                    <td>Aldrin Sarco (vendor)</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right">$500.00</td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 13 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>101 Advertising</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Row 14 -->
+                <tr class="row-sub">
+                    <td>01/15/2019</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right">$1,000.00</td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 15 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>Checking</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <!-- Row 16 -->
+                <tr class="row-sub">
+                    <td>01/15/2019</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right">$1,000.00</td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                </tr>
+                <!-- Row 17 -->
+                <tr class="row-main">
+                    <td></td>
+                    <td class="ref-text">Expense</td>
+                    <td>Checking</td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="text-right"></td>
+                    <td class="text-right"></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="table-footer">
+        <span>Add expense</span>
+        <span>▾</span>
+    </div>
+
+</body>
+</html>

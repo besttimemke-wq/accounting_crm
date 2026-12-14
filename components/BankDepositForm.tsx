@@ -18,9 +18,11 @@ import {
   Repeat,
   Check,
   ShieldCheck,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useWorkspace } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 interface DepositLine {
   id: string;
@@ -114,6 +116,7 @@ export default function BankDepositForm() {
   const [recurringOpen, setRecurringOpen] = useState(false);
   const [recurringCadence, setRecurringCadence] = useState('Monthly');
   const [saveMenuOpen, setSaveMenuOpen] = useState(false);
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   const currentAccountBalance = useMemo(() => {
     if (account === 'Cash') return metrics.cashAccountBalance;
@@ -771,6 +774,14 @@ export default function BankDepositForm() {
               <Repeat className="h-3.5 w-3.5 text-neutral-500" />
               <span>Make recurring</span>
             </button>
+            <button
+              type="button"
+              onClick={() => setLayoutCustomizeOpen(true)}
+              className="inline-flex items-center gap-1.5 hover:text-neutral-950 hover:underline whitespace-nowrap"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+              <span>Customize</span>
+            </button>
           </div>
 
           <div className="relative inline-flex rounded-lg bg-emerald-800 text-white shadow-xs">
@@ -1124,6 +1135,24 @@ export default function BankDepositForm() {
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Bank Deposit"
+        docNumber={account}
+        recipientName={account}
+        docDate={depositDate}
+        lines={lines.map((l) => ({
+          title: l.receivedFrom || l.account || 'Deposit line',
+          description: l.description,
+          qty: 1,
+          rate: Number(l.amount) || 0,
+          amount: Number(l.amount) || 0,
+        }))}
+        subtotal={otherFundsTotal}
+        total={totalDeposit}
+      />
     </div>
   );
 }

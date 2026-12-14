@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Credit & Recurring</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Views */
+        .view-container { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+        .view-container.active { display: flex; }
+
+        /* Top Nav */
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .nav-left { font-weight: 500; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .nav-left svg { width: 20px; height: 20px; stroke: #111; fill: none; }
+        .nav-left h1 { font-size: 20px; font-weight: 400; }
+        .nav-right { display: flex; align-items: center; gap: 16px; color: #555; }
+        .nav-right .icon-btn { cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: none; border: none; color: #555; }
+        .nav-right .icon-btn:hover { background: #f0f0f0; }
+        .nav-right .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
+        .nav-right .icon-btn.sparkle { color: #0056b3; font-size: 18px; }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            background: #ffffff;
+        }
+
+        /* Form Section */
+        .form-section { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+        .form-row { display: flex; gap: 16px; align-items: flex-start; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+        .form-group label { font-size: 12px; color: #555; }
+        .form-group input[type="text"],
+        .form-group select,
+        .form-group textarea {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+            color: #111;
+            outline: none;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: #0d472b; }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+
+        .input-with-btn { display: flex; }
+        .input-with-btn input { border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1; border-right: none; }
+        .input-with-btn select { border-top-left-radius: 0; border-bottom-left-radius: 0; width: 40px; background-color: #f4f5f7; color: #555; cursor: pointer; }
+
+        .w-300 { width: 300px; }
+        .w-140 { width: 140px; }
+        .w-100 { width: 100px; }
+
+        .top-right-amount { margin-left: auto; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+        .top-right-amount .label { font-size: 11px; color: #555; letter-spacing: 0.04em; margin-bottom: 4px; }
+        .top-right-amount .amount { font-size: 28px; font-weight: 400; }
+
+        /* Table Area */
+        .table-section { border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; margin-bottom: 24px; position: relative; }
+        .table-toolbar { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e0e0e0; }
+        .table-toolbar span { cursor: pointer; color: #555; font-size: 16px; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 11px; font-weight: 500; color: #555; padding: 10px 16px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+        td { padding: 8px 16px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; }
+        td input { width: 100%; border: none; background: transparent; padding: 4px 0; outline: none; font-family: inherit; font-size: 13px; }
+        td input:focus { box-shadow: 0 1px 0 #0d472b; }
+        .line-num { width: 40px; text-align: center; color: #555; font-size: 12px; }
+        .drag-handle { width: 24px; text-align: center; color: #999; cursor: grab; }
+        .amount-cell { text-align: right; }
+        .row-actions { display: flex; gap: 8px; justify-content: flex-end; color: #555; }
+        .row-actions span { cursor: pointer; }
+        
+        .table-footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #fff; border-top: 1px solid #e0e0e0; }
+        .table-footer .left-actions { display: flex; gap: 8px; }
+        .total-row { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 16px; font-weight: 500; }
+        
+        .btn-outline { background-color: #fff; color: #111; border: 1px solid #ccc; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; }
+        .btn-outline:hover { border-color: #888; }
+
+        /* Bottom Section */
+        .bottom-fields { display: flex; gap: 32px; margin-bottom: 24px; }
+        .bottom-fields .form-group { flex: 1; max-width: 400px; }
+        .attachment-box { border: 1px dashed #ccc; border-radius: 4px; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-height: 90px; justify-content: center; }
+        .attachment-box .link { color: #0056b3; cursor: pointer; font-size: 12px; }
+        
+        /* Footer Bar */
+        .footer-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; background: #fff; border-top: 1px solid #e0e0e0; flex-shrink: 0; }
+        .footer-left { display: flex; align-items: center; gap: 16px; }
+        .footer-center { display: flex; gap: 24px; font-size: 12px; color: #555; }
+        .footer-center span { cursor: pointer; }
+        .footer-right { display: flex; align-items: center; gap: 12px; }
+
+        .btn-primary { background-color: #0d472b; color: #fff; border: 1px solid #0d472b; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; }
+        .btn-primary:hover { background-color: #082d1b; }
+        .btn-primary-group { display: flex; }
+        .btn-primary-group .btn-primary:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; }
+        .btn-primary-group .btn-primary:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; padding: 8px 10px; }
+
+        /* Custom Dropdowns */
+        .dropdown-wrapper { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 100%; z-index: 100; display: none; flex-direction: column; max-height: 250px; overflow-y: auto; padding: 4px 0; margin-top: 2px; }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-menu .dropdown-header { display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 13px; color: #0056b3; cursor: pointer; border-bottom: 1px solid #e0e0e0; }
+        .dropdown-menu .dropdown-item { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 13px; cursor: pointer; color: #111; }
+        .dropdown-menu .dropdown-item:hover { background: #f4f5f7; }
+        .dropdown-menu .dropdown-item.selected { background: #e8f5e9; color: #0d472b; }
+        .dropdown-menu .dropdown-item .subtype { color: #777; font-size: 11px; }
+
+        /* Customize Side Panel */
+        .customize-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 380px;
+            height: 100%;
+            background: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.2s ease-in-out;
+        }
+        .customize-panel.open { transform: translateX(0); }
+        .customize-header { padding: 16px 24px; border-bottom: 1px solid #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
+        .customize-header h2 { font-size: 18px; font-weight: 400; }
+        .customize-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #555; }
+        .customize-body { padding: 24px; flex: 1; overflow-y: auto; }
+        .customize-body p { font-size: 12px; color: #555; margin-bottom: 24px; }
+        .customize-option { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; margin-bottom: 12px; }
+        .customize-option input { width: 16px; height: 16px; accent-color: #0d472b; cursor: pointer; }
+
+        /* Recurring Header */
+        .recurring-header { padding: 16px 32px; background: #f4f5f7; border-bottom: 1px solid #e0e0e0; margin-bottom: 24px; }
+        .recurring-header h2 { font-size: 20px; font-weight: 400; }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         VENDOR CREDIT (LANDING)
+         ========================================= -->
+    <div id="vendorCreditView" class="view-container active">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Vendor Credit</h1>
+            </div>
+            <div class="nav-right">
+                <span style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    Give feedback
+                </span>
+                <button class="icon-btn" onclick="toggleCustomizePanel()"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+                <button class="icon-btn sparkle">✦</button>
+                <button class="icon-btn" onclick="switchView('landingView')"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </nav>
+
+        <div class="main-layout">
+            <div class="form-section">
+                <div class="form-row" style="align-items: flex-start;">
+                    <div class="form-group w-300" style="position: relative;">
+                        <label>Vendor</label>
+                        <div class="input-with-btn">
+                            <input type="text" placeholder="Choose a vendor" id="vendorInput" onfocus="openVendorDropdown()">
+                            <select style="width:40px;"><option></option></select>
+                        </div>
+                        <div class="dropdown-menu" id="vendorDropdown">
+                            <div class="dropdown-header">+ Add new</div>
+                            <div class="dropdown-item"><span>Microsoft</span><span class="subtype">Vendor</span></div>
+                        </div>
+                    </div>
+                    <div class="top-right-amount">
+                        <div class="label">CREDIT AMOUNT</div>
+                        <div class="amount">$0.00</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group w-300">
+                        <label>Mailing address</label>
+                        <textarea style="min-height:100px;"></textarea>
+                    </div>
+                    <div class="form-group w-140">
+                        <label>Payment date</label>
+                        <input type="text" value="12/13/2026">
+                    </div>
+                    <div class="form-group w-140">
+                        <label>Ref no.</label>
+                        <input type="text">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-toolbar">
+                    <span>⚙</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:24px;"></th>
+                            <th style="width:40px;"></th>
+                            <th>CATEGORY</th>
+                            <th>DESCRIPTION</th>
+                            <th style="width:120px; text-align:right;">AMOUNT</th>
+                            <th style="width:50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">1</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">2</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div class="left-actions">
+                        <button class="btn-outline">Add lines</button>
+                        <button class="btn-outline">Clear all lines</button>
+                    </div>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span>$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-fields">
+                <div class="form-group">
+                    <label>Memo</label>
+                    <textarea style="min-height:100px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attachments</label>
+                    <div class="attachment-box">
+                        <span class="link">Add attachment</span>
+                        <span style="font-size:11px; color:#555;">Max file size: 20 MB</span>
+                        <span class="link">Show existing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button class="btn-outline" style="border:none; color:#0056b3;" onclick="switchView('landingView')">Cancel</button>
+            </div>
+            <div class="footer-center">
+                <span onclick="switchView('recurringVendorCreditView')">Make recurring</span>
+            </div>
+            <div class="footer-right">
+                <button class="btn-outline">Save</button>
+                <div class="btn-primary-group">
+                    <button class="btn-primary">Save and close</button>
+                    <button class="btn-primary">▼</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         RECURRING VENDOR CREDIT VIEW
+         ========================================= -->
+    <div id="recurringVendorCreditView" class="view-container">
+        <nav class="top-nav">
+            <div class="nav-left" onclick="switchView('vendorCreditView')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Vendor Credit</h1>
+            </div>
+            <div class="nav-right">
+                <span style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    Give feedback
+                </span>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+                <button class="icon-btn sparkle">✦</button>
+                <button class="icon-btn" onclick="switchView('vendorCreditView')"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </nav>
+
+        <div class="main-layout">
+            <div class="recurring-header" style="margin-top: -24px; margin-left: -32px; margin-right: -32px; border-top: 1px solid #e0e0e0;">
+                <h2>Recurring Vendor Credit</h2>
+            </div>
+
+            <div class="form-section">
+                <div class="form-row" style="align-items: flex-start;">
+                    <div class="form-group w-100">
+                        <label>Template name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group w-140">
+                        <label>Type</label>
+                        <select>
+                            <option>Scheduled</option>
+                            <option>Reminder</option>
+                            <option>Unscheduled</option>
+                        </select>
+                    </div>
+                    <div class="form-group w-100">
+                        <label>Create</label>
+                        <input type="text" value="0">
+                    </div>
+                    <div class="form-group" style="padding-bottom:8px;">
+                        <span style="font-size:13px; color:#555;">days in advance</span>
+                    </div>
+                </div>
+
+                <div class="form-row" style="align-items: flex-start;">
+                    <div class="form-group w-300" style="position: relative;">
+                        <label>Vendor</label>
+                        <div class="input-with-btn">
+                            <input type="text" placeholder="Choose a vendor" id="recurringVendorInput" onfocus="openRecurringVendorDropdown()">
+                            <select style="width:40px;"><option></option></select>
+                        </div>
+                        <div class="dropdown-menu" id="recurringVendorDropdown">
+                            <div class="dropdown-header">+ Add new</div>
+                            <div class="dropdown-item"><span>Microsoft</span><span class="subtype">Vendor</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row" style="align-items: flex-end; flex-wrap: wrap; gap: 12px; border-top: 1px solid #e0e0e0; padding-top: 16px;">
+                    <div class="form-group w-100">
+                        <label>Interval</label>
+                        <select>
+                            <option>Monthly</option>
+                            <option>Daily</option>
+                            <option>Weekly</option>
+                        </select>
+                    </div>
+                    <div class="form-group w-100">
+                        <label>&nbsp;</label>
+                        <select>
+                            <option>day</option>
+                            <option>first</option>
+                            <option>last</option>
+                        </select>
+                    </div>
+                    <div class="form-group w-100">
+                        <label>&nbsp;</label>
+                        <select>
+                            <option>1st</option>
+                            <option>2nd</option>
+                            <option>3rd</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="padding-bottom:8px;">
+                        <span style="font-size:13px; color:#555;">of every</span>
+                    </div>
+                    <div class="form-group w-100">
+                        <label>&nbsp;</label>
+                        <input type="text" value="1">
+                    </div>
+                    <div class="form-group" style="padding-bottom:8px;">
+                        <span style="font-size:13px; color:#555;">month(s)</span>
+                    </div>
+                    <div class="form-group w-140">
+                        <label>Start date</label>
+                        <input type="text" placeholder="MM/DD/YYYY">
+                    </div>
+                    <div class="form-group w-140">
+                        <label>End</label>
+                        <select>
+                            <option>None</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group w-300">
+                        <label>Mailing address</label>
+                        <textarea style="min-height:100px;"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-toolbar">
+                    <span>⚙</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:24px;"></th>
+                            <th style="width:40px;"></th>
+                            <th>CATEGORY</th>
+                            <th>DESCRIPTION</th>
+                            <th style="width:120px; text-align:right;">AMOUNT</th>
+                            <th style="width:50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">1</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">2</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div class="left-actions">
+                        <button class="btn-outline">Add lines</button>
+                        <button class="btn-outline">Clear all lines</button>
+                    </div>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span>$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-fields">
+                <div class="form-group">
+                    <label>Memo</label>
+                    <textarea style="min-height:100px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attachments</label>
+                    <div class="attachment-box">
+                        <span class="link">Add attachment</span>
+                        <span style="font-size:11px; color:#555;">Max file size: 20 MB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button class="btn-outline" style="border:none; color:#0056b3;" onclick="switchView('vendorCreditView')">Cancel</button>
+            </div>
+            <div class="footer-center">
+                <span onclick="switchView('vendorCreditView')">Cancel make recurring</span>
+            </div>
+            <div class="footer-right">
+                <button class="btn-primary">Save template</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         CUSTOMIZE PANEL (Overlay)
+         ========================================= -->
+    <div class="customize-panel" id="customizePanel">
+        <div class="customize-header">
+            <h2>Choose what you use</h2>
+            <button class="customize-close" onclick="toggleCustomizePanel()">✕</button>
+        </div>
+        <div class="customize-body">
+            <p>Changes you make here apply to all vendor credit forms.</p>
+            <label class="customize-option">
+                <input type="checkbox" checked> Tags
+            </label>
+        </div>
+    </div>
+
+    <!-- Placeholder for Landing View to return to if needed -->
+    <div id="landingView" class="view-container">
+        <div class="main-layout" style="align-items: center; justify-content: center; height: 100%;">
+            <h1 style="font-size: 24px; font-weight: 400; color: #555;">Landing Page</h1>
+        </div>
+    </div>
+
+    <script>
+        // View Switcher
+        function switchView(viewId) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+
+        // Customize Panel
+        function toggleCustomizePanel() {
+            document.getElementById('customizePanel').classList.toggle('open');
+        }
+
+        // Dropdown logic
+        function openVendorDropdown() {
+            document.getElementById('vendorDropdown').classList.add('open');
+        }
+        function openRecurringVendorDropdown() {
+            document.getElementById('recurringVendorDropdown').classList.add('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            // Close vendor dropdowns
+            if (!e.target.closest('#vendorInput') && !e.target.closest('#vendorDropdown')) {
+                document.getElementById('vendorDropdown').classList.remove('open');
+            }
+            if (!e.target.closest('#recurringVendorInput') && !e.target.closest('#recurringVendorDropdown')) {
+                document.getElementById('recurringVendorDropdown').classList.remove('open');
+            }
+            // Close customize panel if clicking outside
+            if (!e.target.closest('#customizePanel') && !e.target.closest('.icon-btn')) {
+                // Note: We use the gear icon's onclick to toggle it specifically, 
+                // so clicking outside will close it.
+                document.getElementById('customizePanel').classList.remove('open');
+            }
+        });
+
+        // Handle vendor selection
+        document.querySelectorAll('#vendorDropdown .dropdown-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.getElementById('vendorInput').value = this.querySelector('span').textContent;
+                document.getElementById('vendorDropdown').classList.remove('open');
+            });
+        });
+        document.querySelectorAll('#recurringVendorDropdown .dropdown-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.getElementById('recurringVendorInput').value = this.querySelector('span').textContent;
+                document.getElementById('recurringVendorDropdown').classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>

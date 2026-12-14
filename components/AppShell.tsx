@@ -61,7 +61,7 @@ interface AppShellProps {
   onSidebarAction: (actionId: string) => void;
   onOpenQuickCreate: () => void;
   onOpenFavorites: () => void;
-  onOpenAnalyticsModal: () => void;
+  onOpenAnalyticsModal?: () => void;
   onExportSummary: () => void;
   onTriggerSearchAction: (query: string, actionId?: string) => void;
   notificationCount?: number;
@@ -69,7 +69,6 @@ interface AppShellProps {
 
 const RAIL_ICONS: { id: RailSectionId; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: CalendarDays },
-  { id: 'overview', label: 'Overview', icon: LayoutGrid },
   { id: 'contacts', label: 'Contacts', icon: Users },
   { id: 'crm', label: 'CRM Tools', icon: Share2 },
   { id: 'products', label: 'Catalog', icon: Package },
@@ -103,6 +102,7 @@ const SIDEBAR_ICON_MAP: Record<string, React.ComponentType<{ className?: string 
   Receipt,
   FileText,
   CreditCard,
+  BarChart2,
   Store,
   Link2,
   Headphones,
@@ -123,7 +123,6 @@ export default function AppShell({
   onSidebarAction,
   onOpenQuickCreate,
   onOpenFavorites,
-  onOpenAnalyticsModal,
   onExportSummary,
   onTriggerSearchAction,
   notificationCount = 2,
@@ -183,6 +182,9 @@ export default function AppShell({
     if (pathname === '/recurring-payment') return 'create-recurring-payment';
     if (pathname === '/record-expense') return 'record-expense';
     if (pathname === '/bills' || pathname === '/pay-bills') return 'pay-bills';
+    if (pathname === '/upload-bills') return 'upload-multiple-bills';
+    if (pathname === '/vendor-credit') return 'create-vendor-credit';
+    if (pathname.startsWith('/vendors')) return 'vendors';
     if (pathname === '/create-bill') return 'create-bill';
     if (pathname === '/create-check') return 'create-check';
     if (pathname === '/create-invoice') return 'create-invoice';
@@ -193,6 +195,30 @@ export default function AppShell({
     if (pathname === '/create-statement') return 'create-statement';
     if (pathname === '/add-bank-deposit') return 'deposits-nav';
     if (pathname.startsWith('/customers')) return 'contacts-root';
+    if (pathname.startsWith('/employees')) return 'employees';
+    if (pathname.startsWith('/products-services')) return 'catalog';
+    if (pathname.startsWith('/journal-entry')) return 'create-journal-entry';
+    if (pathname === '/accounting') return 'accounting-overview';
+    if (pathname.startsWith('/bank-accounts')) return 'bank-accounts-nav';
+    if (pathname.startsWith('/rules')) return 'bank-rules';
+    if (pathname.startsWith('/receipts')) return 'receipts-nav';
+    if (pathname.startsWith('/reconcile')) return 'reconcile';
+    if (
+      pathname.startsWith('/bank-register') ||
+      pathname.startsWith('/ar-register') ||
+      pathname.startsWith('/ap-register') ||
+      pathname.startsWith('/asset-register') ||
+      pathname.startsWith('/liability-register') ||
+      pathname.startsWith('/equity-register')
+    ) {
+      return 'bank-registers';
+    }
+    if (
+      pathname.startsWith('/chart-of-accounts') ||
+      pathname.startsWith('/account-report')
+    ) {
+      return 'chart-of-accounts';
+    }
     return selectedSidebarItem;
   }, [pathname, selectedSidebarItem]);
 
@@ -513,10 +539,14 @@ export default function AppShell({
           </button>
           <button
             type="button"
-            onClick={onOpenAnalyticsModal}
-            title="Profit & Loss snapshot"
-            aria-label="Profit & Loss snapshot"
-            className="hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-900"
+            onClick={() => router.push('/reports')}
+            title="Reports"
+            aria-label="Reports"
+            className={`hidden sm:inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+              pathname?.startsWith('/reports') || pathname?.startsWith('/account-report')
+                ? 'border-neutral-900 bg-neutral-900 text-white'
+                : 'border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
+            }`}
           >
             <BarChart2 className="h-3.5 w-3.5" />
           </button>
@@ -858,6 +888,18 @@ export default function AppShell({
           onSelectSection(sec);
           if (sec === 'contacts') {
             router.push('/customers');
+            return;
+          }
+          if (sec === 'products') {
+            router.push('/products-services');
+            return;
+          }
+          if (sec === 'orders') {
+            router.push('/products-services?view=orders');
+            return;
+          }
+          if (sec === 'banking') {
+            router.push('/accounting');
             return;
           }
           if (sec === 'dashboard') {

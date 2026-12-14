@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receipts - Monochrome</title>
+    <style>
+        /* Base & Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        /* Header Section */
+        .page-header {
+            padding: 16px 24px 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #000;
+            display: flex;
+            gap: 4px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .title-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title-group h1 {
+            font-size: 28px;
+            font-weight: 400;
+        }
+
+        .help-icon {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .feedback-link {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .icon-square {
+            width: 24px;
+            height: 24px;
+            border: 1px solid #000;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .email-settings {
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #000;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #333;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            margin: 0 24px;
+            border: 1px solid #000;
+            border-radius: 4px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        /* Upload Zone */
+        .upload-container {
+            margin: 24px;
+            border: 1px dashed #000;
+            border-radius: 4px;
+            padding: 48px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .upload-text {
+            font-size: 14px;
+        }
+
+        .upload-subtext {
+            font-size: 12px;
+            color: #444;
+        }
+
+        .upload-btn {
+            background-color: #000;
+            color: #fff;
+            border: 1px solid #000;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            display: flex;
+            border-bottom: 1px solid #000;
+            margin: 0 24px;
+            padding-top: 16px;
+        }
+
+        .tab {
+            padding: 8px 0;
+            margin-right: 24px;
+            font-size: 14px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid #000;
+            font-weight: 500;
+        }
+
+        /* Table Controls */
+        .table-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .customize-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* Data Table */
+        .table-container {
+            margin: 0 24px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 12px 8px;
+            border-bottom: 1px solid #000;
+            color: #000;
+        }
+
+        th input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+
+        .sort-icon {
+            display: inline-block;
+            margin-left: 4px;
+            font-size: 10px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 64px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-bottom: 1px solid #000;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* Pagination Footer */
+        .pagination-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 16px 24px;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .page-nav-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+        }
+
+        .page-input-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #000;
+            border-radius: 4px;
+            padding: 4px 8px;
+        }
+
+        .page-input-group input {
+            width: 24px;
+            text-align: center;
+            border: none;
+            outline: none;
+            font-size: 13px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="page-header">
+        <div class="breadcrumb">
+            <span>Accounting</span> / <span>Receipts</span>
+        </div>
+        
+        <div class="header-top">
+            <div class="title-group">
+                <h1>Receipts</h1>
+                <div class="help-icon">?</div>
+            </div>
+            
+            <div class="header-actions">
+                <div class="feedback-link">
+                    <span>💬 Feedback</span>
+                </div>
+                <div class="icon-square">
+                    <!-- Simple copy icon placeholder -->
+                    <span style="font-size: 12px;">⧉</span>
+                </div>
+                <div class="icon-square">
+                    <!-- Simple expand icon placeholder -->
+                    <span style="font-size: 12px;">⛶</span>
+                </div>
+                <span class="email-settings">Manage email settings</span>
+                <button class="btn-primary">
+                    Upload receipts <span>▾</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Info Banner -->
+    <div class="info-banner">
+        <span>✨</span>
+        <span>Anyone can autofill multiple receipts or create bills and expenses by sending files to: <strong>managekube_llc+expenses@assist.intuit.com</strong> <span style="cursor:pointer; font-size:16px;">⧉</span></span>
+    </div>
+
+    <!-- Upload Zone -->
+    <div class="upload-container">
+        <div class="upload-text">Drag and drop documents anywhere in the dotted lines or select another option</div>
+        <div class="upload-subtext">Supported formats: PDF, PNG, JPEG, HEIC.</div>
+        <button class="upload-btn">Upload from this device</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-container">
+        <div class="tab active">For review</div>
+        <div class="tab">Reviewed</div>
+    </div>
+
+    <!-- Table Controls -->
+    <div class="table-controls">
+        <div class="filter-btn">
+            <span>▼</span> Filter
+        </div>
+        <div class="customize-btn">
+            <span>🎛️</span> Customize
+        </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 40px;"><input type="checkbox" disabled></th>
+                    <th>RECEIPT</th>
+                    <th>DATE <span class="sort-icon">↓</span></th>
+                    <th>VENDOR</th>
+                    <th>PAYMENT ACCOUNT</th>
+                    <th>AMOUNT / TAX</th>
+                    <th>CATEGORY</th>
+                    <th style="text-align: right;">ACTION</th>
+                </tr>
+            </thead>
+        </table>
+        
+        <!-- Empty State -->
+        <div class="empty-state">
+            <h3>Add new receipts to get started</h3>
+            <p>We'll pull out the info so you can review it and add it to your books.</p>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-footer">
+        <span>0 - 0 of 0 items</span>
+        <div class="pagination-controls">
+            <button class="page-nav-btn">‹</button>
+            <button class="page-nav-btn">‹</button>
+            <span>Page</span>
+            <div class="page-input-group">
+                <input type="text" value="1" readonly>
+            </div>
+            <span>of 1</span>
+            <button class="page-nav-btn">›</button>
+            <button class="page-nav-btn">›</button>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Accountant</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Top Navigation */
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .nav-left { font-weight: 500; display: flex; align-items: center; gap: 12px; color: #555; }
+        .nav-left .menu-icon { font-size: 16px; cursor: pointer; color: #111; }
+        .nav-right { display: flex; align-items: center; gap: 16px; color: #555; }
+        .nav-right .btn-business-feed { display: flex; align-items: center; gap: 6px; border: 1px solid #0056b3; color: #0056b3; padding: 4px 12px; border-radius: 16px; font-weight: 500; cursor: pointer; background: #f4f8ff; }
+        .nav-right .nav-link { cursor: pointer; display: flex; align-items: center; gap: 4px; }
+        .nav-right .icon { font-size: 16px; cursor: pointer; }
+        .nav-right .avatar { width: 24px; height: 24px; background: #e0e0e0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; cursor: pointer; }
+
+        /* Page Header */
+        .page-header {
+            padding: 24px 32px 0 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 500;
+            color: #111;
+        }
+
+        /* Search and Actions Bar */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .search-input {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 400px;
+            background: #fff;
+        }
+        .search-input input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            font-size: 13px;
+        }
+        .search-input .icon { color: #555; }
+        
+        .btn-create-report {
+            background-color: #2e7d32;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 24px;
+            border-bottom: 1px solid #e0e0e0;
+            margin: 16px 32px 0 32px;
+            flex-shrink: 0;
+        }
+        .tab {
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+        .tab.active {
+            color: #111;
+            border-bottom-color: #2e7d32;
+        }
+        .tab:hover:not(.active) { color: #111; }
+
+        /* Main Content Grid */
+        .main-layout {
+            display: flex;
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            gap: 24px;
+            background: #ffffff;
+        }
+
+        /* Left Sidebar (Categories) */
+        .sidebar-categories {
+            width: 240px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .cat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+        }
+        .cat-item {
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cat-item:hover { background: #f4f5f7; }
+        .cat-item.active { background: #e0e0e0; color: #111; }
+        .cat-item .arrow { font-size: 10px; color: #777; }
+
+        /* Right Content (Reports Grid) */
+        .reports-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Report Sections */
+        .report-section {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fff;
+            overflow: hidden;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 24px;
+            background: #fafafa;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #111;
+            cursor: pointer;
+        }
+        .section-header .caret { font-size: 12px; color: #555; }
+        
+        /* Two-Column Grid for Report Items */
+        .reports-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 32px;
+            padding: 8px 24px;
+        }
+        
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            color: #111;
+            cursor: pointer;
+        }
+        .report-item:hover { background: #fafafa; }
+        .report-item:nth-last-child(-n+2) { border-bottom: none; } /* Remove bottom border from last row */
+        
+        .report-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .report-icon { font-size: 12px; color: #777; }
+        
+        .report-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #888;
+        }
+        .report-actions .star { cursor: pointer; font-size: 14px; }
+        .report-actions .more { cursor: pointer; font-size: 16px; font-weight: bold; line-height: 1; }
+
+        /* Badge Style for "NEW" */
+        .badge-new {
+            background-color: #e91e63;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Highlighted Row (like in screenshot) */
+        .report-item.highlighted {
+            background-color: #f4f8ff;
+            border-radius: 4px;
+            padding: 10px 12px;
+            margin: 4px 0;
+            border-bottom: none;
+        }
+        .report-item.highlighted .report-name {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+        .report-item.highlighted .sub-text {
+            font-size: 11px;
+            color: #555;
+        }
+
+        /* Assistant Icon */
+        .assistant-icon {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: #00c853;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            color: #fff;
+            font-size: 24px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <span class="menu-icon">☰</span>
+            US_Regression
+        </div>
+        <div class="nav-right">
+            <div class="btn-business-feed">✨ Business Feed</div>
+            <span class="nav-link">👤 Contact experts</span>
+            <span class="icon">📊</span>
+            <span class="icon">❓ Help</span>
+            <span class="icon">⋮⋮</span>
+            <span class="icon">🔍</span>
+            <span class="icon">🔔</span>
+            <span class="icon">⚙️</span>
+            <div class="avatar">C</div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1>Reports</h1>
+        <div class="search-bar">
+            <div class="search-input">
+                <input type="text" placeholder="Find report by name">
+                <span class="icon">🔍</span>
+            </div>
+            <button class="btn-create-report">Create new report ▼</button>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active">Standard</div>
+        <div class="tab">Custom reports</div>
+        <div class="tab">Management reports</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-layout">
+        
+        <!-- Left Sidebar -->
+        <div class="sidebar-categories">
+            <div class="cat-header">
+                REPORTS & ANALYTICS
+                <span style="cursor:pointer;">☰</span>
+            </div>
+            <div class="cat-item active">Standard reports</div>
+            <div class="cat-item">Custom reports</div>
+            <div class="cat-item">Management reports</div>
+            <div class="cat-item">KPIs <span class="arrow">›</span></div>
+            <div class="cat-item">Dashboards</div>
+            <div class="cat-item">Spreadsheet sync</div>
+            <div class="cat-item">Performance center</div>
+            <div class="cat-item">Financial planning <span class="arrow">▼</span></div>
+            <div class="cat-item" style="padding-left: 24px;">Cash flow overview</div>
+            <div class="cat-item" style="padding-left: 24px;">Cash flow planner</div>
+            <div class="cat-item" style="padding-left: 24px;">Budgets</div>
+            <div class="cat-item" style="padding-left: 24px;">Forecasts</div>
+        </div>
+
+        <!-- Right Content -->
+        <div class="reports-content">
+            
+            <!-- Section: Top Reports (Unlabeled, likely "Standard") -->
+            <div class="report-section">
+                <div class="reports-grid">
+                    <div class="report-item">
+                        <div class="report-name">Balance Sheet Comparison</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Profit and Loss Comparison</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Balance Sheet Summary</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Recent Transactions <span class="report-icon">📄</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Statement of Cash Flows</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Reconciliation Reports</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">General Ledger</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Trial Balance</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">General Ledger List</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Transaction Detail by Account <span class="report-icon">📄</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Journal <span class="report-icon">📄</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Transaction List by Date <span class="report-icon">📄</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Class List <span class="report-icon">📄</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Transaction List with Splits</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Recurring Template List</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section: Payroll -->
+            <div class="report-section">
+                <div class="section-header">
+                    <span class="caret">▼</span> Payroll
+                </div>
+                <div class="reports-grid">
+                    <div class="report-item">
+                        <div class="report-name">Paycheck History</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Tax Liability</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Contractor Payments</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Tax Payments</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Deductions/Contributions</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Tax Transactions <span class="badge-new">New</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Summary by Employee</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Total Payroll Cost</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Employee Directory</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Total Pay</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Employee Details</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Tax and Wage Summary</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Multiple Worksites</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Workers' Compensation</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Details</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Download Payroll Reports</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Item List</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Recent/Edited Time Activities</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Payroll Summary</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Performance Review Report <span class="badge-new">New</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Vacation and Sick Leave</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Time Activities by Employee Detail</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Retirement Plans</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">Certified Payroll Report <span class="badge-new">New</span></div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    <div class="report-item">
+                        <div class="report-name">State Mandated Retirement Plans</div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                    
+                    <!-- Highlighted Row -->
+                    <div class="report-item highlighted">
+                        <div class="report-name">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                Consolidated Payroll Reports <span class="report-icon">📊</span> <span class="badge-new">New</span>
+                            </div>
+                            <span class="sub-text">Get a consolidated report across payroll runs</span>
+                        </div>
+                        <div class="report-actions"><span class="star">☆</span><span class="more">⋮</span></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Assistant Icon -->
+    <div class="assistant-icon">
+        ✨
+    </div>
+
+</body>
+</html>

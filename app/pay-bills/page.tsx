@@ -51,10 +51,6 @@ export default function PayBillsPage() {
       setActionsPanelOpen(true);
       return;
     }
-    if (actionId === 'bank-registers' || actionId === 'bank-accounts-nav') {
-      setDetailType('registers');
-      return;
-    }
     if (actionId === 'profit-loss') {
       setDetailType('profit-loss');
       return;

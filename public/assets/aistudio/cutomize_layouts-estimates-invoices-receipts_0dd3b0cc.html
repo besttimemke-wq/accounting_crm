@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Print Docs - Monochrome</title>
+    <style>
+        /* Base Reset & Monochrome Tokens */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a {
+            color: #111;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a:hover { text-decoration: underline; }
+
+        /* Top Header Bar */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            color: inherit;
+            padding: 4px;
+        }
+        .icon-btn:hover { color: #111; }
+        
+        .icon-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid #90caf9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e3f2fd;
+            color: #1976d2;
+            cursor: pointer;
+        }
+
+        /* Main Split Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        /* Left Sidebar (Controls) */
+        .sidebar {
+            width: 450px;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            background-color: #ffffff;
+            flex-shrink: 0;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            padding: 16px 24px;
+            gap: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 8px 16px;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #555;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            border-color: #888;
+        }
+
+        .tab-btn.active {
+            background-color: #f4f5f7; /* Light gray for active tab */
+            color: #111;
+            font-weight: 500;
+            border-color: #888;
+        }
+
+        /* Tab Content Areas */
+        .tab-content {
+            padding: 24px;
+            flex: 1;
+            overflow-y: auto;
+            display: none; /* Hidden by default */
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* --- Specific Styles for CONTENT tab --- */
+        .instructions {
+            font-size: 13px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Specific Styles for DESIGN tab --- */
+        .design-option {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 12px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .design-option:hover {
+            border-color: #e0e0e0;
+            background-color: #fafafa;
+        }
+
+        .design-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .color-dots {
+            display: flex;
+            gap: 2px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot.green { background: #4CAF50; }
+        .dot.yellow { background: #FFC107; }
+        .dot.purple { background: #9C27B0; }
+
+        /* --- Specific Styles for EMAILS tab --- */
+        .email-section {
+            border-top: 1px solid #e0e0e0;
+            padding-top: 16px;
+        }
+        .email-section:first-child {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-left: 24px;
+            margin-bottom: 16px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #111;
+            cursor: pointer;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: #333;
+        }
+
+        input[type="text"], select, textarea {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            color: #111;
+            background-color: #fff;
+            outline: none;
+            width: 100%;
+        }
+        input[type="text"]:focus, select:focus, textarea:focus {
+            border-color: #111;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+        
+        .greeting-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-left: 24px;
+        }
+        
+        .greeting-row select {
+            width: auto;
+            padding: 4px 8px;
+        }
+
+        .helper-text {
+            font-size: 11px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Right Panel (Preview Area) */
+        .preview-area {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 32px;
+            overflow-y: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .preview-container {
+            width: 100%;
+            max-width: 800px;
+            border: 1px solid #e0e0e0;
+            background-color: #fff;
+            min-height: 500px;
+            position: relative;
+        }
+
+        /* --- Invoice Preview Styles (Matches image 1 & 2) --- */
+        .invoice-preview {
+            padding: 40px;
+            font-size: 11px;
+            color: #333;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+        
+        .company-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        
+        .company-name {
+            font-weight: 600;
+            font-size: 13px;
+            color: #111;
+        }
+        
+        .invoice-title {
+            color: #0056b3;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .invoice-meta {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .bill-to {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .invoice-details {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 32px;
+        }
+
+        .invoice-table th {
+            background-color: #eef0f2;
+            padding: 6px 8px;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        .invoice-table td {
+            padding: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .invoice-table .text-right { text-align: right; }
+
+        .invoice-totals {
+            width: 250px;
+            float: right;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .total-line {
+            display: flex;
+            justify-content: space-between;
+        }
+        .total-line.bold {
+            font-weight: 600;
+            color: #111;
+            margin-top: 4px;
+        }
+
+        /* Edit overlays for Content tab */
+        .edit-overlay {
+            position: relative;
+            border: 1px dashed #a0c4ff;
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+        .edit-overlay:hover {
+            background-color: #f8fbff;
+        }
+        .edit-icon {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 12px;
+            color: #a0c4ff;
+        }
+
+        /* --- Email Preview Styles (Matches image 3) --- */
+        .email-preview {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .email-header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 12px;
+        }
+        
+        .email-header-row {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .email-header-label {
+            color: #555;
+            width: 60px;
+        }
+        
+        .email-body {
+            padding: 32px 24px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .email-summary-box {
+            background-color: #f4f5f7;
+            padding: 16px;
+            margin-top: 24px;
+            font-family: monospace;
+            font-size: 11px;
+            white-space: pre-wrap;
+            color: #555;
+        }
+        
+        .email-footer {
+            padding: 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            color: #777;
+        }
+
+        /* Bottom Sticky Bar */
+        .bottom-bar {
+            background-color: #ffffff;
+            border-top: 1px solid #e0e0e0;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            flex-shrink: 0;
+            gap: 12px;
+            height: 56px;
+        }
+
+        .btn-outline {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            color: #111;
+        }
+        .btn-outline:hover { border-color: #888; }
+
+        .btn-primary {
+            background-color: #1a5c3a;
+            color: #fff;
+            border: 1px solid #1a5c3a;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background-color: #13442a; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="top-header">
+        <div class="header-left">
+            Edit invoices that turn heads and open wallets
+        </div>
+        <div class="header-right">
+            <button class="icon-btn">💬 Give feedback</button>
+            <div class="icon-circle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+            <button class="icon-btn" style="font-size: 18px;">&times;</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            
+            <!-- Tabs -->
+            <div class="tabs-nav">
+                <button class="tab-btn" onclick="switchTab('design', this)">Design</button>
+                <button class="tab-btn active" onclick="switchTab('content', this)">Content</button>
+                <button class="tab-btn" onclick="switchTab('emails', this)">Emails</button>
+            </div>
+
+            <!-- 1. DESIGN TAB -->
+            <div id="tab-design" class="tab-content">
+                <div class="design-option">
+                    <div class="design-icon">📄</div>
+                    <div>Dive in with a template</div>
+                </div>
+                <div class="design-option">
+                    <div class="design-icon">🖼️</div>
+                    <div>Add your unique logo</div>
+                </div>
+                <div class="design-option">
+                    <div class="design-icon">
+                        <div class="color-dots">
+                            <div class="dot green"></div>
+                            <div class="dot yellow"></div>
+                            <div class="dot purple"></div>
+                        </div>
+                    </div>
+                    <div>Splash on some color</div>
+                </div>
+                <div class="design-option">
+                    <div class="design-icon">Tt</div>
+                    <div>Get choosy with your font</div>
+                </div>
+                <div class="design-option">
+                    <div class="design-icon">🖨️</div>
+                    <div>When in doubt, print it out</div>
+                </div>
+            </div>
+
+            <!-- 2. CONTENT TAB -->
+            <div id="tab-content" class="tab-content active">
+                <div class="instructions">
+                    When you're ready to edit, begin on the right.<br>
+                    Just click on the pencils (you'll see them in white).<br><br>
+                    Then on this side, some boxes appear.<br>
+                    Want to make edits? Just work over here.
+                </div>
+            </div>
+
+            <!-- 3. EMAILS TAB -->
+            <div id="tab-emails" class="tab-content">
+                
+                <div class="email-section">
+                    <div class="section-header">
+                        <span>⌄</span> How your sales receipt appears in emails
+                    </div>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="emailFormat" checked> Full details
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="emailFormat"> Summarized details
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="emailFormat"> PDF Attached
+                        </label>
+                    </div>
+                </div>
+
+                <div class="email-section">
+                    <div class="section-header">
+                        <span>⌄</span> Standard email
+                    </div>
+                    <p class="helper-text" style="margin-bottom: 16px;">Edit the email your customers get with every sales receipt</p>
+                    
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" value="Sales Receipt [Sales Receipt No.] from ManageKube LLC">
+                        <span class="helper-text">(This setting applies to all sales receipts)</span>
+                    </div>
+
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" checked id="useGreeting">
+                        <label for="useGreeting">Use greeting</label>
+                        <div class="greeting-row" style="margin-left: 8px;">
+                            <select><option>Dear</option></select>
+                            <select><option>[FullName]</option></select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message to customer</label>
+                        <textarea rows="6">Please review the sales receipt below.
+We appreciate it very much.
+
+Have a great day!
+ManageKube LLC</textarea>
+                        <span class="helper-text">(This message applies to all sales receipts)</span>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Preview Area -->
+        <main class="preview-area">
+            <div class="preview-container" id="preview-box">
+                <!-- Content will be injected here by JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Bottom Bar -->
+    <footer class="bottom-bar">
+        <button class="btn-outline">Preview PDF</button>
+        <button class="btn-primary">Done</button>
+    </footer>
+
+    <script>
+        // HTML Templates for the Preview Box based on the active tab
+        const templates = {
+            design: `
+                <div class="invoice-preview">
+                    <div class="preview-header">
+                        <div class="company-info">
+                            <div class="company-name">ManageKube LLC</div>
+                            <div>+19012113145</div>
+                            <div>bestlimemike@gmail.com</div>
+                        </div>
+                    </div>
+                    <div class="invoice-title">Invoice</div>
+                    <div class="preview-header" style="margin-bottom: 24px;">
+                        <div class="bill-to">
+                            <strong>BILL TO</strong>
+                            <div>Smith Co.</div>
+                            <div>123 Main Street</div>
+                            <div>City, CA 12345</div>
+                        </div>
+                        <div class="invoice-details">
+                            <div><strong>INVOICE#</strong> 12345</div>
+                            <div><strong>DATE</strong> 01/12/2016</div>
+                            <div><strong>DUE DATE</strong> 02/12/2016</div>
+                            <div><strong>TERMS</strong> Net 30</div>
+                        </div>
+                    </div>
+                    <table class="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>DATE</th>
+                                <th>ACTIVITY</th>
+                                <th>DESCRIPTION</th>
+                                <th class="text-right">QTY</th>
+                                <th class="text-right">RATE</th>
+                                <th class="text-right">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>12/01/2016</td>
+                                <td>Item name</td>
+                                <td>Description of the item</td>
+                                <td class="text-right">2</td>
+                                <td class="text-right">225.00</td>
+                                <td class="text-right">450.00</td>
+                            </tr>
+                            <tr>
+                                <td>01/12/2016</td>
+                                <td>Item name</td>
+                                <td>Description of the item</td>
+                                <td class="text-right">1</td>
+                                <td class="text-right">225.00</td>
+                                <td class="text-right">225.00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="invoice-totals">
+                        <div class="total-line"><span>SUBTOTAL</span><span>675.00</span></div>
+                        <div class="total-line"><span>TOTAL</span><span>675.00</span></div>
+                        <div class="total-line bold"><span>BALANCE DUE</span><span>$675.00</span></div>
+                    </div>
+                    <div style="clear:both;"></div>
+                </div>
+            `,
+            content: `
+                <div class="invoice-preview" style="padding: 24px;">
+                    <!-- Editable Box 1: Header -->
+                    <div class="edit-overlay">
+                        <div class="edit-icon">✎</div>
+                        <div class="company-name">ManageKube LLC</div>
+                        <div>+19012113145</div>
+                        <div>bestlimemike@gmail.com</div>
+                        <div class="invoice-title" style="margin-top: 16px;">Invoice</div>
+                        <div style="display:flex; justify-content:space-between; margin-top:12px;">
+                            <div class="bill-to">
+                                <strong>BILL TO</strong>
+                                <div>Smith Co.</div>
+                                <div>123 Main Street</div>
+                                <div>City, CA 12345</div>
+                            </div>
+                            <div class="invoice-details">
+                                <div><strong>INVOICE#</strong> 12345</div>
+                                <div><strong>DATE</strong> 01/12/2016</div>
+                                <div><strong>DUE DATE</strong> 02/12/2016</div>
+                                <div><strong>TERMS</strong> Net 30</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editable Box 2: Table -->
+                    <div class="edit-overlay">
+                        <div class="edit-icon">✎</div>
+                        <table class="invoice-table" style="margin-bottom: 0;">
+                            <thead>
+                                <tr>
+                                    <th>DATE</th>
+                                    <th>ACTIVITY</th>
+                                    <th>DESCRIPTION</th>
+                                    <th class="text-right">QTY</th>
+                                    <th class="text-right">RATE</th>
+                                    <th class="text-right">AMOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>12/01/2016</td>
+                                    <td>Item name</td>
+                                    <td>Description of the item</td>
+                                    <td class="text-right">2</td>
+                                    <td class="text-right">225.00</td>
+                                    <td class="text-right">450.00</td>
+                                </tr>
+                                <tr>
+                                    <td>01/12/2016</td>
+                                    <td>Item name</td>
+                                    <td>Description of the item</td>
+                                    <td class="text-right">1</td>
+                                    <td class="text-right">225.00</td>
+                                    <td class="text-right">225.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Editable Box 3: Totals -->
+                    <div class="edit-overlay" style="width: 250px; float: right; margin-top: 16px;">
+                        <div class="edit-icon">✎</div>
+                        <div class="total-line"><span>SUBTOTAL</span><span>675.00</span></div>
+                        <div class="total-line"><span>TOTAL</span><span>675.00</span></div>
+                        <div class="total-line bold"><span>BALANCE DUE</span><span>$675.00</span></div>
+                    </div>
+                    <div style="clear:both;"></div>
+                </div>
+            `,
+            emails: `
+                <div class="email-preview">
+                    <div class="email-header">
+                        <div class="email-header-row">
+                            <span class="email-header-label">Subject</span>
+                            <span>Sales Receipt 12345 from ManageKube LLC</span>
+                        </div>
+                        <div class="email-header-row">
+                            <span class="email-header-label">From</span>
+                            <span>quickbooks@notification.intuit.com</span>
+                        </div>
+                    </div>
+                    <div class="email-body">
+                        <p>Dear [customer full name]</p>
+                        <br>
+                        <p>Please review the sales receipt below.<br>We appreciate it very much.</p>
+                        <br>
+                        <p>Have a great day!<br>ManageKube LLC</p>
+                        
+                        <div class="email-summary-box">-------------------------  Sales Receipt Summary  -------------------------
+Sale # : 12345
+Sale date: 02/12/2016
+Total: 665.00 $
+
+The complete version has been provided as an attachment to this email.
+-----------------------------------------------------------------------------------------</div>
+                    </div>
+                    <div class="email-footer">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <strong>intuit</strong> quickbooks
+                        </div>
+                        <div>© Intuit. Inc. All rights reserved. Privacy | Terms of Service</div>
+                    </div>
+                </div>
+            `
+        };
+
+        // Function to handle tab switching
+        function switchTab(tabId, btnElement) {
+            // 1. Update active state on buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // 2. Update active state on content panes
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // 3. Update the right-side preview box based on the selected tab
+            const previewBox = document.getElementById('preview-box');
+            previewBox.innerHTML = templates[tabId];
+        }
+
+        // Initialize with the Content tab active (as per the last screenshot)
+        document.addEventListener('DOMContentLoaded', () => {
+            const previewBox = document.getElementById('preview-box');
+            previewBox.innerHTML = templates.content;
+        });
+    </script>
+</body>
+</html>

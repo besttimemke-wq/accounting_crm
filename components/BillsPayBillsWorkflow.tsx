@@ -36,6 +36,7 @@ import {
   type BillPaymentRecord,
   type BillRecord,
 } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 export type BillsViewMode =
   | 'landing'
@@ -153,7 +154,7 @@ export default function BillsPayBillsWorkflow({
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [emailSettingsOpen, setEmailSettingsOpen] = useState(false);
   const [forwardingEmail, setForwardingEmail] = useState(
-    'managekube_llc+expenses@assist.intuit.com'
+    'expenses@managekube.com'
   );
   const [settingsDrawerOpen, setSettingsDrawerOpen] = useState(false);
   const [sortField, setSortField] = useState<'Bill Date' | 'Due Date' | 'Amount' | 'Vendor'>(
@@ -196,6 +197,7 @@ export default function BillsPayBillsWorkflow({
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackText, setFeedbackText] = useState('');
   const [helpOpen, setHelpOpen] = useState(false);
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   // Recurring Bill State
   const [recTemplateName, setRecTemplateName] = useState('');
@@ -2112,6 +2114,14 @@ export default function BillsPayBillsWorkflow({
               >
                 Make recurring
               </button>
+              <button
+                type="button"
+                onClick={() => setLayoutCustomizeOpen(true)}
+                className="inline-flex items-center gap-1.5 hover:text-neutral-950 hover:underline"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+                <span>Customize</span>
+              </button>
 
               <div className="relative">
                 <button
@@ -2119,7 +2129,10 @@ export default function BillsPayBillsWorkflow({
                   onClick={() => setMoreMenuOpen((o) => !o)}
                   className="hover:text-neutral-950 hover:underline"
                 >
-                  More ▾
+                  <span className="inline-flex items-center gap-1">
+                    <span>More</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </span>
                 </button>
                 {moreMenuOpen && (
                   <>
@@ -2155,7 +2168,7 @@ export default function BillsPayBillsWorkflow({
                         type="button"
                         onClick={() => {
                           setMoreMenuOpen(false);
-                          showToast('Copied to vendor credit draft');
+                          router.push('/vendor-credit');
                         }}
                         className="flex w-full px-3.5 py-2 text-left text-[13px] hover:bg-neutral-50"
                       >
@@ -2604,6 +2617,14 @@ export default function BillsPayBillsWorkflow({
                 Cancel make recurring
               </button>
             </div>
+            <button
+              type="button"
+              onClick={() => setLayoutCustomizeOpen(true)}
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-700 hover:text-neutral-950"
+            >
+              <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+              <span>Customize</span>
+            </button>
             <button
               type="button"
               onClick={handleSaveRecurringBillTemplate}
@@ -4011,6 +4032,33 @@ export default function BillsPayBillsWorkflow({
           </div>
         </div>
       )}
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType={viewMode === 'recurring' ? 'Recurring Bill' : 'Bill'}
+        docNumber={viewMode === 'recurring' ? recTemplateName || 'Template' : billNo}
+        recipientName={
+          viewMode === 'recurring'
+            ? recVendor || billVendor || 'Vendor'
+            : billVendor || 'Vendor'
+        }
+        docDate={viewMode === 'recurring' ? recStartDate : billDate}
+        dueDate={billDueDate}
+        terms={viewMode === 'recurring' ? recTerms : billTerms}
+        lines={(viewMode === 'recurring' ? recLines : billLines).map((l) => {
+          const amt = parseFloat(l.amount.replace(/[^0-9.-]+/g, '')) || 0;
+          return {
+            title: l.category || 'Expense',
+            description: l.description,
+            qty: 1,
+            rate: amt,
+            amount: amt,
+          };
+        })}
+        subtotal={viewMode === 'recurring' ? recurringBillTotal : createBillTotal}
+        total={viewMode === 'recurring' ? recurringBillTotal : createBillTotal}
+      />
     </div>
   );
 }

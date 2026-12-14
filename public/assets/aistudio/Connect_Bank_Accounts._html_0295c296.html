@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Transactions Flow</title>
+    <style>
+        /* =========================================
+           MONOCHROME DESIGN TOKENS & BASE STYLES
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f5f7; /* Light gray background to match screenshots */
+            color: #111;
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { color: #111; text-decoration: none; font-weight: 500;}
+        a:hover { text-decoration: underline; }
+        
+        button {
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #1a5c3a; /* Dark green from image */
+            color: #fff;
+            border: 1px solid #1a5c3a;
+            padding: 8px 16px;
+        }
+        .btn-primary:hover { background-color: #13442a; }
+
+        .btn-outline {
+            background-color: #fff;
+            color: #111;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+        }
+        .btn-outline:hover { border-color: #888; background-color: #f9f9f9; }
+
+        .btn-icon {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 6px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input[type="text"], select {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+        input[type="text"]:focus, select:focus {
+            border-color: #111;
+        }
+
+        /* Utilities */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { display: flex; flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-2 { gap: 8px; }
+        .gap-4 { gap: 16px; }
+        .gap-6 { gap: 24px; }
+        .text-sm { font-size: 12px; }
+        .text-gray { color: #666; }
+        .font-bold { font-weight: 600; }
+
+        /* =========================================
+           STEP 1: LANDING PAGE
+           ========================================= */
+        #step-1 {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            background-color: #fff;
+        }
+
+        .landing-container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .landing-content {
+            flex: 1.5;
+        }
+
+        .landing-content h1 {
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        
+        .landing-content > p {
+            margin-bottom: 32px;
+            color: #444;
+        }
+
+        .steps-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .steps-list li {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .step-num {
+            font-size: 24px;
+            font-weight: 400;
+            color: #111;
+            width: 24px;
+        }
+
+        .link-text {
+            color: #111;
+            text-decoration: underline;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 24px;
+            cursor: pointer;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .landing-card {
+            flex: 1;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+
+        .example-badge {
+            background-color: #e0e0e0;
+            color: #333;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+
+        .profit-card h3 {
+            font-size: 12px;
+            color: #555;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .profit-card .amount {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .profit-card .subtext {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bar {
+            height: 16px;
+            border-radius: 2px;
+        }
+        .bar.income { background-color: #4CAF50; width: 150px; }
+        .bar.expenses { background-color: #00838F; width: 50px; }
+        
+        .bar-labels {
+            display: flex;
+            flex-direction: column;
+            font-size: 12px;
+        }
+
+        /* =========================================
+           STEP 2: MODAL - CONNECT BANK
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background-color: #f7f8fa;
+            width: 100%;
+            max-width: 1000px;
+            height: 80vh;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background-color: #fff;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .modal-header h2 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .modal-header-icons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .modal-body {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-y: auto;
+        }
+
+        .modal-inner {
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .modal-inner h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .modal-inner p {
+            color: #444;
+            margin-bottom: 24px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+        }
+        
+        .search-input-wrapper input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            font-size: 15px;
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .bank-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding-bottom: 40px;
+        }
+
+        .bank-item {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+        .bank-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .bank-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 10px;
+            border: 1px solid #ccc;
+        }
+        /* Styling specific logos just with monochrome text for simplicity */
+        .logo-citi { color: #000; border: 2px solid #000; }
+        .logo-chase { color: #fff; background: #000; }
+        .logo-bofa { color: #000; border-top: 3px solid #000; border-bottom: 3px solid #000; }
+        .logo-wf { color: #000; border-left: 3px solid #000; }
+        .logo-cap1 { color: #000; border-right: 3px solid #000; }
+        .logo-usbank { color: #000; border-bottom: 3px solid #000; }
+        .logo-pnc { color: #000; border-top: 3px solid #000; }
+        .logo-regions { color: #000; border: 2px dashed #000; }
+
+        .bank-name {
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+
+        /* =========================================
+           STEP 3: BANK TRANSACTIONS GRID
+           ========================================= */
+        #step-3 {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #f4f5f7;
+            padding: 24px;
+            overflow-y: auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .page-header-left h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .bank-selector {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        
+        .bank-icon-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: #0056b3; /* Blue from image */
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .balance-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            width: 250px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        
+        .balance-card-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .balance-card-amount {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .balance-card-footer {
+            display: flex;
+            gap: 12px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .page-header-right {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .tabs-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .tabs-group {
+            display: flex;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .tab-btn {
+            background: #fff;
+            border: none;
+            padding: 8px 16px;
+            border-right: 1px solid #ccc;
+            font-weight: 500;
+            color: #555;
+        }
+        .tab-btn:last-child { border-right: none; }
+        .tab-btn.active {
+            background: #333;
+            color: #fff;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Data Table */
+        .table-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-toolbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            background-color: #fafafa;
+        }
+
+        .table-toolbar-left {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .table-search {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 4px 8px;
+            background: #fff;
+        }
+        .table-search input {
+            border: none;
+            outline: none;
+            padding: 4px;
+            width: 200px;
+        }
+
+        .table-toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #555;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+            background-color: #fff;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background-color: #f9f9f9;
+        }
+
+        .cell-amount {
+            text-align: right;
+            font-family: monospace;
+        }
+        
+        .cell-amount.negative {
+            /* keeping it monochrome as requested */
+            color: #000; 
+        }
+
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background: #fff;
+            cursor: pointer;
+        }
+        
+        .btn-small:hover {
+            border-color: #888;
+        }
+
+        .match-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            color: #333;
+        }
+        
+        .match-badge::before {
+            content: "◆";
+            font-size: 10px;
+        }
+
+        .category-text {
+            font-weight: 500;
+        }
+        .category-subtext {
+            font-size: 11px;
+            color: #666;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         STEP 1: LANDING PAGE
+         ========================================= -->
+    <div id="step-1">
+        <div class="landing-container">
+            <div class="landing-content">
+                <h1>Automate income and expense tracking</h1>
+                <p>Save hours of work by tracking finances automatically</p>
+                
+                <div class="link-text">
+                    <span>▶</span> See how it works
+                </div>
+
+                <ul class="steps-list">
+                    <li><span class="step-num">1</span> Connect a bank or credit card to get started</li>
+                    <li><span class="step-num">2</span> Review and add your transactions</li>
+                    <li><span class="step-num">3</span> See how your business is doing</li>
+                </ul>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="goToStep(2)">Connect account</button>
+                    <button class="btn-outline" onclick="goToStep(3)">Upload transactions</button>
+                </div>
+            </div>
+
+            <div class="landing-card profit-card">
+                <div class="example-badge">Example</div>
+                <h3>Profit & Loss</h3>
+                <div class="amount">$7,876</div>
+                <div class="subtext">Net profit for last month</div>
+                
+                <div class="bar-chart">
+                    <div class="bar-row">
+                        <div class="bar income"></div>
+                        <div class="bar-labels">
+                            <span>$12,344</span>
+                            <span class="text-gray">Income</span>
+                        </div>
+                    </div>
+                    <div class="bar-row">
+                        <div class="bar expenses"></div>
+                        <div class="bar-labels">
+                            <span>$4,468</span>
+                            <span class="text-gray">Expenses</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         STEP 2: MODAL - CONNECT BANK
+         ========================================= -->
+    <div id="step-2" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connect a bank or credit card</h2>
+                <div class="modal-header-icons">
+                    <button class="btn-icon" style="border:none; border-radius:50%; background:#f0f0f0;">?</button>
+                    <button class="btn-icon" style="border:none; border-radius:50%; background:#e0f0ff; color:blue;">♿</button>
+                    <button class="btn-icon" style="border:none;" onclick="goToStep(1)">✕</button>
+                </div>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-inner">
+                    <h1>Let's get a picture of your profits</h1>
+                    <p>Connect your bank or credit card to bring in your transactions.</p>
+                    
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search by name or sign-in URL">
+                    </div>
+
+                    <div class="bank-grid">
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-citi">citi</div>
+                            <div class="bank-name">Citi</div>
+                        </div>
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-chase">Chase</div>
+                            <div class="bank-name">Chase</div>
+                        </div>
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-bofa">BofA</div>
+                            <div class="bank-name">Bank of America</div>
+                        </div>
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-wf">WF</div>
+                            <div class="bank-name">Wells Fargo</div>
+                        </div>
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-cap1">C1</div>
+                            <div class="bank-name">Capital One</div>
+                        </div>
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-usbank">US</div>
+                            <div class="bank-name">U.S. Bank</div>
+                        </div>
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-pnc">PNC</div>
+                            <div class="bank-name">PNC Bank</div>
+                        </div>
+                        <div class="bank-item" onclick="goToStep(3)">
+                            <div class="bank-logo logo-regions">R</div>
+                            <div class="bank-name">Regions Bank</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         STEP 3: BANK TRANSACTIONS GRID
+         ========================================= -->
+    <div id="step-3" class="hidden">
+        
+        <div class="page-header">
+            <div class="page-header-left">
+                <h1>Bank transactions</h1>
+                <div class="bank-selector">
+                    <div class="bank-icon-circle">🏦</div>
+                    Business AMEX <span style="font-size:12px;">▼</span>
+                </div>
+                
+                <div class="balance-card">
+                    <div class="balance-card-header">
+                        <span>Business AMEX</span>
+                        <span>?</span>
+                    </div>
+                    <div class="balance-card-amount">Bank: $0.00</div>
+                    <div class="balance-card-footer">
+                        <span>Posted: $63.00</span>
+                        <span>0 in</span>
+                        <span>0 out</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="page-header-right">
+                <a href="#" style="font-size:13px; color:#555; margin-right:8px;">✉ Give feedback</a>
+                <button class="btn-outline" style="padding:6px 12px; font-size:13px;">Requests ▾</button>
+                <button class="btn-primary" style="padding:6px 12px; font-size:13px;">Link account ▾</button>
+                <button class="btn-icon" style="border:none;">⛶</button>
+            </div>
+        </div>
+
+        <div class="tabs-row">
+            <div class="tabs-group">
+                <button class="tab-btn active">Pending (7)</button>
+                <button class="tab-btn">Posted</button>
+                <button class="tab-btn">Excluded</button>
+            </div>
+            <div style="display:flex; gap:16px; font-size:13px;">
+                <a href="#">Switch to previous version</a>
+                <a href="#">Tutorial</a>
+                <a href="#">Go to bank register</a>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="table-toolbar">
+                <div class="table-toolbar-left">
+                    <div class="table-search">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search">
+                    </div>
+                    <button class="btn-outline" style="padding:4px 12px; font-size:12px;">All dates 📅</button>
+                    <select style="padding:4px 8px; font-size:12px; border-color:#ccc;">
+                        <option>All transactions (7)</option>
+                    </select>
+                </div>
+                <div class="table-toolbar-right">
+                    <span>1-7 of 7</span>
+                    <button class="btn-icon" style="padding:2px; border:none;">‹</button>
+                    <span>Page <input type="text" value="1" style="width:24px; padding:2px; text-align:center; border:1px solid #ccc; border-radius:2px;"> of 1</span>
+                    <button class="btn-icon" style="padding:2px; border:none;">›</button>
+                    <button class="btn-icon" style="padding:4px;">🖨</button>
+                    <button class="btn-icon" style="padding:4px;">⚙</button>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 40px;"><input type="checkbox"></th>
+                        <th style="width: 100px;">Date ▾</th>
+                        <th>Bank Description</th>
+                        <th style="width: 100px; text-align:right;">Spent</th>
+                        <th style="width: 100px; text-align:right;">Received</th>
+                        <th style="width: 80px; text-align:center;">📎 💬</th>
+                        <th>From/To</th>
+                        <th>Match/Categorize</th>
+                        <th style="width: 150px; text-align:right;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>01/05/2026</td>
+                        <td>MOBILE PAYMENT THANKYO</td>
+                        <td class="cell-amount"></td>
+                        <td class="cell-amount">$500.00</td>
+                        <td style="text-align:center;"><span style="color:#888; cursor:pointer;">＋</span> <span style="color:#888; cursor:pointer;">💬</span></td>
+                        <td><span style="color:#888;">Select customer</span></td>
+                        <td><span style="color:#888;">Select category</span></td>
+                        <td style="text-align:right;">
+                            <button class="btn-small">Match</button>
+                            <button class="btn-small">Categorize</button>
+                            <button class="btn-small">Post ▾</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>01/02/2026</td>
+                        <td>PHOTOSHOP LIGHTRM BNDLSAN_</td>
+                        <td class="cell-amount">$15.89</td>
+                        <td class="cell-amount"></td>
+                        <td style="text-align:center;"><span style="color:#888; cursor:pointer;">＋</span> <span style="color:#888; cursor:pointer;">💬</span></td>
+                        <td><span style="color:#888;">Select vendor</span></td>
+                        <td><span style="color:#888;">Select category</span></td>
+                        <td style="text-align:right;">
+                            <button class="btn-small">Match</button>
+                            <button class="btn-small">Categorize</button>
+                            <button class="btn-small">Post ▾</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>01/01/2026</td>
+                        <td>Amazon web services</td>
+                        <td class="cell-amount">$3.14</td>
+                        <td class="cell-amount"></td>
+                        <td style="text-align:center;"><span style="color:#888; cursor:pointer;">＋</span> <span style="color:#888; cursor:pointer;">💬</span></td>
+                        <td><span style="color:#888;">Select vendor</span></td>
+                        <td>
+                            <div class="match-badge">Expense - 12/01/2025</div>
+                            <div class="category-subtext">-$3.14</div>
+                        </td>
+                        <td style="text-align:right;">
+                            <button class="btn-small">Match</button>
+                            <button class="btn-small">Categorize</button>
+                            <button class="btn-small">Match ▾</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><input type="checkbox"></td>
+                        <td>12/29/2025</td>
+                        <td>Microsoft</td>
+                        <td class="cell-amount">$63.00</td>
+                        <td class="cell-amount"></td>
+                        <td style="text-align:center;"><span style="color:#888; cursor:pointer;">＋</span> <span style="color:#888; cursor:pointer;">💬</span></td>
+                        <td><span style="color:#888;">Select vendor</span></td>
+                        <td>
+                            <div class="match-badge">Expense - 12/29/2025</div>
+                            <div class="category-subtext">Microsoft<br>-$63.00</div>
+                        </td>
+                        <td style="text-align:right;">
+                            <button class="btn-small">Match</button>
+                            <button class="btn-small">Categorize</button>
+                            <button class="btn-small">Match ▾</button>
+                        </td>
+                    </tr>
+                    <!-- Row 5 (Faded out like in screenshot) -->
+                    <tr style="opacity: 0.5;">
+                        <td><input type="checkbox"></td>
+                        <td>12/29/2025</td>
+                        <td>Microsoft</td>
+                        <td class="cell-amount">$63.00</td>
+                        <td class="cell-amount"></td>
+                        <td style="text-align:center;"><span style="color:#888; cursor:pointer;">＋</span> <span style="color:#888; cursor:pointer;">💬</span></td>
+                        <td><span style="color:#888;">Select vendor</span></td>
+                        <td>
+                            <div class="match-badge">Expense - 12/29/2025</div>
+                            <div class="category-subtext">Microsoft<br>-$63.00</div>
+                        </td>
+                        <td style="text-align:right;">
+                            <button class="btn-small">Match</button>
+                            <button class="btn-small">Categorize</button>
+                            <button class="btn-small">Match ▾</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Simple navigation logic between the 3 steps
+        function goToStep(stepNumber) {
+            // Hide all steps
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            // Show the requested step
+            if (stepNumber === 1) {
+                document.getElementById('step-1').classList.remove('hidden');
+            } else if (stepNumber === 2) {
+                document.getElementById('step-2').classList.remove('hidden');
+            } else if (stepNumber === 3) {
+                document.getElementById('step-3').classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

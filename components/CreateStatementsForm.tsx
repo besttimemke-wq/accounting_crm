@@ -11,9 +11,11 @@ import {
   Printer,
   AlertCircle,
   Check,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useWorkspace } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 type StatementTypeOption =
   | 'Balance Forward'
@@ -55,6 +57,7 @@ export default function CreateStatementsForm({
   const [feedbackText, setFeedbackText] = useState('');
   const [helpOpen, setHelpOpen] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   const visibleCustomers = useMemo(() => {
     const active = customers.filter((c) => c.status === 'Active');
@@ -435,19 +438,29 @@ export default function CreateStatementsForm({
           Cancel
         </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            if (selectedCustomers.length === 0) {
-              setErrorMsg('Select at least one customer recipient to preview.');
-              return;
-            }
-            setPreviewOpen(true);
-          }}
-          className="text-[12.5px] font-medium text-neutral-600 hover:text-neutral-950"
-        >
-          Print or Preview
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              if (selectedCustomers.length === 0) {
+                setErrorMsg('Select at least one customer recipient to preview.');
+                return;
+              }
+              setPreviewOpen(true);
+            }}
+            className="text-[12.5px] font-medium text-neutral-600 hover:text-neutral-950"
+          >
+            Print or Preview
+          </button>
+          <button
+            type="button"
+            onClick={() => setLayoutCustomizeOpen(true)}
+            className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-600 hover:text-neutral-950"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+            <span>Customize</span>
+          </button>
+        </div>
 
         <div className="flex items-center gap-2.5">
           <button
@@ -710,6 +723,27 @@ export default function CreateStatementsForm({
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Statement"
+        docNumber={statementType}
+        recipientName={
+          selectedCustomers.map((c) => c.displayName).join(', ') || 'Customer'
+        }
+        docDate={statementDate}
+        dueDate={endDate}
+        lines={selectedCustomers.map((c) => ({
+          title: c.displayName,
+          description: `${statementType} (${startDate} – ${endDate})`,
+          qty: 1,
+          rate: c.openBalance,
+          amount: c.openBalance,
+        }))}
+        subtotal={totalSelectedBalance}
+        total={totalSelectedBalance}
+      />
     </div>
   );
 }

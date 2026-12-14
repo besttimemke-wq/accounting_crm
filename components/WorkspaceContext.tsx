@@ -186,7 +186,7 @@ export interface PaymentLinkRecord {
 
 export interface RecurringTemplateRecord {
   id: string;
-  kind?: 'sales-receipt' | 'payment';
+  kind?: 'sales-receipt' | 'payment' | 'journal-entry';
   templateName: string;
   type: 'Scheduled' | 'Reminder' | 'Unscheduled';
   createDaysInAdvance: string;
@@ -289,6 +289,400 @@ export interface CheckRecord {
   createdAt: string;
 }
 
+export interface VendorRecord {
+  id: string;
+  companyName: string;
+  displayName: string;
+  title: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  email: string;
+  phone: string;
+  cc: string;
+  bcc: string;
+  mobile: string;
+  fax: string;
+  other: string;
+  website: string;
+  printOnCheckName: string;
+  street1: string;
+  street2: string;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
+  notes: string;
+  attachments: { id: string; name: string; sizeLabel: string }[];
+  bankAccountNo: string;
+  routingNo: string;
+  taxId: string;
+  terms: string;
+  accountNo: string;
+  defaultExpenseCategory: string;
+  track1099: boolean;
+  openingBalance: number;
+  asOfDate: string;
+  openBalance: number;
+  overdueBalance: number;
+  status: 'Active' | 'Inactive';
+  createdAt: string;
+}
+
+export interface VendorNoteRecord {
+  id: string;
+  vendorId: string;
+  title: string;
+  body: string;
+  pinned: boolean;
+  createdAt: string;
+}
+
+export interface VendorCreditRecord {
+  id: string;
+  vendor: string;
+  mailingAddress: string;
+  paymentDate: string;
+  refNo: string;
+  memo: string;
+  amount: number;
+  tags?: string;
+  lines: BillLineItem[];
+  attachmentsCount: number;
+  createdAt: string;
+}
+
+export interface EmployeeNoteRecord {
+  id: string;
+  text: string;
+  createdAt: string;
+}
+
+export interface EmployeeTimeOffRecord {
+  id: string;
+  type: string;
+  startDate: string;
+  endDate: string;
+  hours: number;
+  status: 'Approved' | 'Pending';
+}
+
+export interface EmployeePerformanceRecord {
+  id: string;
+  date: string;
+  reviewer: string;
+  summary: string;
+  rating: string;
+}
+
+export interface EmployeeDocumentRecord {
+  id: string;
+  name: string;
+  category: string;
+  uploadedAt: string;
+}
+
+export interface EmployeeRecord {
+  id: string;
+  firstName: string;
+  middleInitial: string;
+  lastName: string;
+  preferredFirstName: string;
+  displayName: string;
+  email: string;
+  phone: string;
+  mobile?: string;
+  address?: string;
+  hireDate: string;
+  employeeId: string;
+  printOnCheckName: string;
+  jobTitle: string;
+  manager: string;
+  employmentType: string;
+  department: string;
+  title: string;
+  gender: string;
+  ssnMasked: string;
+  birthdate: string;
+  emergencyContactName: string;
+  emergencyContactRelation: string;
+  emergencyContactPhone: string;
+  status: 'Active' | 'Inactive';
+  notes: EmployeeNoteRecord[];
+  timeOff: EmployeeTimeOffRecord[];
+  performance: EmployeePerformanceRecord[];
+  documents: EmployeeDocumentRecord[];
+  createdAt: string;
+}
+
+export interface ProductServiceRecord {
+  id: string;
+  name: string;
+  itemType: 'Service' | 'Inventory' | 'Non-inventory';
+  sku: string;
+  category: string;
+  salesDescription: string;
+  price: number;
+  cost: number;
+  incomeAccount: string;
+  purchaseFromVendor: boolean;
+  purchaseDescription: string;
+  expenseAccount: string;
+  preferredVendor: string;
+  qtyOnHand: number;
+  asOfDate: string;
+  reorderPoint: number;
+  inventoryAssetAccount: string;
+  imageUrl?: string;
+  status: 'Active' | 'Inactive';
+  createdAt: string;
+}
+
+export interface ProductCategoryRecord {
+  id: string;
+  name: string;
+  parentId: string | null;
+}
+
+export interface InventoryAdjustmentLine {
+  id: string;
+  variantName: string;
+  sku: string;
+  qtyOnHand: number;
+  newQty: number;
+}
+
+export interface InventoryAdjustmentRecord {
+  id: string;
+  refNo: string;
+  adjustmentDate: string;
+  store: string;
+  reason: string;
+  adjustmentAccount: string;
+  lines: InventoryAdjustmentLine[];
+  createdAt: string;
+}
+
+export interface SalesOrderLine {
+  id: string;
+  itemName: string;
+  variant: string;
+  qty: number;
+  available: number;
+  price: number;
+  discountPct: number;
+  taxPct: number;
+  total: number;
+}
+
+export interface SalesOrderRecord {
+  id: string;
+  orderNo: string;
+  issueDate: string;
+  shipmentDate: string;
+  customerName: string;
+  email: string;
+  billTo: string;
+  shipTo: string;
+  shipFrom: string;
+  channel: 'Shopify' | 'eBay' | 'Direct';
+  channelTag?: string;
+  currency: string;
+  totalsAre: string;
+  lines: SalesOrderLine[];
+  subtotal: number;
+  taxAmount: number;
+  total: number;
+  invoicedAmount: number;
+  paidAmount: number;
+  fulfilledUnits: number;
+  status: 'Finalized' | 'Draft' | 'Invoiced' | 'Void';
+  createdAt: string;
+}
+
+export interface JournalEntryLine {
+  id: string;
+  account: string;
+  debit: number;
+  credit: number;
+  description: string;
+  name: string;
+}
+
+export interface JournalEntryRecord {
+  id: string;
+  journalNo: string;
+  journalDate: string;
+  memo: string;
+  lines: JournalEntryLine[];
+  totalDebits: number;
+  totalCredits: number;
+  attachmentsCount: number;
+  createdAt: string;
+}
+
+export interface FormLayoutConfig {
+  templateName: 'Airy' | 'Modern' | 'Classic' | 'Friendly';
+  accentColor: string;
+  fontFamily: 'System Sans' | 'Helvetica' | 'Georgia Serif' | 'Monospace';
+  showLogo: boolean;
+  logoText: string;
+  companyName: string;
+  companyPhone: string;
+  companyEmail: string;
+  showDateCol: boolean;
+  showQtyCol: boolean;
+  showSubtotal: boolean;
+  showTaxLine: boolean;
+  printMargins: 'Standard' | 'Narrow' | 'Wide';
+  emailFormat: 'full' | 'summarized' | 'pdf';
+  emailSubject: string;
+  useGreeting: boolean;
+  greetingSalutation: string;
+  greetingNameToken: string;
+  emailMessage: string;
+}
+
+export interface ChartAccountRecord {
+  id: string;
+  name: string;
+  accountType: string;
+  detailType: string;
+  statementBadge: 'BAL' | 'P&L';
+  workspaceBalance: number | null;
+  bankBalance: number | null;
+  isSubaccount: boolean;
+  parentName?: string;
+  description?: string;
+  locked?: boolean;
+  status: 'Active' | 'Inactive';
+  accountNumber?: string;
+}
+
+export interface BankRegisterTxRecord {
+  id: string;
+  accountName: string;
+  date: string;
+  refNo: string;
+  txType:
+    | 'Expense'
+    | 'Check'
+    | 'Deposit'
+    | 'Transfer'
+    | 'Journal'
+    | 'Bill'
+    | 'Bill Payment'
+    | 'Invoice'
+    | 'Payment';
+  payee: string;
+  accountCategory: string;
+  memo: string;
+  dueDate?: string;
+  splitRow?: boolean;
+  className: string;
+  location: string;
+  foreignCurrency: string;
+  exchangeRate: string;
+  payment: number;
+  deposit: number;
+  reconcileStatus: '' | 'C' | 'R';
+  createdAt: string;
+}
+
+export interface ReconciliationRecord {
+  id: string;
+  accountName: string;
+  statementEndingDate: string;
+  beginningBalance: number;
+  endingBalance: number;
+  clearedCount: number;
+  serviceCharge: number;
+  serviceChargeAccount: string;
+  interestEarned: number;
+  interestEarnedAccount: string;
+  reconciledAt: string;
+}
+
+export interface ConnectedBankAccountRecord {
+  id: string;
+  institutionName: string;
+  accountName: string;
+  bankBalance: number;
+  postedBalance: number;
+  connectedAt: string;
+}
+
+export interface BankFeedTxRecord {
+  id: string;
+  bankAccountName: string;
+  date: string;
+  description: string;
+  spent: number;
+  received: number;
+  attachmentCount: number;
+  memo: string;
+  fromTo: string;
+  category: string;
+  txType: 'Expense' | 'Deposit' | 'Transfer' | 'Match';
+  matchedLabel?: string;
+  matchedSubtext?: string;
+  matchedRuleName?: string;
+  isDuplicateCandidate?: boolean;
+  status: 'pending' | 'posted' | 'excluded';
+}
+
+export interface BankRuleCondition {
+  id: string;
+  field: 'Description' | 'Bank text' | 'Amount';
+  operator: 'Contains' | 'Does not contain' | 'Is exactly' | 'Greater than' | 'Less than';
+  value: string;
+}
+
+export interface BankRuleRecord {
+  id: string;
+  priority: number;
+  name: string;
+  forDirection: 'Money out' | 'Money in';
+  bankScope: string;
+  conditionMatch: 'all' | 'any';
+  conditions: BankRuleCondition[];
+  txType: 'Expense' | 'Check' | 'Transfer' | 'Deposit';
+  payee: string;
+  category: string;
+  splitEnabled?: boolean;
+  splitLines?: { id: string; category: string; percentage: number }[];
+  memo: string;
+  applyMode: 'auto' | 'review';
+  active: boolean;
+  createdAt: string;
+}
+
+export interface ReceiptDocumentRecord {
+  id: string;
+  fileName: string;
+  fileSizeLabel: string;
+  date: string;
+  vendor: string;
+  paymentAccount: string;
+  amount: number;
+  tax: number;
+  category: string;
+  memo: string;
+  status: 'for-review' | 'reviewed';
+  createdAt: string;
+}
+
+export interface CustomReportRecord {
+  id: string;
+  name: string;
+  baseReportId: string;
+  group: string;
+  dateRange: 'since_90_days' | 'this_month' | 'this_quarter' | 'ytd' | 'all';
+  createdBy: string;
+  createdAt: string;
+}
+
 interface WorkspaceStateSnapshot {
   metrics: DashboardMetrics;
   entries: RegisterEntry[];
@@ -304,9 +698,30 @@ interface WorkspaceStateSnapshot {
   bills: BillRecord[];
   billPayments: BillPaymentRecord[];
   checks: CheckRecord[];
+  vendors: VendorRecord[];
+  vendorNotes: VendorNoteRecord[];
+  vendorCredits: VendorCreditRecord[];
   customers: CustomerRecord[];
   customerNotes: CustomerNoteRecord[];
   customerTasks: CustomerTaskRecord[];
+  employees: EmployeeRecord[];
+  products: ProductServiceRecord[];
+  productCategories: ProductCategoryRecord[];
+  inventoryAdjustmentLines: InventoryAdjustmentLine[];
+  inventoryAdjustments: InventoryAdjustmentRecord[];
+  salesOrders: SalesOrderRecord[];
+  journalEntries: JournalEntryRecord[];
+  chartAccounts: ChartAccountRecord[];
+  bankRegisterTxs: BankRegisterTxRecord[];
+  reconciliations: ReconciliationRecord[];
+  connectedBanks: ConnectedBankAccountRecord[];
+  bankFeedTxs: BankFeedTxRecord[];
+  bankRules: BankRuleRecord[];
+  receiptDocs: ReceiptDocumentRecord[];
+  receiptForwardingEmail: string;
+  favoriteReportIds: string[];
+  customReports: CustomReportRecord[];
+  formLayoutConfig: FormLayoutConfig;
 }
 
 const INITIAL_CUSTOMERS: CustomerRecord[] = [
@@ -535,6 +950,820 @@ const INITIAL_BILL_PAYMENTS: BillPaymentRecord[] = [
   },
 ];
 
+const INITIAL_VENDORS: VendorRecord[] = [
+  {
+    id: 'vendor-microsoft',
+    companyName: 'Microsoft',
+    displayName: 'Microsoft',
+    title: '',
+    firstName: '',
+    middleName: '',
+    lastName: '',
+    suffix: '',
+    email: '',
+    phone: '',
+    cc: '',
+    bcc: '',
+    mobile: '',
+    fax: '',
+    other: '',
+    website: '',
+    printOnCheckName: 'Microsoft',
+    street1: '',
+    street2: '',
+    city: '',
+    state: '',
+    zip: '',
+    country: 'US',
+    notes: '',
+    attachments: [],
+    bankAccountNo: '',
+    routingNo: '',
+    taxId: '',
+    terms: 'Net 30',
+    accountNo: '',
+    defaultExpenseCategory: 'Cost of Goods Sold',
+    track1099: false,
+    openingBalance: 0.0,
+    asOfDate: '2026-11-22',
+    openBalance: 0.0,
+    overdueBalance: 0.0,
+    status: 'Active',
+    createdAt: '2026-11-01T10:00:00.000Z',
+  },
+];
+
+const INITIAL_EMPLOYEES: EmployeeRecord[] = [
+  {
+    id: 'emp-sunny-brannon',
+    firstName: 'Sunny',
+    middleInitial: '',
+    lastName: 'Brannon',
+    preferredFirstName: 'Sunny',
+    displayName: 'Sunny Brannon',
+    email: '',
+    phone: '',
+    mobile: '',
+    address: '',
+    hireDate: '10/01/2024',
+    employeeId: '',
+    printOnCheckName: 'Sunny Brannon',
+    jobTitle: '',
+    manager: '',
+    employmentType: '',
+    department: '',
+    title: '',
+    gender: '',
+    ssnMasked: '',
+    birthdate: '',
+    emergencyContactName: '',
+    emergencyContactRelation: '',
+    emergencyContactPhone: '',
+    status: 'Active',
+    notes: [],
+    timeOff: [],
+    performance: [],
+    documents: [],
+    createdAt: '2024-10-01T09:00:00.000Z',
+  },
+];
+
+const INITIAL_PRODUCTS: ProductServiceRecord[] = [
+  {
+    id: 'prod-services',
+    name: 'Services',
+    itemType: 'Service',
+    sku: '',
+    category: 'Uncategorized',
+    salesDescription: '',
+    price: 0,
+    cost: 0,
+    incomeAccount: 'Services',
+    purchaseFromVendor: false,
+    purchaseDescription: '',
+    expenseAccount: 'Cost of Goods Sold',
+    preferredVendor: '',
+    qtyOnHand: 0,
+    asOfDate: '12/13/2026',
+    reorderPoint: 0,
+    inventoryAssetAccount: 'Inventory Asset',
+    status: 'Active',
+    createdAt: '2026-10-01T09:00:00.000Z',
+  },
+  {
+    id: 'prod-software-licensing',
+    name: 'Software Licensing',
+    itemType: 'Service',
+    sku: 'sfr-5897',
+    category: 'Software',
+    salesDescription: 'office 365',
+    price: 24,
+    cost: 18,
+    incomeAccount: 'Services',
+    purchaseFromVendor: true,
+    purchaseDescription: 'Microsoft 365 subscription seat',
+    expenseAccount: 'Cost of Goods Sold',
+    preferredVendor: 'Microsoft',
+    qtyOnHand: 0,
+    asOfDate: '12/13/2026',
+    reorderPoint: 0,
+    inventoryAssetAccount: 'Inventory Asset',
+    status: 'Active',
+    createdAt: '2026-10-02T09:00:00.000Z',
+  },
+];
+
+const INITIAL_PRODUCT_CATEGORIES: ProductCategoryRecord[] = [
+  { id: 'cat-dog-beds', name: 'Dog Beds', parentId: null },
+  { id: 'cat-dogs-adults', name: 'Dogs - Adults Dogs', parentId: 'cat-dog-beds' },
+  { id: 'cat-puppies', name: 'Puppies - under 12 months old', parentId: 'cat-dog-beds' },
+  { id: 'cat-puppy-beds', name: 'Puppy Beds', parentId: 'cat-puppies' },
+  { id: 'cat-black-beds-1', name: 'Black Beds', parentId: 'cat-puppy-beds' },
+  { id: 'cat-padded', name: 'padded', parentId: 'cat-puppy-beds' },
+  { id: 'cat-medium-beds', name: 'Medium Beds', parentId: 'cat-puppies' },
+  { id: 'cat-black-beds-2', name: 'Black Beds', parentId: 'cat-medium-beds' },
+  { id: 'cat-small-beds', name: 'Small Beds', parentId: 'cat-puppies' },
+  { id: 'cat-software', name: 'Software', parentId: null },
+  { id: 'cat-uncategorized', name: 'Uncategorized', parentId: null },
+];
+
+const INITIAL_ADJUSTMENT_LINES: InventoryAdjustmentLine[] = [
+  { id: 'adj-l1', variantName: 'Collapsible Lunchbox-Blue', sku: 'CLPS-LB-GRN', qtyOnHand: 61, newQty: 61 },
+  { id: 'adj-l2', variantName: 'Bottle - Eco-Warrior-Blue/12 oz', sku: 'EW-WB-WHT-12', qtyOnHand: 0, newQty: 0 },
+  { id: 'adj-l3', variantName: 'Bottle - Eco-Warrior-Blue/18 oz', sku: 'EW-WB-WHT-18', qtyOnHand: 15, newQty: 15 },
+  { id: 'adj-l4', variantName: 'Bottle - Eco-Warrior-Blue/32 oz', sku: 'EW-WB-WHT-32', qtyOnHand: 63, newQty: 63 },
+  { id: 'adj-l5', variantName: 'Canvas Tote Bag', sku: 'CNVS-TTE', qtyOnHand: 20, newQty: 20 },
+  { id: 'adj-l6', variantName: 'Collapsible Lunchbox-Green', sku: 'CLPS-LB-BLU', qtyOnHand: 60, newQty: 60 },
+  { id: 'adj-l7', variantName: 'Bottle - Eco-Warrior-Green/12 oz', sku: 'EW-WB-GRN-12', qtyOnHand: 13, newQty: 13 },
+];
+
+const INITIAL_SALES_ORDERS: SalesOrderRecord[] = [
+  {
+    id: 'so-100',
+    orderNo: '#SO100',
+    issueDate: 'September 16 2020',
+    shipmentDate: 'September 23 2020',
+    customerName: 'The Coffee Store',
+    email: 'hello@thecoffeestore.com',
+    billTo: 'Head Office',
+    shipTo: 'The Coffee Store',
+    shipFrom: 'Primary Warehouse',
+    channel: 'Shopify',
+    channelTag: 'B2B eCommerce',
+    currency: 'United States Dollar',
+    totalsAre: 'Tax Exclusive',
+    lines: [
+      {
+        id: 'sol-1',
+        itemName: 'Smart Coffee Grinder',
+        variant: 'Medium / Aqua Blue',
+        qty: 1,
+        available: 6,
+        price: 149.0,
+        discountPct: 5,
+        taxPct: 7,
+        total: 141.55,
+      },
+      {
+        id: 'sol-2',
+        itemName: 'Stonewear Mug',
+        variant: 'Small / Tan Finish',
+        qty: 16,
+        available: 14,
+        price: 80.0,
+        discountPct: 5,
+        taxPct: 7,
+        total: 1216.0,
+      },
+      {
+        id: 'sol-3',
+        itemName: 'Colorful Reusable Cups',
+        variant: 'Small / Teal - Red - Purple',
+        qty: 8,
+        available: 12,
+        price: 30.0,
+        discountPct: 5,
+        taxPct: 7,
+        total: 228.0,
+      },
+    ],
+    subtotal: 1585.55,
+    taxAmount: 110.99,
+    total: 1696.54,
+    invoicedAmount: 0,
+    paidAmount: 0,
+    fulfilledUnits: 0,
+    status: 'Finalized',
+    createdAt: '2020-09-16T09:00:00.000Z',
+  },
+  {
+    id: 'so-101',
+    orderNo: '#SO101',
+    issueDate: 'September 17 2020',
+    shipmentDate: 'September 24 2020',
+    customerName: 'Acme Corp',
+    email: 'purchasing@acmecorp.com',
+    billTo: 'Acme Corp HQ',
+    shipTo: 'Acme Warehouse',
+    shipFrom: 'Primary Warehouse',
+    channel: 'eBay',
+    channelTag: 'Marketplace',
+    currency: 'United States Dollar',
+    totalsAre: 'Tax Exclusive',
+    lines: [
+      {
+        id: 'sol-4',
+        itemName: 'Stonewear Mug',
+        variant: 'Small / Tan Finish',
+        qty: 6,
+        available: 14,
+        price: 90.0,
+        discountPct: 0,
+        taxPct: 0,
+        total: 540.0,
+      },
+    ],
+    subtotal: 540.0,
+    taxAmount: 0,
+    total: 540.0,
+    invoicedAmount: 0,
+    paidAmount: 0,
+    fulfilledUnits: 0,
+    status: 'Draft',
+    createdAt: '2020-09-17T09:00:00.000Z',
+  },
+];
+
+export const DEFAULT_FORM_LAYOUT_CONFIG: FormLayoutConfig = {
+  templateName: 'Modern',
+  accentColor: '#0056b3',
+  fontFamily: 'System Sans',
+  showLogo: false,
+  logoText: 'MK',
+  companyName: 'ManageKube LLC',
+  companyPhone: '+19012113145',
+  companyEmail: 'bestlimemike@gmail.com',
+  showDateCol: true,
+  showQtyCol: true,
+  showSubtotal: true,
+  showTaxLine: false,
+  printMargins: 'Standard',
+  emailFormat: 'full',
+  emailSubject: '[Document Type] [Doc No.] from ManageKube LLC',
+  useGreeting: true,
+  greetingSalutation: 'Dear',
+  greetingNameToken: '[FullName]',
+  emailMessage:
+    'Please review the details below.\nWe appreciate your business very much.\n\nHave a great day!\nManageKube LLC',
+};
+
+const INITIAL_CHART_ACCOUNTS: ChartAccountRecord[] = [
+  { id: 'coa-cash', name: 'Cash', accountType: 'Bank', detailType: 'Cash on hand', statementBadge: 'BAL', workspaceBalance: -10.0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-ar-lower', name: 'Accounts receivable', accountType: 'Accounts receivable (A/R)', detailType: 'Accounts Receivable (A/R)', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-bad-debt-allow', name: 'Allowance for bad debts', accountType: 'Accounts receivable (A/R)', detailType: 'Accounts Receivable (A/R)', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: true, parentName: 'Accounts receivable', status: 'Active' },
+  { id: 'coa-ar-main', name: 'Accounts Receivable (A/R)', accountType: 'Accounts receivable (A/R)', detailType: 'Accounts Receivable (A/R)', statementBadge: 'BAL', workspaceBalance: 5, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-inv', name: 'Inventory', accountType: 'Other Current Assets', detailType: 'Inventory', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-inv-asset', name: 'Inventory Asset', accountType: 'Other Current Assets', detailType: 'Inventory', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-loans-sh', name: 'Loans to shareholders', accountType: 'Other Current Assets', detailType: 'Loans to Stockholders', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-prepaid', name: 'Prepaid expenses', accountType: 'Other Current Assets', detailType: 'Prepaid Expenses', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-tax-exempt', name: 'Tax-exempt securities', accountType: 'Other Current Assets', detailType: 'Investment - Tax-Exempt Securities', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-uncat-asset', name: 'Uncategorized Asset', accountType: 'Other Current Assets', detailType: 'Other Current Assets', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-undep', name: 'Undeposited Funds', accountType: 'Other Current Assets', detailType: 'Undeposited Funds', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-buildings', name: 'Buildings', accountType: 'Fixed Assets', detailType: 'Buildings', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-accum-bld', name: 'Accumulated depreciation - buildings', accountType: 'Fixed Assets', detailType: 'Accumulated Depreciation', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: true, parentName: 'Buildings', status: 'Active' },
+  { id: 'coa-equipment', name: 'Equipment', accountType: 'Fixed Assets', detailType: 'Machinery & Equipment', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-accum-equip', name: 'Accumulated depreciation - equipment', accountType: 'Fixed Assets', detailType: 'Accumulated Depreciation', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: true, parentName: 'Equipment', status: 'Active' },
+  { id: 'coa-furn', name: 'Furniture & fixtures', accountType: 'Fixed Assets', detailType: 'Furniture & Fixtures', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-accum-furn', name: 'Accumulated depreciation - furniture & fixtures', accountType: 'Fixed Assets', detailType: 'Accumulated Depreciation', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: true, parentName: 'Furniture & fixtures', status: 'Active' },
+  { id: 'coa-land', name: 'Land', accountType: 'Fixed Assets', detailType: 'Land', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-vehicles', name: 'Vehicles', accountType: 'Fixed Assets', detailType: 'Vehicles', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-accum-veh', name: 'Accumulated depreciation - vehicles', accountType: 'Fixed Assets', detailType: 'Accumulated Depreciation', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: true, parentName: 'Vehicles', status: 'Active' },
+  { id: 'coa-intangibles', name: 'Other intangible assets', accountType: 'Other Assets', detailType: 'Intangible Assets', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-accum-amort', name: 'Accumulated amortization', accountType: 'Other Assets', detailType: 'Accumulated Amortization of Other Assets', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: true, parentName: 'Other intangible assets', status: 'Active' },
+  { id: 'coa-ap', name: 'Accounts payable', accountType: 'Accounts payable (A/P)', detailType: 'Accounts Payable (A/P)', statementBadge: 'BAL', workspaceBalance: 140.0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-cust-prepay', name: 'Customer prepayments', accountType: 'Other Current Liabilities', detailType: 'Other Current Liabilities', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-loc', name: 'Lines of credit', accountType: 'Other Current Liabilities', detailType: 'Line of Credit', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-payroll-liab', name: 'Payroll liabilities', accountType: 'Other Current Liabilities', detailType: 'Payroll Tax Payable', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-sales-tax', name: 'Sales tax payable', accountType: 'Other Current Liabilities', detailType: 'Sales Tax Payable', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-st-loan', name: 'Short-term business loans', accountType: 'Other Current Liabilities', detailType: 'Loan Payable', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-lt-sh-loan', name: 'Loans from shareholders', accountType: 'Long Term Liabilities', detailType: 'Other Long Term Liabilities', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-lt-loan', name: 'Long-term business loans', accountType: 'Long Term Liabilities', detailType: 'Notes Payable', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-accum-adj', name: 'Accumulated adjustments', accountType: 'Equity', detailType: 'Accumulated Adjustment', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-paid-in', name: 'Additional paid in capital', accountType: 'Equity', detailType: 'Paid-In Capital or Surplus', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-common-stock', name: 'Common stock', accountType: 'Equity', detailType: 'Common Stock', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-open-eq', name: 'Opening balance equity', accountType: 'Equity', detailType: 'Opening Balance Equity', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-ret-earn', name: 'Retained Earnings', accountType: 'Equity', detailType: 'Retained Earnings', statementBadge: 'BAL', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-sh-contrib', name: 'Shareholder contributions', accountType: 'Equity', detailType: 'Partner Contributions', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-sh-dist', name: 'Shareholder distributions', accountType: 'Equity', detailType: 'Partner Distributions', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-treasury', name: 'Treasury stock', accountType: 'Equity', detailType: 'Treasury Stock', statementBadge: 'BAL', workspaceBalance: 0, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-billable-inc', name: 'Billable Expense Income', accountType: 'Income', detailType: 'Service/Fee Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-consult-rev', name: 'Consulting revenue', accountType: 'Income', detailType: 'Service/Fee Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-consult-ref', name: 'Refunds & discounts to customers', accountType: 'Income', detailType: 'Discounts/Refunds Given', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Consulting revenue', status: 'Active' },
+  { id: 'coa-project-rev', name: 'Project revenue', accountType: 'Income', detailType: 'Service/Fee Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-project-ref', name: 'Refunds & discounts to customers', accountType: 'Income', detailType: 'Discounts/Refunds Given', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Project revenue', status: 'Active' },
+  { id: 'coa-retainer-rev', name: 'Retainer revenue', accountType: 'Income', detailType: 'Service/Fee Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-retainer-ref', name: 'Refunds & discounts to customers', accountType: 'Income', detailType: 'Discounts/Refunds Given', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Retainer revenue', status: 'Active' },
+  { id: 'coa-sales-prod', name: 'Sales of Product Income', accountType: 'Income', detailType: 'Sales of Product Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-services', name: 'Services', accountType: 'Income', detailType: 'Service/Fee Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-uncat-inc', name: 'Uncategorized Income', accountType: 'Income', detailType: 'Service/Fee Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-client-reimb', name: 'Client reimbursable costs', accountType: 'Cost of Goods Sold', detailType: 'Other Costs of Services - COS', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-contract-cos', name: 'Contract labor – cost of sales', accountType: 'Cost of Goods Sold', detailType: 'Cost of labor - COS', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-cogs', name: 'Cost of Goods Sold', accountType: 'Cost of Goods Sold', detailType: 'Supplies & Materials - COGS', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-direct-labor', name: 'Direct consulting labor', accountType: 'Cost of Goods Sold', detailType: 'Cost of labor - COS', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-other-direct', name: 'Other direct project costs', accountType: 'Cost of Goods Sold', detailType: 'Other Costs of Services - COS', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-research-data', name: 'Research and data costs', accountType: 'Cost of Goods Sold', detailType: 'Other Costs of Services - COS', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-adv-mkt', name: 'Advertising & marketing', accountType: 'Expenses', detailType: 'Advertising/Promotional', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-amort-exp', name: 'Amortization expense', accountType: 'Expenses', detailType: 'Amortization expense', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-bad-debt-exp', name: 'Bad debt expense', accountType: 'Expenses', detailType: 'Bad Debts', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-rent', name: 'Building & land rent', accountType: 'Expenses', detailType: 'Rent or Lease of Buildings', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-commissions', name: 'Commissions & fees', accountType: 'Expenses', detailType: 'Commissions & fees', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-contract-labor', name: 'Contract labor', accountType: 'Expenses', detailType: 'Cost of Labor', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-charities', name: 'Contributions to charities', accountType: 'Expenses', detailType: 'Charitable Contributions', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-depreciation-exp', name: 'Depreciation expense', accountType: 'Expenses', detailType: 'Other Business Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-emp-benefits', name: 'Employee benefits', accountType: 'Expenses', detailType: 'Payroll Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-entertainment', name: 'Entertainment', accountType: 'Expenses', detailType: 'Entertainment', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-equip-rental', name: 'Equipment rental', accountType: 'Expenses', detailType: 'Equipment Rental', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-insurance', name: 'Insurance', accountType: 'Expenses', detailType: 'Insurance', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-legal-prof', name: 'Legal & professional services', accountType: 'Expenses', detailType: 'Legal & Professional Fees', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-meals', name: 'Meals', accountType: 'Expenses', detailType: 'Entertainment Meals', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-meals-travel', name: 'Client & travel meals (50% deductible)', accountType: 'Expenses', detailType: 'Travel Meals', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Meals', status: 'Active' },
+  { id: 'coa-meals-office', name: 'Office & convenience meals (non-deductible)', accountType: 'Expenses', detailType: 'Entertainment Meals', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Meals', status: 'Active' },
+  { id: 'coa-meals-promo', name: 'Promotional & social meals (100% deductible)', accountType: 'Expenses', detailType: 'Promotional Meals', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Meals', status: 'Active' },
+  { id: 'coa-merchant-fees', name: 'Merchant account fees', accountType: 'Expenses', detailType: 'Office/General Administrative Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-office', name: 'Office expenses', accountType: 'Expenses', detailType: 'Office/General Administrative Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-other-op', name: 'Other operating expenses', accountType: 'Expenses', detailType: 'Other Business Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-other-op-ded', name: 'Deductible', accountType: 'Expenses', detailType: 'Other Business Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Other operating expenses', status: 'Active' },
+  { id: 'coa-other-op-nonded', name: 'Non-deductible', accountType: 'Expenses', detailType: 'Other Business Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Other operating expenses', status: 'Active' },
+  { id: 'coa-payroll-exp', name: 'Payroll expenses', accountType: 'Expenses', detailType: 'Payroll Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-payroll-officers', name: "Officers' salaries", accountType: 'Expenses', detailType: 'Payroll Wage Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Payroll expenses', status: 'Active' },
+  { id: 'coa-payroll-taxes', name: 'Taxes', accountType: 'Expenses', detailType: 'Payroll Tax Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Payroll expenses', status: 'Active' },
+  { id: 'coa-payroll-wages', name: 'Wages', accountType: 'Expenses', detailType: 'Payroll Wage Expenses', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: true, parentName: 'Payroll expenses', status: 'Active' },
+  { id: 'coa-repairs', name: 'Repairs & maintenance', accountType: 'Expenses', detailType: 'Repair & Maintenance', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-supplies', name: 'Supplies', accountType: 'Expenses', detailType: 'Supplies & Materials', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-taxes-licenses', name: 'Taxes & licenses (non-payroll)', accountType: 'Expenses', detailType: 'Taxes Paid', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-travel', name: 'Travel', accountType: 'Expenses', detailType: 'Travel', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-unapplied-bill', name: 'Unapplied Cash Bill Payment Expense', accountType: 'Expenses', detailType: 'Unapplied Cash Bill Payment Expense', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-uncat-exp', name: 'Uncategorized Expense', accountType: 'Expenses', detailType: 'Other Miscellaneous Service Cost', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-utilities', name: 'Utilities', accountType: 'Expenses', detailType: 'Utilities', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-vehicle-exp', name: 'Vehicle expenses', accountType: 'Expenses', detailType: 'Auto', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-gain-loss-assets', name: 'Gain (loss) on sales of assets', accountType: 'Other Income', detailType: 'Other Miscellaneous Income', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-int-inc', name: 'Interest income', accountType: 'Other Income', detailType: 'Interest Earned', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-int-exp', name: 'Interest expense', accountType: 'Other Expense', detailType: 'Other Miscellaneous Expense', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+  { id: 'coa-reconcile-disc', name: 'Reconciliation Discrepancies', accountType: 'Other Expense', detailType: 'Other Miscellaneous Expense', statementBadge: 'P&L', workspaceBalance: null, bankBalance: null, isSubaccount: false, status: 'Active' },
+];
+
+const INITIAL_BANK_REGISTER_TXS: BankRegisterTxRecord[] = [
+  {
+    id: 'br-0',
+    accountName: 'Checking',
+    date: '01/01/2018',
+    refNo: 'OB-100',
+    txType: 'Deposit',
+    payee: 'ManageKube Opening Capital',
+    accountCategory: 'Opening balance equity',
+    memo: 'Initial reconciled checking balance',
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 0,
+    deposit: 607654.36,
+    reconcileStatus: 'R',
+    createdAt: '2018-01-01T09:00:00.000Z',
+  },
+  {
+    id: 'br-1',
+    accountName: 'Checking',
+    date: '06/29/2018',
+    refNo: '',
+    txType: 'Expense',
+    payee: 'Aldrin Sarco (vendor)',
+    accountCategory: '101 Advertising',
+    memo: '',
+    className: 'Department 1',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 500,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2018-06-29T10:00:00.000Z',
+  },
+  {
+    id: 'br-2',
+    accountName: 'Checking',
+    date: '06/29/2018',
+    refNo: '',
+    txType: 'Expense',
+    payee: 'Aldrin Sarco (vendor)',
+    accountCategory: '101 Advertising',
+    memo: '',
+    className: 'Department 1',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 500,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2018-06-29T10:05:00.000Z',
+  },
+  {
+    id: 'br-3',
+    accountName: 'Checking',
+    date: '06/29/2018',
+    refNo: '',
+    txType: 'Expense',
+    payee: 'Aldrin Sarco (vendor)',
+    accountCategory: '101 Advertising',
+    memo: '',
+    className: 'Condo 2',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 0,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2018-06-29T10:10:00.000Z',
+  },
+  {
+    id: 'br-4',
+    accountName: 'Checking',
+    date: '06/29/2018',
+    refNo: '',
+    txType: 'Expense',
+    payee: 'Aldrin Sarco (vendor)',
+    accountCategory: '101 Advertising',
+    memo: '',
+    className: 'Condo 2',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 0,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2018-06-29T10:15:00.000Z',
+  },
+  {
+    id: 'br-5',
+    accountName: 'Checking',
+    date: '12/10/2018',
+    refNo: '',
+    txType: 'Expense',
+    payee: '002 Ana',
+    accountCategory: '-Split-',
+    memo: '',
+    className: 'location 1',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 300,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2018-12-10T10:00:00.000Z',
+  },
+  {
+    id: 'br-6',
+    accountName: 'Checking',
+    date: '12/11/2018',
+    refNo: '',
+    txType: 'Expense',
+    payee: 'Aldrin Sarco (vendor)',
+    accountCategory: '101 Advertising',
+    memo: '',
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 500,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2018-12-11T10:00:00.000Z',
+  },
+  {
+    id: 'br-7',
+    accountName: 'Checking',
+    date: '01/15/2019',
+    refNo: '',
+    txType: 'Expense',
+    payee: '',
+    accountCategory: 'Checking',
+    memo: '',
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 0,
+    deposit: 1000,
+    reconcileStatus: '',
+    createdAt: '2019-01-15T10:00:00.000Z',
+  },
+  {
+    id: 'br-8',
+    accountName: 'Checking',
+    date: '01/15/2019',
+    refNo: '',
+    txType: 'Expense',
+    payee: '',
+    accountCategory: 'Checking',
+    memo: '',
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 1000,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2019-01-15T10:05:00.000Z',
+  },
+  {
+    id: 'br-cash-1',
+    accountName: 'Cash',
+    date: '11/22/2026',
+    refNo: '1',
+    txType: 'Bill Payment',
+    payee: 'Microsoft',
+    accountCategory: 'Accounts payable',
+    memo: 'Bill payment #1',
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 10,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2026-11-22T09:10:00.000Z',
+  },
+  {
+    id: 'br-ar-1',
+    accountName: 'Accounts Receivable (A/R)',
+    date: '11/22/2026',
+    refNo: '1001',
+    txType: 'Invoice',
+    payee: 'Customer',
+    accountCategory: 'Services',
+    memo: 'Open customer balance',
+    dueDate: '11/22/2026',
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 0,
+    deposit: 5,
+    reconcileStatus: '',
+    createdAt: '2026-11-22T08:00:00.000Z',
+  },
+  {
+    id: 'br-ap-1',
+    accountName: 'Accounts payable',
+    date: '11/22/2026',
+    refNo: '101',
+    txType: 'Bill',
+    payee: 'Microsoft',
+    accountCategory: 'Cost of Goods Sold',
+    memo: '',
+    dueDate: '11/22/2026',
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 0,
+    deposit: 150,
+    reconcileStatus: '',
+    createdAt: '2026-11-22T09:00:00.000Z',
+  },
+  {
+    id: 'br-ap-2',
+    accountName: 'Accounts payable',
+    date: '11/22/2026',
+    refNo: '1',
+    txType: 'Bill Payment',
+    payee: 'Microsoft',
+    accountCategory: 'Cash',
+    memo: '',
+    splitRow: true,
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 10,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2026-11-22T09:15:00.000Z',
+  },
+  {
+    id: 'br-ap-3',
+    accountName: 'Accounts payable',
+    date: '11/22/2026',
+    refNo: 'To Print',
+    txType: 'Bill Payment',
+    payee: 'Microsoft',
+    accountCategory: '-Split-',
+    memo: '',
+    splitRow: true,
+    className: '',
+    location: '',
+    foreignCurrency: '',
+    exchangeRate: '',
+    payment: 0,
+    deposit: 0,
+    reconcileStatus: '',
+    createdAt: '2026-11-22T09:20:00.000Z',
+  },
+];
+
+const INITIAL_RECONCILIATIONS: ReconciliationRecord[] = [
+  {
+    id: 'rec-init-1',
+    accountName: 'Checking',
+    statementEndingDate: '05/31/2018',
+    beginningBalance: 0,
+    endingBalance: 607654.36,
+    clearedCount: 1,
+    serviceCharge: 0,
+    serviceChargeAccount: 'Office expenses',
+    interestEarned: 0,
+    interestEarnedAccount: 'Interest income',
+    reconciledAt: '2018-06-01T10:00:00.000Z',
+  },
+];
+
+const INITIAL_CONNECTED_BANKS: ConnectedBankAccountRecord[] = [
+  {
+    id: 'conn-amex-1',
+    institutionName: 'American Express',
+    accountName: 'Business AMEX',
+    bankBalance: 0.0,
+    postedBalance: 63.0,
+    connectedAt: '2026-12-01T09:00:00.000Z',
+  },
+];
+
+const INITIAL_BANK_FEED_TXS: BankFeedTxRecord[] = [
+  {
+    id: 'bf-1',
+    bankAccountName: 'Business AMEX',
+    date: '01/05/2026',
+    description: 'MOBILE PAYMENT THANKYO',
+    spent: 0,
+    received: 500.0,
+    attachmentCount: 0,
+    memo: '',
+    fromTo: '',
+    category: '',
+    txType: 'Deposit',
+    status: 'pending',
+  },
+  {
+    id: 'bf-2',
+    bankAccountName: 'Business AMEX',
+    date: '01/02/2026',
+    description: 'PHOTOSHOP LIGHTRM BNDLSAN_',
+    spent: 15.89,
+    received: 0,
+    attachmentCount: 0,
+    memo: '',
+    fromTo: '',
+    category: '',
+    txType: 'Expense',
+    status: 'pending',
+  },
+  {
+    id: 'bf-3',
+    bankAccountName: 'Business AMEX',
+    date: '01/01/2026',
+    description: 'Amazon web services',
+    spent: 3.14,
+    received: 0,
+    attachmentCount: 0,
+    memo: '',
+    fromTo: '',
+    category: 'Office expenses',
+    txType: 'Match',
+    matchedLabel: 'Expense - 12/01/2025',
+    matchedSubtext: '-$3.14',
+    status: 'pending',
+  },
+  {
+    id: 'bf-4',
+    bankAccountName: 'Business AMEX',
+    date: '12/29/2025',
+    description: 'Microsoft',
+    spent: 63.0,
+    received: 0,
+    attachmentCount: 0,
+    memo: '',
+    fromTo: 'Microsoft',
+    category: 'Office expenses',
+    txType: 'Match',
+    matchedLabel: 'Expense - 12/29/2025',
+    matchedSubtext: 'Microsoft · -$63.00',
+    status: 'pending',
+  },
+  {
+    id: 'bf-5',
+    bankAccountName: 'Business AMEX',
+    date: '12/29/2025',
+    description: 'Microsoft',
+    spent: 63.0,
+    received: 0,
+    attachmentCount: 0,
+    memo: '',
+    fromTo: 'Microsoft',
+    category: 'Office expenses',
+    txType: 'Match',
+    matchedLabel: 'Expense - 12/29/2025',
+    matchedSubtext: 'Microsoft · -$63.00',
+    isDuplicateCandidate: true,
+    status: 'pending',
+  },
+  {
+    id: 'bf-6',
+    bankAccountName: 'Business AMEX',
+    date: '12/22/2025',
+    description: 'UPS STORE #4102',
+    spent: 24.5,
+    received: 0,
+    attachmentCount: 0,
+    memo: '',
+    fromTo: '',
+    category: '',
+    txType: 'Expense',
+    status: 'pending',
+  },
+  {
+    id: 'bf-7',
+    bankAccountName: 'Business AMEX',
+    date: '12/18/2025',
+    description: 'STRIPE PAYOUT #8821',
+    spent: 0,
+    received: 245.0,
+    attachmentCount: 0,
+    memo: '',
+    fromTo: '',
+    category: '',
+    txType: 'Deposit',
+    status: 'pending',
+  },
+];
+
+const INITIAL_BANK_RULES: BankRuleRecord[] = [
+  {
+    id: 'rule-jen-1',
+    priority: 1,
+    name: 'Jen',
+    forDirection: 'Money out',
+    bankScope: 'All bank accounts',
+    conditionMatch: 'all',
+    conditions: [
+      {
+        id: 'cond-1',
+        field: 'Description',
+        operator: 'Contains',
+        value: 'Expense',
+      },
+    ],
+    txType: 'Expense',
+    payee: 'Sample',
+    category: 'Office expenses',
+    splitEnabled: false,
+    splitLines: [],
+    memo: '',
+    applyMode: 'auto',
+    active: true,
+    createdAt: '2026-12-01T10:00:00.000Z',
+  },
+];
+
+const DEFAULT_RECEIPT_FORWARDING_EMAIL = 'managekube_llc+expenses@assist.intuit.com';
+
+const DEFAULT_FAVORITE_REPORT_IDS: string[] = [
+  'balance-sheet-comparison',
+  'profit-loss-comparison',
+  'general-ledger',
+  'trial-balance',
+];
+
+const INITIAL_CUSTOM_REPORTS: CustomReportRecord[] = [
+  {
+    id: 'cr-exec-pnl-ytd',
+    name: 'Executive P&L Comparison — YTD',
+    baseReportId: 'profit-loss-comparison',
+    group: 'Management',
+    dateRange: 'ytd',
+    createdBy: 'ManageKube Admin',
+    createdAt: '2026-12-01T10:00:00.000Z',
+  },
+  {
+    id: 'cr-trial-balance-close',
+    name: 'Year-End Trial Balance Review',
+    baseReportId: 'trial-balance',
+    group: 'Accountant',
+    dateRange: 'all',
+    createdBy: 'ManageKube Admin',
+    createdAt: '2026-12-10T14:30:00.000Z',
+  },
+];
+
 const DEFAULT_LEDGER_STATE: WorkspaceStateSnapshot = {
   metrics: {
     notPaid: 5.0,
@@ -558,9 +1787,30 @@ const DEFAULT_LEDGER_STATE: WorkspaceStateSnapshot = {
   bills: INITIAL_BILLS,
   billPayments: INITIAL_BILL_PAYMENTS,
   checks: [],
+  vendors: INITIAL_VENDORS,
+  vendorNotes: [],
+  vendorCredits: [],
   customers: INITIAL_CUSTOMERS,
   customerNotes: [],
   customerTasks: [],
+  employees: INITIAL_EMPLOYEES,
+  products: INITIAL_PRODUCTS,
+  productCategories: INITIAL_PRODUCT_CATEGORIES,
+  inventoryAdjustmentLines: INITIAL_ADJUSTMENT_LINES,
+  inventoryAdjustments: [],
+  salesOrders: INITIAL_SALES_ORDERS,
+  journalEntries: [],
+  chartAccounts: INITIAL_CHART_ACCOUNTS,
+  bankRegisterTxs: INITIAL_BANK_REGISTER_TXS,
+  reconciliations: INITIAL_RECONCILIATIONS,
+  connectedBanks: INITIAL_CONNECTED_BANKS,
+  bankFeedTxs: INITIAL_BANK_FEED_TXS,
+  bankRules: INITIAL_BANK_RULES,
+  receiptDocs: [],
+  receiptForwardingEmail: DEFAULT_RECEIPT_FORWARDING_EMAIL,
+  favoriteReportIds: DEFAULT_FAVORITE_REPORT_IDS,
+  customReports: INITIAL_CUSTOM_REPORTS,
+  formLayoutConfig: DEFAULT_FORM_LAYOUT_CONFIG,
 };
 const DEFAULT_LEDGER_JSON = JSON.stringify(DEFAULT_LEDGER_STATE);
 
@@ -614,9 +1864,30 @@ interface WorkspaceContextValue {
   bills: BillRecord[];
   billPayments: BillPaymentRecord[];
   checks: CheckRecord[];
+  vendors: VendorRecord[];
+  vendorNotes: VendorNoteRecord[];
+  vendorCredits: VendorCreditRecord[];
   customers: CustomerRecord[];
   customerNotes: CustomerNoteRecord[];
   customerTasks: CustomerTaskRecord[];
+  employees: EmployeeRecord[];
+  products: ProductServiceRecord[];
+  productCategories: ProductCategoryRecord[];
+  inventoryAdjustmentLines: InventoryAdjustmentLine[];
+  inventoryAdjustments: InventoryAdjustmentRecord[];
+  salesOrders: SalesOrderRecord[];
+  journalEntries: JournalEntryRecord[];
+  chartAccounts: ChartAccountRecord[];
+  bankRegisterTxs: BankRegisterTxRecord[];
+  reconciliations: ReconciliationRecord[];
+  connectedBanks: ConnectedBankAccountRecord[];
+  bankFeedTxs: BankFeedTxRecord[];
+  bankRules: BankRuleRecord[];
+  receiptDocs: ReceiptDocumentRecord[];
+  receiptForwardingEmail: string;
+  favoriteReportIds: string[];
+  customReports: CustomReportRecord[];
+  formLayoutConfig: FormLayoutConfig;
   saveWidgets: (next: Record<string, boolean>) => void;
   saveFavorites: (ids: string[]) => void;
   submitQuickEntry: (payload: {
@@ -641,6 +1912,7 @@ interface WorkspaceContextValue {
   saveBill: (
     bill: Omit<BillRecord, 'id' | 'createdAt'> & { id?: string }
   ) => BillRecord;
+  createDraftBillsFromUpload: (files: { name: string; size: number }[]) => BillRecord[];
   approveReviewBill: (billId: string) => void;
   deleteBill: (billId: string) => void;
   payBillsBatch: (payload: {
@@ -660,6 +1932,15 @@ interface WorkspaceContextValue {
   recordCheck: (check: Omit<CheckRecord, 'id' | 'createdAt'>) => CheckRecord;
   markChecksPrinted: (checkIds: string[]) => void;
   voidCheck: (checkId: string) => void;
+  saveVendor: (
+    vendor: Omit<VendorRecord, 'id' | 'createdAt'> & { id?: string }
+  ) => VendorRecord;
+  toggleVendorStatus: (vendorId: string) => void;
+  addVendorNote: (note: Omit<VendorNoteRecord, 'id' | 'createdAt'>) => void;
+  saveVendorCredit: (
+    credit: Omit<VendorCreditRecord, 'id' | 'createdAt'>
+  ) => VendorCreditRecord;
+  saveFormLayoutConfig: (config: FormLayoutConfig) => void;
   saveCustomer: (
     customer: Omit<CustomerRecord, 'id' | 'createdAt'> & { id?: string }
   ) => CustomerRecord;
@@ -668,6 +1949,82 @@ interface WorkspaceContextValue {
   addCustomerTask: (task: Omit<CustomerTaskRecord, 'id' | 'createdAt'>) => void;
   toggleCustomerTask: (taskId: string) => void;
   deleteCustomerTask: (taskId: string) => void;
+  saveEmployee: (
+    emp: Omit<EmployeeRecord, 'id' | 'createdAt'> & { id?: string }
+  ) => EmployeeRecord;
+  toggleEmployeeStatus: (employeeId: string) => void;
+  deleteEmployee: (employeeId: string) => void;
+  addEmployeeNote: (employeeId: string, text: string) => void;
+  saveProductService: (
+    prod: Omit<ProductServiceRecord, 'id' | 'createdAt'> & { id?: string }
+  ) => ProductServiceRecord;
+  toggleProductServiceStatus: (productId: string) => void;
+  saveProductCategory: (cat: { id?: string; name: string; parentId: string | null }) => ProductCategoryRecord;
+  deleteProductCategory: (categoryId: string) => void;
+  saveInventoryAdjustment: (
+    adj: Omit<InventoryAdjustmentRecord, 'id' | 'createdAt'>
+  ) => InventoryAdjustmentRecord;
+  saveSalesOrder: (
+    order: Omit<SalesOrderRecord, 'id' | 'createdAt'> & { id?: string }
+  ) => SalesOrderRecord;
+  saveJournalEntry: (
+    entry: Omit<JournalEntryRecord, 'id' | 'createdAt'>
+  ) => JournalEntryRecord;
+  saveChartAccount: (
+    acc: Omit<ChartAccountRecord, 'id'> & { id?: string }
+  ) => ChartAccountRecord;
+  toggleChartAccountStatus: (accountId: string) => void;
+  saveBankRegisterTx: (
+    tx: Omit<BankRegisterTxRecord, 'id' | 'createdAt'>
+  ) => BankRegisterTxRecord;
+  toggleRegisterCleared: (txId: string) => void;
+  duplicateRegisterTx: (txId: string) => void;
+  saveReconciliation: (payload: {
+    accountName: string;
+    statementEndingDate: string;
+    beginningBalance: number;
+    endingBalance: number;
+    clearedTxIds: string[];
+    serviceCharge?: number;
+    serviceChargeDate?: string;
+    serviceChargeAccount?: string;
+    interestEarned?: number;
+    interestEarnedDate?: string;
+    interestEarnedAccount?: string;
+  }) => ReconciliationRecord;
+  connectBankAccount: (payload: {
+    institutionName: string;
+    accountName: string;
+    beginningBalance?: number;
+  }) => ConnectedBankAccountRecord;
+  updateBankFeedTx: (txId: string, patch: Partial<BankFeedTxRecord>) => void;
+  postBankFeedTx: (txId: string) => void;
+  excludeBankFeedTx: (txId: string) => void;
+  batchBankFeedAction: (ids: string[], action: 'post' | 'exclude' | 'restore') => void;
+  uploadBankFeedCsv: (
+    bankAccountName: string,
+    rows: { date: string; description: string; spent: number; received: number }[]
+  ) => number;
+  saveBankRule: (
+    rule: Omit<BankRuleRecord, 'id' | 'priority' | 'createdAt'> & { id?: string }
+  ) => BankRuleRecord;
+  deleteBankRules: (ruleIds: string[]) => void;
+  toggleBankRulesActive: (ruleIds: string[], active: boolean) => void;
+  reorderBankRule: (ruleId: string, direction: 'up' | 'down') => void;
+  applyRulesToPendingFeed: () => number;
+  addReceiptsFromFiles: (files: { name: string; size: number }[]) => ReceiptDocumentRecord[];
+  updateReceiptDoc: (receiptId: string, patch: Partial<ReceiptDocumentRecord>) => void;
+  approveReceiptToExpense: (receiptId: string) => void;
+  deleteReceiptDocs: (receiptIds: string[]) => void;
+  saveReceiptForwardingEmail: (email: string) => void;
+  toggleFavoriteReport: (reportId: string) => void;
+  saveCustomReport: (payload: {
+    name: string;
+    baseReportId: string;
+    group?: string;
+    dateRange?: CustomReportRecord['dateRange'];
+  }) => CustomReportRecord;
+  deleteCustomReport: (reportId: string) => void;
   exportSummaryCsv: () => void;
   showToast: (msg: string) => void;
 }
@@ -735,12 +2092,96 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
             ? parsed.billPayments
             : INITIAL_BILL_PAYMENTS,
         checks: Array.isArray(parsed.checks) ? parsed.checks : [],
+        vendors:
+          Array.isArray(parsed.vendors) && parsed.vendors.length > 0
+            ? parsed.vendors
+            : INITIAL_VENDORS,
+        vendorNotes: Array.isArray(parsed.vendorNotes) ? parsed.vendorNotes : [],
+        vendorCredits: Array.isArray(parsed.vendorCredits) ? parsed.vendorCredits : [],
         customers:
           Array.isArray(parsed.customers) && parsed.customers.length > 0
             ? parsed.customers
             : INITIAL_CUSTOMERS,
         customerNotes: Array.isArray(parsed.customerNotes) ? parsed.customerNotes : [],
         customerTasks: Array.isArray(parsed.customerTasks) ? parsed.customerTasks : [],
+        employees:
+          Array.isArray(parsed.employees) && parsed.employees.length > 0
+            ? parsed.employees
+            : INITIAL_EMPLOYEES,
+        products:
+          Array.isArray(parsed.products) && parsed.products.length > 0
+            ? parsed.products
+            : INITIAL_PRODUCTS,
+        productCategories:
+          Array.isArray(parsed.productCategories) && parsed.productCategories.length > 0
+            ? parsed.productCategories
+            : INITIAL_PRODUCT_CATEGORIES,
+        inventoryAdjustmentLines:
+          Array.isArray(parsed.inventoryAdjustmentLines) &&
+          parsed.inventoryAdjustmentLines.length > 0
+            ? parsed.inventoryAdjustmentLines
+            : INITIAL_ADJUSTMENT_LINES,
+        inventoryAdjustments: Array.isArray(parsed.inventoryAdjustments)
+          ? parsed.inventoryAdjustments
+          : [],
+        salesOrders:
+          Array.isArray(parsed.salesOrders) && parsed.salesOrders.length > 0
+            ? parsed.salesOrders
+            : INITIAL_SALES_ORDERS,
+        journalEntries: Array.isArray(parsed.journalEntries)
+          ? parsed.journalEntries
+          : [],
+        chartAccounts:
+          Array.isArray(parsed.chartAccounts) &&
+          parsed.chartAccounts.length >= 92 &&
+          parsed.chartAccounts.some((c: ChartAccountRecord) => c.id === 'coa-gain-loss-assets')
+            ? parsed.chartAccounts
+            : INITIAL_CHART_ACCOUNTS,
+        bankRegisterTxs:
+          Array.isArray(parsed.bankRegisterTxs) && parsed.bankRegisterTxs.length > 0
+            ? parsed.bankRegisterTxs.some((t: BankRegisterTxRecord) => t.id === 'br-ap-1')
+              ? parsed.bankRegisterTxs
+              : [
+                  ...parsed.bankRegisterTxs,
+                  ...INITIAL_BANK_REGISTER_TXS.filter(
+                    (seed) =>
+                      !parsed.bankRegisterTxs.some(
+                        (existing: BankRegisterTxRecord) => existing.id === seed.id
+                      )
+                  ),
+                ]
+            : INITIAL_BANK_REGISTER_TXS,
+        reconciliations:
+          Array.isArray(parsed.reconciliations) && parsed.reconciliations.length > 0
+            ? parsed.reconciliations
+            : INITIAL_RECONCILIATIONS,
+        connectedBanks:
+          Array.isArray(parsed.connectedBanks) && parsed.connectedBanks.length > 0
+            ? parsed.connectedBanks
+            : INITIAL_CONNECTED_BANKS,
+        bankFeedTxs:
+          Array.isArray(parsed.bankFeedTxs) && parsed.bankFeedTxs.length > 0
+            ? parsed.bankFeedTxs
+            : INITIAL_BANK_FEED_TXS,
+        bankRules:
+          Array.isArray(parsed.bankRules)
+            ? parsed.bankRules
+            : INITIAL_BANK_RULES,
+        receiptDocs: Array.isArray(parsed.receiptDocs) ? parsed.receiptDocs : [],
+        receiptForwardingEmail:
+          typeof parsed.receiptForwardingEmail === 'string' && parsed.receiptForwardingEmail
+            ? parsed.receiptForwardingEmail
+            : DEFAULT_RECEIPT_FORWARDING_EMAIL,
+        favoriteReportIds: Array.isArray(parsed.favoriteReportIds)
+          ? parsed.favoriteReportIds
+          : DEFAULT_FAVORITE_REPORT_IDS,
+        customReports: Array.isArray(parsed.customReports)
+          ? parsed.customReports
+          : INITIAL_CUSTOM_REPORTS,
+        formLayoutConfig: {
+          ...DEFAULT_FORM_LAYOUT_CONFIG,
+          ...(parsed.formLayoutConfig || {}),
+        },
       };
     } catch {
       return DEFAULT_LEDGER_STATE;
@@ -1138,11 +2579,23 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     };
 
     const isPayment = tpl.kind === 'payment';
+    const isJournal = tpl.kind === 'journal-entry';
+    const kindLabel = isJournal
+      ? 'Journal Entry'
+      : isPayment
+        ? 'Payment'
+        : 'Template';
+    const catLabel = isJournal
+      ? 'Recurring journal entry'
+      : isPayment
+        ? 'Recurring payment'
+        : 'Recurring sales receipt';
+
     const newEntry: RegisterEntry = {
       id: `reg-${Date.now()}`,
       date: tpl.startDate || '2026-12-13',
-      description: `Recurring ${isPayment ? 'Payment' : 'Template'} "${tpl.templateName}" (${tpl.interval}) — ${tpl.customerName || 'Customer'}`,
-      category: `${isPayment ? 'Recurring payment' : 'Recurring sales receipt'} (${tpl.type})`,
+      description: `Recurring ${kindLabel} "${tpl.templateName}" (${tpl.interval}) — ${tpl.customerName || 'Ledger'}`,
+      category: `${catLabel} (${tpl.type})`,
       amount: tpl.total,
     };
 
@@ -1153,7 +2606,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     });
 
     showToast(
-      `Saved recurring ${isPayment ? 'payment' : 'sales receipt'} template "${tpl.templateName}"`
+      `Saved recurring ${catLabel.toLowerCase()} "${tpl.templateName}"`
     );
   };
 
@@ -1227,6 +2680,58 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         : `Saved Bill #${record.billNo || 'new'} for ${record.vendor}`
     );
     return record;
+  };
+
+  const createDraftBillsFromUpload = (
+    files: { name: string; size: number }[]
+  ): BillRecord[] => {
+    const nowIso = new Date().toISOString();
+    const baseNum = 200 + ledgerState.bills.length;
+    const created: BillRecord[] = files.map((file, idx) => {
+      const cleanVendor =
+        file.name
+          .replace(/\.[^.]+$/, '')
+          .replace(/[_-]+/g, ' ')
+          .trim() || 'Uploaded Vendor';
+      return {
+        id: `bill-upload-${Date.now()}-${idx}`,
+        billNo: String(baseNum + idx),
+        vendor: cleanVendor.slice(0, 32),
+        source: `Autofill · ${file.name}`,
+        terms: 'Net 30',
+        billDate: '12/13/2026',
+        dueDate: '01/12/2027',
+        mailingAddress: cleanVendor,
+        category: 'Cost of Goods Sold',
+        className: '',
+        location: '',
+        memo: `Autofilled from ${file.name}`,
+        amount: 75.0,
+        openBalance: 75.0,
+        credits: 0,
+        status: 'for-review',
+        approvalStatus: 'Needs review',
+        attachmentsCount: 1,
+        lines: [
+          {
+            id: `bill-upload-line-${Date.now()}-${idx}`,
+            category: 'Cost of Goods Sold',
+            description: `Extracted from ${file.name}`,
+            amount: 75.0,
+          },
+        ],
+        createdAt: nowIso,
+      };
+    });
+
+    persistLedger({
+      ...ledgerState,
+      bills: [...created, ...ledgerState.bills],
+    });
+    showToast(
+      `Autofilled ${created.length} bill${created.length === 1 ? '' : 's'} into For review`
+    );
+    return created;
   };
 
   const approveReviewBill = (billId: string) => {
@@ -1413,6 +2918,100 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     showToast(`Voided Check #${target.checkNo}`);
   };
 
+  const saveVendor = (
+    vendor: Omit<VendorRecord, 'id' | 'createdAt'> & { id?: string }
+  ): VendorRecord => {
+    const existing = vendor.id
+      ? ledgerState.vendors.find((v) => v.id === vendor.id)
+      : undefined;
+
+    const record: VendorRecord = existing
+      ? { ...existing, ...vendor, id: existing.id, createdAt: existing.createdAt }
+      : {
+          ...vendor,
+          id: `vendor-${Date.now()}`,
+          createdAt: new Date().toISOString(),
+        };
+
+    const nextVendors = existing
+      ? ledgerState.vendors.map((v) => (v.id === existing.id ? record : v))
+      : [record, ...ledgerState.vendors];
+
+    persistLedger({
+      ...ledgerState,
+      vendors: nextVendors,
+    });
+
+    showToast(
+      existing
+        ? `Updated vendor "${record.displayName || record.companyName}"`
+        : `Vendor "${record.displayName || record.companyName}" saved successfully.`
+    );
+    return record;
+  };
+
+  const toggleVendorStatus = (vendorId: string) => {
+    const target = ledgerState.vendors.find((v) => v.id === vendorId);
+    if (!target) return;
+    const nextStatus = target.status === 'Active' ? 'Inactive' : 'Active';
+    persistLedger({
+      ...ledgerState,
+      vendors: ledgerState.vendors.map((v) =>
+        v.id === vendorId ? { ...v, status: nextStatus } : v
+      ),
+    });
+    showToast(`${target.displayName || target.companyName} marked ${nextStatus.toLowerCase()}`);
+  };
+
+  const addVendorNote = (note: Omit<VendorNoteRecord, 'id' | 'createdAt'>) => {
+    const newNote: VendorNoteRecord = {
+      ...note,
+      id: `vnote-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    persistLedger({
+      ...ledgerState,
+      vendorNotes: [newNote, ...ledgerState.vendorNotes],
+    });
+    showToast('Vendor note saved');
+  };
+
+  const saveVendorCredit = (
+    credit: Omit<VendorCreditRecord, 'id' | 'createdAt'>
+  ): VendorCreditRecord => {
+    const created: VendorCreditRecord = {
+      ...credit,
+      id: `vc-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+
+    const newEntry: RegisterEntry = {
+      id: `reg-vc-${Date.now()}`,
+      date: credit.paymentDate || '2026-12-13',
+      description: `Vendor Credit${credit.refNo ? ` #${credit.refNo}` : ''} — ${credit.vendor || 'Vendor'}`,
+      category: credit.lines[0]?.category || 'Accounts payable credit',
+      amount: credit.amount,
+    };
+
+    persistLedger({
+      ...ledgerState,
+      entries: [newEntry, ...ledgerState.entries],
+      vendorCredits: [created, ...ledgerState.vendorCredits],
+    });
+    showToast(
+      `Saved $${credit.amount.toFixed(2)} vendor credit for ${credit.vendor || 'vendor'}`
+    );
+    return created;
+  };
+
+  const saveFormLayoutConfig = (config: FormLayoutConfig) => {
+    persistLedger({
+      ...ledgerState,
+      formLayoutConfig: config,
+    });
+    showToast('Form layout & email template saved');
+  };
+
   const saveCustomer = (
     customer: Omit<CustomerRecord, 'id' | 'createdAt'> & { id?: string }
   ): CustomerRecord => {
@@ -1501,6 +3100,1067 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     showToast('Task removed');
   };
 
+  const saveEmployee = (
+    emp: Omit<EmployeeRecord, 'id' | 'createdAt'> & { id?: string }
+  ): EmployeeRecord => {
+    const existing = emp.id
+      ? ledgerState.employees.find((e) => e.id === emp.id)
+      : undefined;
+    const displayName =
+      emp.displayName ||
+      [emp.firstName, emp.lastName].filter(Boolean).join(' ').trim() ||
+      'New Employee';
+    const record: EmployeeRecord = existing
+      ? {
+          ...existing,
+          ...emp,
+          displayName,
+          id: existing.id,
+          createdAt: existing.createdAt,
+        }
+      : {
+          ...emp,
+          displayName,
+          id: `emp-${Date.now()}`,
+          createdAt: new Date().toISOString(),
+        };
+
+    const nextEmployees = existing
+      ? ledgerState.employees.map((e) => (e.id === existing.id ? record : e))
+      : [record, ...ledgerState.employees];
+
+    persistLedger({
+      ...ledgerState,
+      employees: nextEmployees,
+    });
+    showToast(
+      existing ? `Updated ${record.displayName}` : `Added employee ${record.displayName}`
+    );
+    return record;
+  };
+
+  const toggleEmployeeStatus = (employeeId: string) => {
+    const target = ledgerState.employees.find((e) => e.id === employeeId);
+    if (!target) return;
+    const nextStatus = target.status === 'Active' ? 'Inactive' : 'Active';
+    persistLedger({
+      ...ledgerState,
+      employees: ledgerState.employees.map((e) =>
+        e.id === employeeId ? { ...e, status: nextStatus } : e
+      ),
+    });
+    showToast(`${target.displayName} marked ${nextStatus.toLowerCase()}`);
+  };
+
+  const deleteEmployee = (employeeId: string) => {
+    const target = ledgerState.employees.find((e) => e.id === employeeId);
+    persistLedger({
+      ...ledgerState,
+      employees: ledgerState.employees.filter((e) => e.id !== employeeId),
+    });
+    showToast(target ? `Removed ${target.displayName}` : 'Employee removed');
+  };
+
+  const addEmployeeNote = (employeeId: string, text: string) => {
+    const trimmed = text.trim();
+    if (!trimmed) return;
+    const newNote: EmployeeNoteRecord = {
+      id: `emp-note-${Date.now()}`,
+      text: trimmed,
+      createdAt: new Date().toISOString(),
+    };
+    persistLedger({
+      ...ledgerState,
+      employees: ledgerState.employees.map((e) =>
+        e.id === employeeId ? { ...e, notes: [newNote, ...e.notes] } : e
+      ),
+    });
+    showToast('Employee note saved');
+  };
+
+  const saveProductService = (
+    prod: Omit<ProductServiceRecord, 'id' | 'createdAt'> & { id?: string }
+  ): ProductServiceRecord => {
+    const existing = prod.id
+      ? ledgerState.products.find((p) => p.id === prod.id)
+      : undefined;
+    const record: ProductServiceRecord = existing
+      ? { ...existing, ...prod, id: existing.id, createdAt: existing.createdAt }
+      : {
+          ...prod,
+          id: `prod-${Date.now()}`,
+          createdAt: new Date().toISOString(),
+        };
+    const nextProducts = existing
+      ? ledgerState.products.map((p) => (p.id === existing.id ? record : p))
+      : [record, ...ledgerState.products];
+
+    let nextAdjLines = ledgerState.inventoryAdjustmentLines;
+    if (!existing && record.itemType === 'Inventory') {
+      nextAdjLines = [
+        {
+          id: `adj-l-${Date.now()}`,
+          variantName: record.name,
+          sku: record.sku || 'NEW-SKU',
+          qtyOnHand: record.qtyOnHand,
+          newQty: record.qtyOnHand,
+        },
+        ...nextAdjLines,
+      ];
+    }
+
+    persistLedger({
+      ...ledgerState,
+      products: nextProducts,
+      inventoryAdjustmentLines: nextAdjLines,
+    });
+    showToast(
+      existing ? `Updated ${record.name}` : `Added ${record.name} to catalog`
+    );
+    return record;
+  };
+
+  const toggleProductServiceStatus = (productId: string) => {
+    const target = ledgerState.products.find((p) => p.id === productId);
+    if (!target) return;
+    const nextStatus = target.status === 'Active' ? 'Inactive' : 'Active';
+    persistLedger({
+      ...ledgerState,
+      products: ledgerState.products.map((p) =>
+        p.id === productId ? { ...p, status: nextStatus } : p
+      ),
+    });
+    showToast(`${target.name} marked ${nextStatus.toLowerCase()}`);
+  };
+
+  const saveProductCategory = (cat: {
+    id?: string;
+    name: string;
+    parentId: string | null;
+  }): ProductCategoryRecord => {
+    const existing = cat.id
+      ? ledgerState.productCategories.find((c) => c.id === cat.id)
+      : undefined;
+    const record: ProductCategoryRecord = existing
+      ? { ...existing, name: cat.name, parentId: cat.parentId }
+      : {
+          id: `cat-${Date.now()}`,
+          name: cat.name,
+          parentId: cat.parentId,
+        };
+    const nextCats = existing
+      ? ledgerState.productCategories.map((c) => (c.id === existing.id ? record : c))
+      : [...ledgerState.productCategories, record];
+    persistLedger({
+      ...ledgerState,
+      productCategories: nextCats,
+    });
+    showToast(existing ? `Updated category "${record.name}"` : `Added category "${record.name}"`);
+    return record;
+  };
+
+  const deleteProductCategory = (categoryId: string) => {
+    const toRemove = new Set<string>([categoryId]);
+    let added = true;
+    while (added) {
+      added = false;
+      for (const c of ledgerState.productCategories) {
+        if (c.parentId && toRemove.has(c.parentId) && !toRemove.has(c.id)) {
+          toRemove.add(c.id);
+          added = true;
+        }
+      }
+    }
+    persistLedger({
+      ...ledgerState,
+      productCategories: ledgerState.productCategories.filter(
+        (c) => !toRemove.has(c.id)
+      ),
+    });
+    showToast('Category removed');
+  };
+
+  const saveInventoryAdjustment = (
+    adj: Omit<InventoryAdjustmentRecord, 'id' | 'createdAt'>
+  ): InventoryAdjustmentRecord => {
+    const record: InventoryAdjustmentRecord = {
+      ...adj,
+      id: `inv-adj-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    const updatedLines = adj.lines.map((l) => ({
+      ...l,
+      qtyOnHand: l.newQty,
+    }));
+    const skuMap = new Map(updatedLines.map((l) => [l.sku, l.newQty]));
+    const nextProducts = ledgerState.products.map((p) =>
+      p.sku && skuMap.has(p.sku) ? { ...p, qtyOnHand: skuMap.get(p.sku) ?? p.qtyOnHand } : p
+    );
+    const totalDelta = adj.lines.reduce(
+      (sum, l) => sum + (l.newQty - l.qtyOnHand),
+      0
+    );
+    const newEntry: RegisterEntry = {
+      id: `reg-inv-${Date.now()}`,
+      date: adj.adjustmentDate || '2026-12-13',
+      description: `Inventory Adjustment #${adj.refNo} (${adj.reason})`,
+      category: adj.adjustmentAccount || 'Inventory Shrinkage',
+      amount: totalDelta,
+    };
+
+    persistLedger({
+      ...ledgerState,
+      entries: [newEntry, ...ledgerState.entries],
+      products: nextProducts,
+      inventoryAdjustmentLines: updatedLines,
+      inventoryAdjustments: [record, ...ledgerState.inventoryAdjustments],
+    });
+    showToast(`Saved Inventory Quantity Adjustment #${adj.refNo}`);
+    return record;
+  };
+
+  const saveSalesOrder = (
+    order: Omit<SalesOrderRecord, 'id' | 'createdAt'> & { id?: string }
+  ): SalesOrderRecord => {
+    const existing = order.id
+      ? ledgerState.salesOrders.find((o) => o.id === order.id)
+      : undefined;
+    const record: SalesOrderRecord = existing
+      ? { ...existing, ...order, id: existing.id, createdAt: existing.createdAt }
+      : {
+          ...order,
+          id: `so-${Date.now()}`,
+          createdAt: new Date().toISOString(),
+        };
+    const nextOrders = existing
+      ? ledgerState.salesOrders.map((o) => (o.id === existing.id ? record : o))
+      : [record, ...ledgerState.salesOrders];
+    persistLedger({
+      ...ledgerState,
+      salesOrders: nextOrders,
+    });
+    showToast(
+      existing ? `Updated Order ${record.orderNo}` : `Created Order ${record.orderNo}`
+    );
+    return record;
+  };
+
+  const saveJournalEntry = (
+    entry: Omit<JournalEntryRecord, 'id' | 'createdAt'>
+  ): JournalEntryRecord => {
+    const record: JournalEntryRecord = {
+      ...entry,
+      id: `je-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    const regEntry: RegisterEntry = {
+      id: `reg-je-${Date.now()}`,
+      date: entry.journalDate || '2026-12-13',
+      description: `Journal Entry #${entry.journalNo}${entry.memo ? ` — ${entry.memo}` : ''}`,
+      category: 'Journal Entry',
+      amount: entry.totalDebits,
+    };
+    persistLedger({
+      ...ledgerState,
+      entries: [regEntry, ...ledgerState.entries],
+      journalEntries: [record, ...ledgerState.journalEntries],
+    });
+    showToast(`Saved Journal Entry #${entry.journalNo}`);
+    return record;
+  };
+
+  const saveChartAccount = (
+    acc: Omit<ChartAccountRecord, 'id'> & { id?: string }
+  ): ChartAccountRecord => {
+    const existing = acc.id
+      ? ledgerState.chartAccounts.find((c) => c.id === acc.id)
+      : undefined;
+    const record: ChartAccountRecord = existing
+      ? { ...existing, ...acc, id: existing.id }
+      : { ...acc, id: `coa-${Date.now()}` };
+    const nextAccounts = existing
+      ? ledgerState.chartAccounts.map((c) => (c.id === existing.id ? record : c))
+      : [...ledgerState.chartAccounts, record];
+    persistLedger({
+      ...ledgerState,
+      chartAccounts: nextAccounts,
+    });
+    showToast(
+      existing
+        ? `Updated account "${record.name}"`
+        : `Account "${record.name}" saved successfully.`
+    );
+    return record;
+  };
+
+  const toggleChartAccountStatus = (accountId: string) => {
+    const target = ledgerState.chartAccounts.find((c) => c.id === accountId);
+    if (!target) return;
+    const nextStatus = target.status === 'Active' ? 'Inactive' : 'Active';
+    persistLedger({
+      ...ledgerState,
+      chartAccounts: ledgerState.chartAccounts.map((c) =>
+        c.id === accountId ? { ...c, status: nextStatus } : c
+      ),
+    });
+    showToast(`${target.name} marked ${nextStatus.toLowerCase()}`);
+  };
+
+  const saveBankRegisterTx = (
+    tx: Omit<BankRegisterTxRecord, 'id' | 'createdAt'>
+  ): BankRegisterTxRecord => {
+    const record: BankRegisterTxRecord = {
+      ...tx,
+      id: `br-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    const netDelta = (record.deposit || 0) - (record.payment || 0);
+    const nextAccounts = ledgerState.chartAccounts.map((c) =>
+      c.name === record.accountName && c.workspaceBalance !== null
+        ? { ...c, workspaceBalance: Number((c.workspaceBalance + netDelta).toFixed(2)) }
+        : c
+    );
+    const regEntry: RegisterEntry = {
+      id: `reg-br-${Date.now()}`,
+      date: record.date || '12/13/2026',
+      description: `${record.txType}${record.payee ? ` — ${record.payee}` : ''} (${record.accountName})`,
+      category: record.accountCategory || record.txType,
+      amount: netDelta,
+    };
+    persistLedger({
+      ...ledgerState,
+      entries: [regEntry, ...ledgerState.entries],
+      chartAccounts: nextAccounts,
+      bankRegisterTxs: [...ledgerState.bankRegisterTxs, record],
+    });
+    showToast(`Added ${record.txType.toLowerCase()} to ${record.accountName} register`);
+    return record;
+  };
+
+  const toggleRegisterCleared = (txId: string) => {
+    persistLedger({
+      ...ledgerState,
+      bankRegisterTxs: ledgerState.bankRegisterTxs.map((t) => {
+        if (t.id !== txId) return t;
+        const nextStatus: '' | 'C' | 'R' =
+          t.reconcileStatus === '' ? 'C' : t.reconcileStatus === 'C' ? 'R' : '';
+        return { ...t, reconcileStatus: nextStatus };
+      }),
+    });
+  };
+
+  const duplicateRegisterTx = (txId: string) => {
+    const src = ledgerState.bankRegisterTxs.find((t) => t.id === txId);
+    if (!src) return;
+    saveBankRegisterTx({
+      accountName: src.accountName,
+      date: src.date,
+      refNo: src.refNo ? `${src.refNo}-COPY` : '',
+      txType: src.txType,
+      payee: src.payee,
+      accountCategory: src.accountCategory,
+      memo: src.memo,
+      className: src.className,
+      location: src.location,
+      foreignCurrency: src.foreignCurrency,
+      exchangeRate: src.exchangeRate,
+      payment: src.payment,
+      deposit: src.deposit,
+      reconcileStatus: '',
+    });
+  };
+
+  const saveReconciliation = (payload: {
+    accountName: string;
+    statementEndingDate: string;
+    beginningBalance: number;
+    endingBalance: number;
+    clearedTxIds: string[];
+    serviceCharge?: number;
+    serviceChargeDate?: string;
+    serviceChargeAccount?: string;
+    interestEarned?: number;
+    interestEarnedDate?: string;
+    interestEarnedAccount?: string;
+  }): ReconciliationRecord => {
+    const clearedSet = new Set(payload.clearedTxIds);
+    let nextTxs = ledgerState.bankRegisterTxs.map((t) =>
+      clearedSet.has(t.id) ? { ...t, reconcileStatus: 'R' as const } : t
+    );
+    const extraEntries: RegisterEntry[] = [];
+    let balanceDelta = 0;
+
+    if ((payload.serviceCharge || 0) > 0) {
+      const amt = payload.serviceCharge || 0;
+      balanceDelta -= amt;
+      const svcTx: BankRegisterTxRecord = {
+        id: `br-svc-${Date.now()}`,
+        accountName: payload.accountName,
+        date: payload.serviceChargeDate || payload.statementEndingDate,
+        refNo: 'SVC',
+        txType: 'Expense',
+        payee: 'Bank Service Charge',
+        accountCategory: payload.serviceChargeAccount || 'Office expenses',
+        memo: 'Reconciliation service charge',
+        className: '',
+        location: '',
+        foreignCurrency: '',
+        exchangeRate: '',
+        payment: amt,
+        deposit: 0,
+        reconcileStatus: 'R',
+        createdAt: new Date().toISOString(),
+      };
+      nextTxs = [...nextTxs, svcTx];
+      extraEntries.push({
+        id: `reg-svc-${Date.now()}`,
+        date: svcTx.date,
+        description: `Service Charge (${payload.accountName})`,
+        category: svcTx.accountCategory,
+        amount: -amt,
+      });
+    }
+
+    if ((payload.interestEarned || 0) > 0) {
+      const amt = payload.interestEarned || 0;
+      balanceDelta += amt;
+      const intTx: BankRegisterTxRecord = {
+        id: `br-int-${Date.now() + 1}`,
+        accountName: payload.accountName,
+        date: payload.interestEarnedDate || payload.statementEndingDate,
+        refNo: 'INT',
+        txType: 'Deposit',
+        payee: 'Bank Interest Earned',
+        accountCategory: payload.interestEarnedAccount || 'Interest income',
+        memo: 'Reconciliation interest earned',
+        className: '',
+        location: '',
+        foreignCurrency: '',
+        exchangeRate: '',
+        payment: 0,
+        deposit: amt,
+        reconcileStatus: 'R',
+        createdAt: new Date().toISOString(),
+      };
+      nextTxs = [...nextTxs, intTx];
+      extraEntries.push({
+        id: `reg-int-${Date.now() + 1}`,
+        date: intTx.date,
+        description: `Interest Earned (${payload.accountName})`,
+        category: intTx.accountCategory,
+        amount: amt,
+      });
+    }
+
+    const nextAccounts =
+      balanceDelta !== 0
+        ? ledgerState.chartAccounts.map((c) =>
+            c.name === payload.accountName && c.workspaceBalance !== null
+              ? { ...c, workspaceBalance: Number((c.workspaceBalance + balanceDelta).toFixed(2)) }
+              : c
+          )
+        : ledgerState.chartAccounts;
+
+    const record: ReconciliationRecord = {
+      id: `rec-${Date.now()}`,
+      accountName: payload.accountName,
+      statementEndingDate: payload.statementEndingDate,
+      beginningBalance: payload.beginningBalance,
+      endingBalance: payload.endingBalance,
+      clearedCount:
+        payload.clearedTxIds.length +
+        ((payload.serviceCharge || 0) > 0 ? 1 : 0) +
+        ((payload.interestEarned || 0) > 0 ? 1 : 0),
+      serviceCharge: payload.serviceCharge || 0,
+      serviceChargeAccount: payload.serviceChargeAccount || 'Office expenses',
+      interestEarned: payload.interestEarned || 0,
+      interestEarnedAccount: payload.interestEarnedAccount || 'Interest income',
+      reconciledAt: new Date().toISOString(),
+    };
+
+    persistLedger({
+      ...ledgerState,
+      entries: [...extraEntries, ...ledgerState.entries],
+      chartAccounts: nextAccounts,
+      bankRegisterTxs: nextTxs,
+      reconciliations: [record, ...ledgerState.reconciliations],
+    });
+    showToast(
+      `Reconciled ${payload.accountName} through ${payload.statementEndingDate}`
+    );
+    return record;
+  };
+
+  const connectBankAccount = (payload: {
+    institutionName: string;
+    accountName: string;
+    beginningBalance?: number;
+  }): ConnectedBankAccountRecord => {
+    const existing = ledgerState.connectedBanks.find(
+      (b) => b.accountName.toLowerCase() === payload.accountName.trim().toLowerCase()
+    );
+    if (existing) {
+      showToast(`${existing.accountName} is already connected`);
+      return existing;
+    }
+
+    const bal = payload.beginningBalance || 0;
+    const newConn: ConnectedBankAccountRecord = {
+      id: `conn-${Date.now()}`,
+      institutionName: payload.institutionName,
+      accountName: payload.accountName.trim(),
+      bankBalance: bal,
+      postedBalance: 0,
+      connectedAt: new Date().toISOString(),
+    };
+
+    const seedFeed: BankFeedTxRecord[] = [
+      {
+        id: `bf-${Date.now()}-1`,
+        bankAccountName: newConn.accountName,
+        date: '12/12/2026',
+        description: `${payload.institutionName.toUpperCase()} DEPOSIT SETTLEMENT`,
+        spent: 0,
+        received: 1250.0,
+        attachmentCount: 0,
+        memo: '',
+        fromTo: '',
+        category: '',
+        txType: 'Deposit',
+        status: 'pending',
+      },
+      {
+        id: `bf-${Date.now()}-2`,
+        bankAccountName: newConn.accountName,
+        date: '12/10/2026',
+        description: 'CLOUD HOSTING SUBSCRIPTION',
+        spent: 49.0,
+        received: 0,
+        attachmentCount: 0,
+        memo: '',
+        fromTo: '',
+        category: '',
+        txType: 'Expense',
+        status: 'pending',
+      },
+    ];
+
+    const hasCoa = ledgerState.chartAccounts.some(
+      (c) => c.name.toLowerCase() === newConn.accountName.toLowerCase()
+    );
+    const nextCoa = hasCoa
+      ? ledgerState.chartAccounts
+      : [
+          {
+            id: `coa-bank-${Date.now()}`,
+            name: newConn.accountName,
+            accountType: 'Bank',
+            detailType: 'Checking',
+            statementBadge: 'BAL' as const,
+            workspaceBalance: bal,
+            bankBalance: bal,
+            isSubaccount: false,
+            status: 'Active' as const,
+          },
+          ...ledgerState.chartAccounts,
+        ];
+
+    persistLedger({
+      ...ledgerState,
+      chartAccounts: nextCoa,
+      connectedBanks: [...ledgerState.connectedBanks, newConn],
+      bankFeedTxs: [...seedFeed, ...ledgerState.bankFeedTxs],
+    });
+    showToast(`Connected ${newConn.accountName} (${payload.institutionName})`);
+    return newConn;
+  };
+
+  const updateBankFeedTx = (txId: string, patch: Partial<BankFeedTxRecord>) => {
+    persistLedger({
+      ...ledgerState,
+      bankFeedTxs: ledgerState.bankFeedTxs.map((t) =>
+        t.id === txId ? { ...t, ...patch } : t
+      ),
+    });
+  };
+
+  const postBankFeedTx = (txId: string) => {
+    const target = ledgerState.bankFeedTxs.find((t) => t.id === txId);
+    if (!target) return;
+
+    const delta = Number(((target.received || 0) - (target.spent || 0)).toFixed(2));
+    const nextFeed = ledgerState.bankFeedTxs.map((t) =>
+      t.id === txId ? { ...t, status: 'posted' as const } : t
+    );
+
+    const nextBanks = ledgerState.connectedBanks.map((b) =>
+      b.accountName === target.bankAccountName
+        ? {
+            ...b,
+            postedBalance: Number((b.postedBalance + Math.abs(delta)).toFixed(2)),
+          }
+        : b
+    );
+
+    const regEntry: BankRegisterTxRecord = {
+      id: `br-feed-${Date.now()}`,
+      accountName: target.bankAccountName,
+      date: target.date,
+      refNo: 'FEED',
+      txType: target.received > 0 ? 'Deposit' : 'Expense',
+      payee: target.fromTo || target.description,
+      accountCategory: target.category || (target.received > 0 ? 'Services' : 'Office expenses'),
+      memo: target.memo || target.description,
+      className: '',
+      location: '',
+      foreignCurrency: '',
+      exchangeRate: '',
+      payment: target.spent || 0,
+      deposit: target.received || 0,
+      reconcileStatus: 'C',
+      createdAt: new Date().toISOString(),
+    };
+
+    const nextCoa = ledgerState.chartAccounts.map((c) =>
+      c.name === target.bankAccountName && c.workspaceBalance !== null
+        ? { ...c, workspaceBalance: Number((c.workspaceBalance + delta).toFixed(2)) }
+        : c
+    );
+
+    persistLedger({
+      ...ledgerState,
+      chartAccounts: nextCoa,
+      connectedBanks: nextBanks,
+      bankFeedTxs: nextFeed,
+      bankRegisterTxs: [...ledgerState.bankRegisterTxs, regEntry],
+    });
+    showToast(
+      target.txType === 'Match'
+        ? `Matched "${target.description}"`
+        : `Posted "${target.description}" to ${target.bankAccountName}`
+    );
+  };
+
+  const excludeBankFeedTx = (txId: string) => {
+    const target = ledgerState.bankFeedTxs.find((t) => t.id === txId);
+    if (!target) return;
+    const nextStatus = target.status === 'excluded' ? 'pending' : 'excluded';
+    persistLedger({
+      ...ledgerState,
+      bankFeedTxs: ledgerState.bankFeedTxs.map((t) =>
+        t.id === txId ? { ...t, status: nextStatus } : t
+      ),
+    });
+    showToast(
+      nextStatus === 'excluded'
+        ? `Excluded "${target.description}"`
+        : `Restored "${target.description}" to Pending`
+    );
+  };
+
+  const batchBankFeedAction = (
+    ids: string[],
+    action: 'post' | 'exclude' | 'restore'
+  ) => {
+    if (ids.length === 0) return;
+    const idSet = new Set(ids);
+    if (action === 'post') {
+      const targets = ledgerState.bankFeedTxs.filter(
+        (t) => idSet.has(t.id) && t.status === 'pending'
+      );
+      if (targets.length === 0) return;
+      const newRegEntries: BankRegisterTxRecord[] = targets.map((t, i) => ({
+        id: `br-feed-${Date.now()}-${i}`,
+        accountName: t.bankAccountName,
+        date: t.date,
+        refNo: 'FEED',
+        txType: t.received > 0 ? 'Deposit' : 'Expense',
+        payee: t.fromTo || t.description,
+        accountCategory: t.category || (t.received > 0 ? 'Services' : 'Office expenses'),
+        memo: t.memo || t.description,
+        className: '',
+        location: '',
+        foreignCurrency: '',
+        exchangeRate: '',
+        payment: t.spent || 0,
+        deposit: t.received || 0,
+        reconcileStatus: 'C',
+        createdAt: new Date().toISOString(),
+      }));
+      persistLedger({
+        ...ledgerState,
+        bankFeedTxs: ledgerState.bankFeedTxs.map((t) =>
+          idSet.has(t.id) ? { ...t, status: 'posted' as const } : t
+        ),
+        bankRegisterTxs: [...ledgerState.bankRegisterTxs, ...newRegEntries],
+      });
+      showToast(`Posted ${targets.length} bank transaction(s)`);
+      return;
+    }
+
+    const nextStatus = action === 'exclude' ? 'excluded' : 'pending';
+    persistLedger({
+      ...ledgerState,
+      bankFeedTxs: ledgerState.bankFeedTxs.map((t) =>
+        idSet.has(t.id) ? { ...t, status: nextStatus } : t
+      ),
+    });
+    showToast(
+      action === 'exclude'
+        ? `Excluded ${ids.length} transaction(s)`
+        : `Restored ${ids.length} transaction(s) to Pending`
+    );
+  };
+
+  const uploadBankFeedCsv = (
+    bankAccountName: string,
+    rows: { date: string; description: string; spent: number; received: number }[]
+  ): number => {
+    if (rows.length === 0) return 0;
+    const created: BankFeedTxRecord[] = rows.map((r, idx) => ({
+      id: `bf-csv-${Date.now()}-${idx}`,
+      bankAccountName,
+      date: r.date || '12/14/2026',
+      description: r.description || 'Imported transaction',
+      spent: r.spent || 0,
+      received: r.received || 0,
+      attachmentCount: 0,
+      memo: 'Uploaded via CSV',
+      fromTo: '',
+      category: '',
+      txType: r.received > 0 ? 'Deposit' : 'Expense',
+      status: 'pending',
+    }));
+    persistLedger({
+      ...ledgerState,
+      bankFeedTxs: [...created, ...ledgerState.bankFeedTxs],
+    });
+    showToast(`Uploaded ${created.length} transaction(s) to ${bankAccountName}`);
+    return created.length;
+  };
+
+  const saveBankRule = (
+    rule: Omit<BankRuleRecord, 'id' | 'priority' | 'createdAt'> & { id?: string }
+  ): BankRuleRecord => {
+    const existing = rule.id
+      ? ledgerState.bankRules.find((r) => r.id === rule.id)
+      : undefined;
+    const record: BankRuleRecord = {
+      ...rule,
+      id: existing?.id || `rule-${Date.now()}`,
+      priority: existing?.priority || ledgerState.bankRules.length + 1,
+      createdAt: existing?.createdAt || new Date().toISOString(),
+    };
+    const nextRules = existing
+      ? ledgerState.bankRules.map((r) => (r.id === record.id ? record : r))
+      : [...ledgerState.bankRules, record];
+    persistLedger({
+      ...ledgerState,
+      bankRules: nextRules,
+    });
+    showToast(`Saved rule "${record.name}"`);
+    return record;
+  };
+
+  const deleteBankRules = (ruleIds: string[]) => {
+    const idSet = new Set(ruleIds);
+    const remaining = ledgerState.bankRules
+      .filter((r) => !idSet.has(r.id))
+      .map((r, idx) => ({ ...r, priority: idx + 1 }));
+    persistLedger({
+      ...ledgerState,
+      bankRules: remaining,
+    });
+    showToast(`Deleted ${ruleIds.length} rule(s)`);
+  };
+
+  const toggleBankRulesActive = (ruleIds: string[], active: boolean) => {
+    const idSet = new Set(ruleIds);
+    persistLedger({
+      ...ledgerState,
+      bankRules: ledgerState.bankRules.map((r) =>
+        idSet.has(r.id) ? { ...r, active } : r
+      ),
+    });
+    showToast(`${active ? 'Enabled' : 'Disabled'} ${ruleIds.length} rule(s)`);
+  };
+
+  const reorderBankRule = (ruleId: string, direction: 'up' | 'down') => {
+    const sorted = [...ledgerState.bankRules].sort((a, b) => a.priority - b.priority);
+    const idx = sorted.findIndex((r) => r.id === ruleId);
+    if (idx < 0) return;
+    const swapIdx = direction === 'up' ? idx - 1 : idx + 1;
+    if (swapIdx < 0 || swapIdx >= sorted.length) return;
+    const swapped = [...sorted];
+    const tmp = swapped[idx];
+    swapped[idx] = swapped[swapIdx];
+    swapped[swapIdx] = tmp;
+    const renumbered = swapped.map((r, i) => ({ ...r, priority: i + 1 }));
+    persistLedger({
+      ...ledgerState,
+      bankRules: renumbered,
+    });
+  };
+
+  const applyRulesToPendingFeed = (): number => {
+    const activeRules = [...ledgerState.bankRules]
+      .filter((r) => r.active)
+      .sort((a, b) => a.priority - b.priority);
+
+    let matchedCount = 0;
+    const newRegEntries: BankRegisterTxRecord[] = [];
+
+    const nextFeed = ledgerState.bankFeedTxs.map((tx) => {
+      if (tx.status !== 'pending') return tx;
+
+      const matchedRule = activeRules.find((rule) => {
+        if (
+          rule.bankScope !== 'All bank accounts' &&
+          rule.bankScope !== tx.bankAccountName
+        ) {
+          return false;
+        }
+        if (rule.forDirection === 'Money out' && tx.spent <= 0) return false;
+        if (rule.forDirection === 'Money in' && tx.received <= 0) return false;
+
+        const evalCond = (c: BankRuleCondition): boolean => {
+          const val = c.value.trim().toLowerCase();
+          if (!val) return false;
+          if (c.field === 'Amount') {
+            const txAmt = tx.spent > 0 ? tx.spent : tx.received;
+            const numVal = Number(c.value) || 0;
+            if (c.operator === 'Greater than') return txAmt > numVal;
+            if (c.operator === 'Less than') return txAmt < numVal;
+            return Math.abs(txAmt - numVal) < 0.01;
+          }
+          const hay = `${tx.description} ${tx.memo} ${tx.fromTo}`.toLowerCase();
+          if (c.operator === 'Contains') return hay.includes(val);
+          if (c.operator === 'Does not contain') return !hay.includes(val);
+          return hay.trim() === val;
+        };
+
+        return rule.conditionMatch === 'all'
+          ? rule.conditions.every(evalCond)
+          : rule.conditions.some(evalCond);
+      });
+
+      if (!matchedRule) return tx;
+      matchedCount += 1;
+
+      const autoPosted = matchedRule.applyMode === 'auto';
+      if (autoPosted) {
+        newRegEntries.push({
+          id: `br-rule-${Date.now()}-${matchedCount}`,
+          accountName: tx.bankAccountName,
+          date: tx.date,
+          refNo: 'RULE',
+          txType: tx.received > 0 ? 'Deposit' : 'Expense',
+          payee: matchedRule.payee || tx.description,
+          accountCategory: matchedRule.category || 'Office expenses',
+          memo: matchedRule.memo || tx.description,
+          className: '',
+          location: '',
+          foreignCurrency: '',
+          exchangeRate: '',
+          payment: tx.spent || 0,
+          deposit: tx.received || 0,
+          reconcileStatus: 'C',
+          createdAt: new Date().toISOString(),
+        });
+      }
+
+      return {
+        ...tx,
+        fromTo: matchedRule.payee || tx.fromTo,
+        category: matchedRule.category || tx.category,
+        memo: matchedRule.memo || tx.memo,
+        matchedRuleName: matchedRule.name,
+        status: autoPosted ? ('posted' as const) : ('pending' as const),
+      };
+    });
+
+    persistLedger({
+      ...ledgerState,
+      bankFeedTxs: nextFeed,
+      bankRegisterTxs: [...ledgerState.bankRegisterTxs, ...newRegEntries],
+    });
+    showToast(
+      matchedCount > 0
+        ? `Applied rules to ${matchedCount} pending transaction(s)`
+        : 'No pending transactions matched active rules'
+    );
+    return matchedCount;
+  };
+
+  const addReceiptsFromFiles = (
+    files: { name: string; size: number }[]
+  ): ReceiptDocumentRecord[] => {
+    const nowIso = new Date().toISOString();
+    const created: ReceiptDocumentRecord[] = files.map((f, idx) => {
+      const cleanStem = f.name
+        .replace(/\.[^.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .trim();
+      const guessedVendor =
+        cleanStem && cleanStem.length > 2
+          ? cleanStem.slice(0, 32)
+          : `Receipt Vendor ${ledgerState.receiptDocs.length + idx + 1}`;
+      const kb = Math.max(1, Math.round(f.size / 1024));
+      return {
+        id: `rcpt-${Date.now()}-${idx}`,
+        fileName: f.name,
+        fileSizeLabel: `${kb} KB`,
+        date: '12/14/2026',
+        vendor: guessedVendor,
+        paymentAccount: 'Business AMEX',
+        amount: Number((24.5 + idx * 12.25).toFixed(2)),
+        tax: 0,
+        category: 'Office expenses',
+        memo: `Scanned from ${f.name}`,
+        status: 'for-review',
+        createdAt: nowIso,
+      };
+    });
+    persistLedger({
+      ...ledgerState,
+      receiptDocs: [...created, ...ledgerState.receiptDocs],
+    });
+    showToast(`Uploaded ${created.length} receipt(s) for review`);
+    return created;
+  };
+
+  const updateReceiptDoc = (
+    receiptId: string,
+    patch: Partial<ReceiptDocumentRecord>
+  ) => {
+    persistLedger({
+      ...ledgerState,
+      receiptDocs: ledgerState.receiptDocs.map((r) =>
+        r.id === receiptId ? { ...r, ...patch } : r
+      ),
+    });
+  };
+
+  const approveReceiptToExpense = (receiptId: string) => {
+    const target = ledgerState.receiptDocs.find((r) => r.id === receiptId);
+    if (!target) return;
+
+    const totalAmt = Number(((target.amount || 0) + (target.tax || 0)).toFixed(2));
+    const newExp: ExpenseRecord = {
+      id: `exp-rcpt-${Date.now()}`,
+      payee: target.vendor || 'Vendor',
+      paymentAccount: target.paymentAccount || 'Cash',
+      paymentDate: target.date || '12/14/2026',
+      paymentMethod: 'Credit Card',
+      refNo: target.fileName.slice(0, 12),
+      memo: target.memo || `Receipt ${target.fileName}`,
+      total: totalAmt,
+      primaryCategory: target.category || 'Office expenses',
+      createdAt: new Date().toISOString(),
+    };
+
+    const regEntry: BankRegisterTxRecord = {
+      id: `br-rcpt-${Date.now()}`,
+      accountName: target.paymentAccount || 'Cash',
+      date: target.date || '12/14/2026',
+      refNo: 'RCPT',
+      txType: 'Expense',
+      payee: target.vendor || 'Vendor',
+      accountCategory: target.category || 'Office expenses',
+      memo: target.memo || target.fileName,
+      className: '',
+      location: '',
+      foreignCurrency: '',
+      exchangeRate: '',
+      payment: totalAmt,
+      deposit: 0,
+      reconcileStatus: '',
+      createdAt: new Date().toISOString(),
+    };
+
+    const nextCoa = ledgerState.chartAccounts.map((c) =>
+      c.name === target.paymentAccount && c.workspaceBalance !== null
+        ? { ...c, workspaceBalance: Number((c.workspaceBalance - totalAmt).toFixed(2)) }
+        : c
+    );
+
+    persistLedger({
+      ...ledgerState,
+      metrics: {
+        ...ledgerState.metrics,
+        expenses: Number((ledgerState.metrics.expenses + totalAmt).toFixed(2)),
+      },
+      recordedExpenses: [newExp, ...ledgerState.recordedExpenses],
+      bankRegisterTxs: [...ledgerState.bankRegisterTxs, regEntry],
+      chartAccounts: nextCoa,
+      receiptDocs: ledgerState.receiptDocs.map((r) =>
+        r.id === receiptId ? { ...r, status: 'reviewed' as const } : r
+      ),
+    });
+    showToast(`Added receipt "${target.vendor}" ($${totalAmt.toFixed(2)}) to books`);
+  };
+
+  const deleteReceiptDocs = (receiptIds: string[]) => {
+    const idSet = new Set(receiptIds);
+    persistLedger({
+      ...ledgerState,
+      receiptDocs: ledgerState.receiptDocs.filter((r) => !idSet.has(r.id)),
+    });
+    showToast(`Removed ${receiptIds.length} receipt(s)`);
+  };
+
+  const saveReceiptForwardingEmail = (email: string) => {
+    const clean = email.trim() || DEFAULT_RECEIPT_FORWARDING_EMAIL;
+    persistLedger({
+      ...ledgerState,
+      receiptForwardingEmail: clean,
+    });
+    showToast('Updated receipt forwarding email');
+  };
+
+  const toggleFavoriteReport = (reportId: string) => {
+    const exists = ledgerState.favoriteReportIds.includes(reportId);
+    const nextIds = exists
+      ? ledgerState.favoriteReportIds.filter((id) => id !== reportId)
+      : [...ledgerState.favoriteReportIds, reportId];
+    persistLedger({
+      ...ledgerState,
+      favoriteReportIds: nextIds,
+    });
+    showToast(exists ? 'Removed from favorite reports' : 'Added to favorite reports');
+  };
+
+  const saveCustomReport = (payload: {
+    name: string;
+    baseReportId: string;
+    group?: string;
+    dateRange?: CustomReportRecord['dateRange'];
+  }): CustomReportRecord => {
+    const created: CustomReportRecord = {
+      id: `cr-${Date.now()}`,
+      name: payload.name.trim() || 'Custom Report',
+      baseReportId: payload.baseReportId || 'profit-loss-comparison',
+      group: payload.group || 'Custom',
+      dateRange: payload.dateRange || 'ytd',
+      createdBy: 'ManageKube Admin',
+      createdAt: new Date().toISOString(),
+    };
+    persistLedger({
+      ...ledgerState,
+      customReports: [created, ...ledgerState.customReports],
+    });
+    showToast(`Saved custom report "${created.name}"`);
+    return created;
+  };
+
+  const deleteCustomReport = (reportId: string) => {
+    persistLedger({
+      ...ledgerState,
+      customReports: ledgerState.customReports.filter((r) => r.id !== reportId),
+    });
+    showToast('Deleted custom report');
+  };
+
   const exportSummaryCsv = () => {
     const { metrics } = ledgerState;
     const csvRows = [
@@ -1545,9 +4205,30 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         bills: ledgerState.bills,
         billPayments: ledgerState.billPayments,
         checks: ledgerState.checks,
+        vendors: ledgerState.vendors,
+        vendorNotes: ledgerState.vendorNotes,
+        vendorCredits: ledgerState.vendorCredits,
         customers: ledgerState.customers,
         customerNotes: ledgerState.customerNotes,
         customerTasks: ledgerState.customerTasks,
+        employees: ledgerState.employees,
+        products: ledgerState.products,
+        productCategories: ledgerState.productCategories,
+        inventoryAdjustmentLines: ledgerState.inventoryAdjustmentLines,
+        inventoryAdjustments: ledgerState.inventoryAdjustments,
+        salesOrders: ledgerState.salesOrders,
+        journalEntries: ledgerState.journalEntries,
+        chartAccounts: ledgerState.chartAccounts,
+        bankRegisterTxs: ledgerState.bankRegisterTxs,
+        reconciliations: ledgerState.reconciliations,
+        connectedBanks: ledgerState.connectedBanks,
+        bankFeedTxs: ledgerState.bankFeedTxs,
+        bankRules: ledgerState.bankRules,
+        receiptDocs: ledgerState.receiptDocs,
+        receiptForwardingEmail: ledgerState.receiptForwardingEmail,
+        favoriteReportIds: ledgerState.favoriteReportIds,
+        customReports: ledgerState.customReports,
+        formLayoutConfig: ledgerState.formLayoutConfig,
         saveWidgets,
         saveFavorites,
         submitQuickEntry,
@@ -1561,6 +4242,7 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         recordRecurringTemplate,
         recordStatements,
         saveBill,
+        createDraftBillsFromUpload,
         approveReviewBill,
         deleteBill,
         payBillsBatch,
@@ -1569,12 +4251,53 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         recordCheck,
         markChecksPrinted,
         voidCheck,
+        saveVendor,
+        toggleVendorStatus,
+        addVendorNote,
+        saveVendorCredit,
+        saveFormLayoutConfig,
         saveCustomer,
         toggleCustomerStatus,
         addCustomerNote,
         addCustomerTask,
         toggleCustomerTask,
         deleteCustomerTask,
+        saveEmployee,
+        toggleEmployeeStatus,
+        deleteEmployee,
+        addEmployeeNote,
+        saveProductService,
+        toggleProductServiceStatus,
+        saveProductCategory,
+        deleteProductCategory,
+        saveInventoryAdjustment,
+        saveSalesOrder,
+        saveJournalEntry,
+        saveChartAccount,
+        toggleChartAccountStatus,
+        saveBankRegisterTx,
+        toggleRegisterCleared,
+        duplicateRegisterTx,
+        saveReconciliation,
+        connectBankAccount,
+        updateBankFeedTx,
+        postBankFeedTx,
+        excludeBankFeedTx,
+        batchBankFeedAction,
+        uploadBankFeedCsv,
+        saveBankRule,
+        deleteBankRules,
+        toggleBankRulesActive,
+        reorderBankRule,
+        applyRulesToPendingFeed,
+        addReceiptsFromFiles,
+        updateReceiptDoc,
+        approveReceiptToExpense,
+        deleteReceiptDocs,
+        saveReceiptForwardingEmail,
+        toggleFavoriteReport,
+        saveCustomReport,
+        deleteCustomReport,
         exportSummaryCsv,
         showToast,
       }}

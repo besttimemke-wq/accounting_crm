@@ -9,6 +9,8 @@ import {
   SlidersHorizontal,
   Printer,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   ArrowUp,
   ArrowDown,
   GripVertical,
@@ -739,9 +741,10 @@ export default function CustomersHub({
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="rounded border border-neutral-200 px-2 py-0.5 hover:bg-neutral-50 disabled:opacity-40"
+                aria-label="Previous page"
+                className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 hover:bg-neutral-50 disabled:opacity-40"
               >
-                ‹
+                <ChevronLeft className="h-3.5 w-3.5" />
               </button>
               <span>
                 Page {safePage} of {totalPages}
@@ -750,9 +753,10 @@ export default function CustomersHub({
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="rounded border border-neutral-200 px-2 py-0.5 hover:bg-neutral-50 disabled:opacity-40"
+                aria-label="Next page"
+                className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 hover:bg-neutral-50 disabled:opacity-40"
               >
-                ›
+                <ChevronRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>

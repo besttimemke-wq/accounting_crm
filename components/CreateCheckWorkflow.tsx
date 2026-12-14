@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  DollarSign,
   GripVertical,
   HelpCircle,
   MessageSquare,
@@ -23,9 +22,11 @@ import {
   BookOpen,
   History,
   CheckCircle2,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useWorkspace, type CheckRecord } from '@/components/WorkspaceContext';
+import CustomizeLayoutModal from '@/components/CustomizeLayoutModal';
 
 export type CheckViewMode = 'check' | 'recurring' | 'print' | 'order' | 'more';
 
@@ -174,6 +175,7 @@ export default function CreateCheckWorkflow({
   const [feedbackModalOpen, setFeedbackModalOpen] = useState(false);
   const [feedbackText, setFeedbackText] = useState('');
   const [helpModalOpen, setHelpModalOpen] = useState(false);
+  const [layoutCustomizeOpen, setLayoutCustomizeOpen] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -792,75 +794,97 @@ export default function CreateCheckWorkflow({
   );
 
   const renderTopNav = (title: string, onTitleClick?: () => void, showFullControls = true) => (
-    <nav className="flex h-12 shrink-0 items-center justify-between border-b border-neutral-200 bg-white px-6">
-      <button
-        type="button"
-        onClick={onTitleClick}
-        className={`flex items-center gap-2.5 text-neutral-900 ${
-          onTitleClick ? 'cursor-pointer hover:opacity-80' : 'cursor-default'
-        }`}
-      >
-        <DollarSign className="h-5 w-5 text-neutral-900" />
-        <h1 className="text-[20px] font-normal tracking-tight text-neutral-900">{title}</h1>
-      </button>
-
-      <div className="flex items-center gap-3 text-neutral-600">
-        {showFullControls && (
-          <>
-            <button
-              type="button"
-              onClick={() => setFeedbackModalOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 text-[13px] text-neutral-600 hover:text-neutral-900"
-            >
-              <MessageSquare className="h-3.5 w-3.5" />
-              <span>Give feedback</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setColumnsPopoverOpen((o) => !o)}
-              title="Check form columns"
-              aria-label="Check form settings"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-neutral-100"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setHelpModalOpen(true)}
-              title="Check writing guide"
-              aria-label="Help"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-neutral-100"
-            >
-              <HelpCircle className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => setView('more')}
-              title="Check options & journal"
-              aria-label="More options"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#0056b3] hover:bg-neutral-100"
-            >
-              <Sparkles className="h-4 w-4" />
-            </button>
-          </>
-        )}
+    <div className="border-b border-neutral-200 bg-white px-6 py-4 sm:px-8">
+      <nav aria-label="Breadcrumb" className="mb-2 flex items-center gap-1.5 text-[12px]">
         <button
           type="button"
-          onClick={() => {
-            if (view !== 'check') {
-              setView('check');
-            } else {
-              router.push('/');
-            }
-          }}
-          title={view !== 'check' ? 'Back to check' : 'Return to dashboard'}
-          aria-label="Close"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-neutral-100"
+          onClick={() => router.push('/')}
+          className="text-neutral-500 hover:text-neutral-900 hover:underline"
         >
-          <X className="h-4 w-4" />
+          Home
         </button>
+        <span className="text-neutral-400">/</span>
+        <button
+          type="button"
+          onClick={() => router.push('/vendors')}
+          className="text-neutral-500 hover:text-neutral-900 hover:underline"
+        >
+          Vendors &amp; Expenses
+        </button>
+        <span className="text-neutral-400">/</span>
+        <span className="font-medium text-neutral-900">{title}</span>
+      </nav>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button
+          type="button"
+          onClick={onTitleClick}
+          className={`text-left ${
+            onTitleClick ? 'cursor-pointer hover:opacity-80' : 'cursor-default'
+          }`}
+        >
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-950">
+            {title}
+          </h1>
+        </button>
+
+        <div className="flex items-center gap-2 text-neutral-600">
+          {showFullControls && (
+            <>
+              <button
+                type="button"
+                onClick={() => setFeedbackModalOpen(true)}
+                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
+              >
+                <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
+                <span>Give feedback</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setColumnsPopoverOpen((o) => !o)}
+                title="Check form columns"
+                aria-label="Check form settings"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50"
+              >
+                <Settings className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setHelpModalOpen(true)}
+                title="Check writing guide"
+                aria-label="Help"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50"
+              >
+                <HelpCircle className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setView('more')}
+                title="Check options & journal"
+                aria-label="More options"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-[#0056b3] hover:bg-neutral-50"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              if (view !== 'check') {
+                setView('check');
+              } else {
+                router.push('/');
+              }
+            }}
+            title={view !== 'check' ? 'Back to check' : 'Return to dashboard'}
+            aria-label="Close"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
-    </nav>
+    </div>
   );
 
   return (
@@ -1000,6 +1024,14 @@ export default function CreateCheckWorkflow({
                 className="hover:text-neutral-900"
               >
                 Make recurring
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayoutCustomizeOpen(true)}
+                className="inline-flex items-center gap-1.5 hover:text-neutral-900"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+                <span>Customize</span>
               </button>
               <button
                 type="button"
@@ -1236,6 +1268,14 @@ export default function CreateCheckWorkflow({
                 className="hover:text-neutral-900"
               >
                 Cancel make recurring
+              </button>
+              <button
+                type="button"
+                onClick={() => setLayoutCustomizeOpen(true)}
+                className="inline-flex items-center gap-1.5 hover:text-neutral-900"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
+                <span>Customize</span>
               </button>
               <button
                 type="button"
@@ -1982,6 +2022,27 @@ export default function CreateCheckWorkflow({
           </div>
         )}
       </AnimatePresence>
+
+      <CustomizeLayoutModal
+        open={layoutCustomizeOpen}
+        onClose={() => setLayoutCustomizeOpen(false)}
+        docType="Check"
+        docNumber={checkNo}
+        recipientName={payeeName || 'Payee'}
+        docDate={paymentDate}
+        lines={lines.map((l) => {
+          const amt = parseFloat(l.amount.replace(/[^0-9.-]/g, '')) || 0;
+          return {
+            title: l.category || 'Expense',
+            description: l.description,
+            qty: 1,
+            rate: amt,
+            amount: amt,
+          };
+        })}
+        subtotal={totalAmount}
+        total={totalAmount}
+      />
     </div>
   );
 }
