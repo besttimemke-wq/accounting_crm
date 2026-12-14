@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Flyout</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #2c2c2c;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+
+        /* Main Flyout Container */
+        .nav-flyout {
+            width: 100%;
+            max-width: 1400px;
+            height: 95vh;
+            background: #f4f5f7;
+            border-radius: 12px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header Section */
+        .flyout-header {
+            background: #fff;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-icon {
+            width: 36px;
+            height: 36px;
+            background: #111;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-icon svg { width: 20px; height: 20px; stroke: #fff; fill: none; }
+        .header-left h1 {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .header-center {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .global-search {
+            display: flex;
+            align-items: center;
+            background: #f4f5f7;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 8px 12px;
+            width: 500px;
+            gap: 8px;
+            color: #777;
+        }
+        .global-search input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #111;
+        }
+        .global-search input::placeholder { color: #888; }
+        .global-search .kbd {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 10px;
+            font-family: monospace;
+            color: #555;
+            background: #fff;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #555;
+            padding: 4px;
+        }
+
+        /* Quick Launch Bar */
+        .quick-launch {
+            background: #fff;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+        .ql-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #111;
+            flex-wrap: wrap;
+        }
+        .ql-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #888;
+            letter-spacing: 0.05em;
+            margin-right: 8px;
+        }
+        .ql-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+        .ql-item svg { width: 14px; height: 14px; stroke: #555; fill: none; }
+        .ql-item:hover { color: #0056b3; }
+        
+        .ql-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #777;
+            white-space: nowrap;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4caf50;
+            border-radius: 50%;
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            padding: 24px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            background: #f4f5f7;
+            align-content: start;
+        }
+
+        /* Module Card */
+        .module-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+
+        .card-header {
+            padding: 20px 20px 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+            line-height: 1.3;
+        }
+        .card-icon-wrap {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #e8f5e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0d472b;
+            flex-shrink: 0;
+        }
+        .card-icon-wrap svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+        
+        .card-badge {
+            font-size: 10px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+            background: #e0e0e0;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .card-badge.core { background: #e8f5e9; color: #1b5e20; }
+        .card-badge.growth { background: #e8f5e9; color: #1b5e20; }
+        .card-badge.sell { background: #e8f5e9; color: #1b5e20; }
+        .card-badge.studio { background: #e3f2fd; color: #1565c0; }
+        .card-badge.routing { background: #e3f2fd; color: #1565c0; }
+        .card-badge.fiscal { background: #e3f2fd; color: #1565c0; }
+        .card-badge.crm { background: #e3f2fd; color: #1565c0; }
+        .card-badge.help-desk { background: #e3f2fd; color: #1565c0; }
+        .card-badge.network { background: #f3e5f5; color: #6a1b9a; }
+
+        .card-desc {
+            padding: 0 20px 16px 20px;
+            font-size: 12px;
+            color: #555;
+            line-height: 1.5;
+            min-height: 54px;
+        }
+
+        .card-links {
+            padding: 0 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .card-link-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            cursor: pointer;
+            color: #111;
+            font-size: 13px;
+        }
+        .card-link-row:hover { color: #0056b3; }
+        .card-link-row .left { display: flex; align-items: center; gap: 8px; }
+        .card-link-row .chevron { font-size: 12px; color: #999; display: inline-block; width: 12px; text-align: center; }
+        .card-link-row .count { color: #555; font-size: 12px; }
+
+        .card-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: #777;
+            margin-top: auto;
+        }
+        .card-footer .explore {
+            color: #0056b3;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .card-footer .explore:hover { text-decoration: underline; }
+        .card-footer .explore svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
+
+    </style>
+</head>
+<body>
+
+    <div class="nav-flyout">
+        
+        <!-- Header -->
+        <div class="flyout-header">
+            <div class="header-left">
+                <div class="header-icon">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </div>
+                <h1>Navigation</h1>
+            </div>
+            <div class="header-center">
+                <div class="global-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input type="text" placeholder="Jump to module, tool, ledger, or queue... (Cmd+K)">
+                    <span class="kbd">⌘K</span>
+                    <span class="kbd">ESC</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="close-btn">✕</button>
+            </div>
+        </div>
+
+        <!-- Quick Launch -->
+        <div class="quick-launch">
+            <div class="ql-left">
+                <span class="ql-label">⚡ QUICK LAUNCH:</span>
+                <div class="ql-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    New Invoice
+                </div>
+                <div class="ql-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                    Create Product
+                </div>
+                <div class="ql-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+                    Studio
+                </div>
+                <div class="ql-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                    Create Promo Banner
+                </div>
+                <div class="ql-item">
+                    <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    Log Support Ticket
+                </div>
+            </div>
+            <div class="ql-right">
+                <span class="status-dot"></span> Auto-Router Active • Latency 28ms
+            </div>
+        </div>
+
+        <!-- Grid Content -->
+        <div class="grid-container">
+            
+            <!-- 1. Dashboard -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                        </div>
+                        1. Dashboard
+                    </div>
+                    <span class="card-badge core">Core</span>
+                </div>
+                <div class="card-desc">Operations control tower, vital KPI monitoring, and triage queue.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Command</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Queues</div>
+                        <span class="count">4</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>2 groups • 5 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 2. Marketing -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#fff3e0; color:#e65100;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg>
+                        </div>
+                        2. Marketing
+                    </div>
+                    <span class="card-badge growth">Growth</span>
+                </div>
+                <div class="card-desc">Content pipelines, storefront banners, creative popups, and ad channels.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Social Publishing</div>
+                        <span class="count">6</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Promotions</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Newsletter</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Automation</div>
+                        <span class="count">1</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>7 groups • 19 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 3. Products & Services -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#e8f5e9; color:#2e7d32;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        </div>
+                        3. Products & Services
+                    </div>
+                    <span class="card-badge sell">Sell</span>
+                </div>
+                <div class="card-desc">Blank supplier inventory, product variants, bundles, and channel listings.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Catalog Overview</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Products</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Categories</div>
+                        <span class="count">3</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>3 groups • 5 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 4. Design Studio -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#e3f2fd; color:#1565c0;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle></svg>
+                        </div>
+                        4. Design Studio
+                    </div>
+                    <span class="card-badge studio">Studio</span>
+                </div>
+                <div class="card-desc">Canvas studio — new designs, variant inspector, catalogs, and published work.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Studio</div>
+                        <span class="count">11</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> My Designs</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> My Collections</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> My Templates</div>
+                        <span class="count">1</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>6 groups • 77 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 5. Orders -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#e3f2fd; color:#1565c0;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                        </div>
+                        5. Orders
+                    </div>
+                    <span class="card-badge routing">Routing</span>
+                </div>
+                <div class="card-desc">Fulfillment pipelines, routing rules, batch slips, automated shipping labels.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Overview</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Orders</div>
+                        <span class="count">6</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Stock</div>
+                        <span class="count">3</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>3 groups • 10 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 6. Finance -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#e3f2fd; color:#1565c0;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        </div>
+                        6. Finance
+                    </div>
+                    <span class="card-badge fiscal">Fiscal</span>
+                </div>
+                <div class="card-desc">Accounting, expenses & bills, sales, business tax, and cap table — one ledger.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Accounting</div>
+                        <span class="count">6</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Expenses & Bills</div>
+                        <span class="count">10</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Sales</div>
+                        <span class="count">13</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Business Tax</div>
+                        <span class="count">9</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>5 groups • 50 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 7. Contacts -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#e3f2fd; color:#1565c0;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        7. Contacts
+                    </div>
+                    <span class="card-badge crm">CRM</span>
+                </div>
+                <div class="card-desc">Customer registry, dynamic segmentation, lifetime value, wholesale clients.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> CRM Overview</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Contacts</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> CRM Tools</div>
+                        <span class="count">4</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Seller relationships</div>
+                        <span class="count">1</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>4 groups • 7 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 8. Support -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#e3f2fd; color:#1565c0;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                        </div>
+                        8. Support
+                    </div>
+                    <span class="card-badge help-desk">Help Desk</span>
+                </div>
+                <div class="card-desc">Unified inbox, ticket routing, macros, SLA compliance, trust & safety.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Support Overview</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Inbox & Tickets</div>
+                        <span class="count">3</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Queues</div>
+                        <span class="count">3</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> SLA & Routing</div>
+                        <span class="count">4</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>5 groups • 15 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+            <!-- 9. Connected Suppliers -->
+            <div class="module-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <div class="card-icon-wrap" style="background:#f3e5f5; color:#6a1b9a;">
+                            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                        </div>
+                        9. Connected Suppliers
+                    </div>
+                    <span class="card-badge network">Network</span>
+                </div>
+                <div class="card-desc">Supplier directory, integration feeds, onboarding, contracts, compliance.</div>
+                <div class="card-links">
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Overview</div>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Supplier Directory</div>
+                        <span class="count">3</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Integration Feeds</div>
+                        <span class="count">5</span>
+                    </div>
+                    <div class="card-link-row">
+                        <div class="left"><span class="chevron">›</span> Onboarding</div>
+                        <span class="count">4</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span>6 groups • 19 routes</span>
+                    <span class="explore">Explore <svg viewBox="0 0 24 24" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

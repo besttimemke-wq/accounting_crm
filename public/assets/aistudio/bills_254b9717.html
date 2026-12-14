@@ -1,0 +1,2934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bills - Baseline Views + Customization</title>
+    <style>
+        /* Base Reset & Monochrome Tokens */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Top Navigation */
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .nav-left { font-weight: 500; }
+        .nav-center { flex: 1; display: flex; justify-content: center; }
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #f4f5f7;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 400px;
+        }
+        .search-bar input {
+            border: none; background: transparent; margin-left: 8px; padding: 0; width: 100%;
+            outline: none; font-family: inherit; font-size: 13px;
+        }
+
+        /* Main Content Layout */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            padding: 24px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            font-size: 28px;
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            position: relative;
+            align-items: center;
+        }
+
+        .btn-outline {
+            background-color: #fff;
+            color: #111;
+            border: 1px solid #ccc;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-outline:hover { border-color: #888; }
+
+        .btn-primary {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-primary:hover { background-color: #082d1b; }
+
+        .btn-primary-group { display: flex; }
+        .btn-primary-group .btn-primary:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; }
+        .btn-primary-group .btn-primary:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; padding: 8px 10px; }
+
+        /* Dropdowns */
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 220px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+            margin-top: 4px;
+        }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-menu a { padding: 8px 16px; color: #111; font-size: 13px; text-align: left; }
+        .dropdown-menu a:hover { background-color: #f4f5f7; text-decoration: none; }
+
+        /* Info Banner */
+        .bills-banner {
+            background-color: #f4f8ff;
+            border: 1px solid #cce5ff;
+            color: #004085;
+            padding: 12px 16px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+
+        .warning-banner {
+            background-color: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            color: #111;
+            padding: 12px 16px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+
+        /* Tabs */
+        .bills-tabs {
+            display: flex;
+            gap: 24px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 24px;
+        }
+        
+        .bills-tab {
+            padding: 12px 0;
+            cursor: pointer;
+            color: #555;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+        }
+        .bills-tab:hover { color: #111; }
+        .bills-tab.active { color: #111; border-bottom-color: #111; }
+
+        /* Filters */
+        .bills-filter-bar {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        
+        .filter-group { display: flex; flex-direction: column; gap: 4px; }
+        .filter-group label { font-size: 11px; color: #555; }
+        .filter-group select, .filter-group input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            min-width: 120px;
+        }
+        
+        .filter-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #111;
+        }
+
+        .filter-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0f0f0;
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            color: #111;
+            margin-bottom: 16px;
+        }
+        .filter-tag .close { cursor: pointer; font-size: 14px; color: #555; }
+
+        .filter-popover {
+            position: absolute;
+            top: 60px;
+            left: 150px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 300px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+        }
+        .filter-popover.open { display: flex; }
+        .filter-popover-header { display: flex; justify-content: space-between; padding: 16px; border-bottom: 1px solid #e0e0e0; font-weight: 600; }
+        .filter-popover-body { padding: 16px; display: flex; flex-direction: column; gap: 16px; max-height: 250px; overflow-y: auto; }
+        .filter-popover-footer { padding: 16px; border-top: 1px solid #e0e0e0; display: flex; justify-content: space-between; }
+        
+        .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; border: 1px solid #ccc; background: #fff; }
+        .btn-sm.primary { background: #0d472b; color: #fff; border-color: #0d472b; }
+
+        /* Table Area */
+        .table-container {
+            flex: 1;
+            overflow-y: auto;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 1000px; }
+        thead { position: sticky; top: 0; background-color: #fff; z-index: 10; }
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 500;
+            color: #555;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            white-space: nowrap;
+        }
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        tr:hover td { background-color: #fafafa; }
+
+        /* Empty States */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 0;
+            color: #555;
+            gap: 8px;
+        }
+        .empty-state h3 { font-size: 18px; font-weight: 500; color: #111; margin-bottom: 4px; }
+        .empty-state p { font-size: 13px; }
+
+        /* Expanded Row */
+        .expanded-row td { background-color: #fafafa; padding: 0 !important; }
+        .expanded-content {
+            padding: 16px 16px 16px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .expanded-details { display: flex; gap: 24px; }
+        .expanded-details span { display: flex; gap: 4px; }
+        .expanded-details .label { color: #555; }
+        .expanded-details .value { font-weight: 500; }
+        .text-green { color: #1b5e20; font-weight: 500; }
+
+        /* Pagination */
+        .pagination-footer {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 16px;
+            font-size: 12px;
+            color: #555;
+            background-color: #fff;
+        }
+        .page-btn { padding: 2px 8px; border: 1px solid #ccc; border-radius: 4px; background: #fff; }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 150;
+        }
+        .modal-overlay.open { display: flex; }
+        .modal-content {
+            background: #fff;
+            border-radius: 8px;
+            width: 600px;
+            padding: 32px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #555;
+        }
+        .upload-box {
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            padding: 40px;
+            margin: 24px 0;
+            background: #fafafa;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        /* =========================================
+           TABLE SETTINGS DRAWER
+           ========================================= */
+        .settings-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.3);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+        .settings-overlay.open { display: flex; }
+        
+        .settings-drawer {
+            width: 320px;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.2s ease-in-out;
+        }
+        .settings-overlay.open .settings-drawer {
+            transform: translateX(0);
+        }
+
+        .settings-header {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .settings-header h2 {
+            font-size: 16px;
+            font-weight: 400;
+        }
+        .settings-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .settings-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 24px;
+        }
+
+        .settings-section {
+            border-bottom: 1px solid #e0e0e0;
+            padding: 24px 0;
+        }
+        .settings-section:last-child {
+            border-bottom: none;
+        }
+
+        .settings-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 16px;
+            cursor: pointer;
+        }
+        .settings-section-header span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .settings-section-header svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .settings-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .settings-field label {
+            font-size: 12px;
+            color: #555;
+        }
+        .settings-field select, .settings-field input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 14px;
+        }
+
+        .sort-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 8px;
+            margin-bottom: 8px;
+        }
+        .sort-drag {
+            color: #999;
+            cursor: grab;
+        }
+        .sort-fields {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .sort-fields select {
+            padding: 6px 8px;
+            font-size: 12px;
+            background-position: right 8px center;
+        }
+        .sort-trash {
+            color: #555;
+            cursor: pointer;
+            padding: 4px;
+        }
+        .add-sort-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #999;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 0;
+        }
+        .add-sort-btn:hover { color: #111; }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .checkbox-row input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0d472b;
+            cursor: pointer;
+        }
+
+        .columns-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .column-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .column-item .drag-handle {
+            color: #999;
+            cursor: grab;
+        }
+        .column-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0d472b;
+            cursor: pointer;
+            margin: 0;
+        }
+        .column-item label {
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        /* =========================================
+           CREATE BILL VIEW
+           ========================================= */
+        .bill-view {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .bill-view-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+            background: #fff;
+        }
+        .bill-view-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bill-view-header-left .back-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #111;
+            display: flex;
+            align-items: center;
+        }
+        .bill-view-header-left h2 {
+            font-size: 20px;
+            font-weight: 400;
+        }
+        .bill-view-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+            color: #111;
+        }
+        .bill-view-header-actions .icon-action {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 13px;
+            color: #111;
+        }
+        .bill-view-header-actions .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #111;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+        .bill-view-header-actions .sparkle-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #0d472b;
+            border-radius: 4px;
+            background: #f4f8ff;
+            color: #0d472b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .bill-view-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .bill-top-section {
+            background: #f7f8f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .bill-top-left { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+        .bill-top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 16px; min-width: 220px; }
+
+        .bill-field-row {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .bill-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 140px;
+        }
+        .bill-field.grow { flex: 1; }
+        .bill-field label {
+            font-size: 11px;
+            color: #555;
+        }
+        .bill-field input, .bill-field select, .bill-field textarea {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+        }
+        .bill-field textarea { resize: vertical; min-height: 90px; }
+        .bill-field .input-with-btn { display: flex; }
+        .bill-field .input-with-btn input { border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1; }
+        .bill-field .input-with-btn select { border-top-left-radius: 0; border-bottom-left-radius: 0; border-left: none; width: 40px; }
+
+        .balance-due-box {
+            text-align: right;
+        }
+        .balance-due-box .label {
+            font-size: 11px;
+            color: #555;
+            letter-spacing: 0.04em;
+        }
+        .balance-due-box .amount {
+            font-size: 32px;
+            font-weight: 400;
+            color: #111;
+        }
+        .bill-top-actions { display: flex; gap: 8px; }
+        .bill-top-actions .btn-primary { background: #0d472b; }
+        .bill-top-actions .btn-outline { background: #fff; }
+
+        .vendor-info-box {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-size: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            max-width: 320px;
+        }
+        .vendor-info-box .vendor-name { font-weight: 500; }
+        .vendor-info-box .missing { color: #555; }
+
+        .line-items-section {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .line-items-section table { min-width: 0; }
+        .line-items-section th {
+            background: #fafafa;
+            font-size: 11px;
+            padding: 10px 12px;
+        }
+        .line-items-section td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .line-items-section .line-num {
+            width: 40px;
+            text-align: center;
+            color: #555;
+            font-size: 12px;
+        }
+        .line-items-section .drag-cell {
+            width: 24px;
+            color: #999;
+            cursor: grab;
+            text-align: center;
+        }
+        .line-items-section input.cell-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 13px;
+            padding: 4px;
+            outline: none;
+        }
+        .line-items-section input.cell-input:focus {
+            background: #fff;
+            box-shadow: 0 0 0 1px #0d472b;
+            border-radius: 2px;
+        }
+        .line-items-section .amount-cell { text-align: right; }
+        .line-items-section .row-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            color: #555;
+        }
+        .line-items-section .row-actions span { cursor: pointer; }
+        .line-items-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #fafafa;
+            border-top: 1px solid #e0e0e0;
+        }
+        .line-items-footer .left-actions { display: flex; gap: 8px; }
+        .line-items-footer .total { font-size: 13px; font-weight: 500; }
+        .line-items-footer .total .amount { margin-left: 16px; font-weight: 500; }
+
+        .category-dropdown {
+            position: absolute;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 320px;
+            z-index: 60;
+            display: none;
+            flex-direction: column;
+            max-height: 280px;
+            overflow-y: auto;
+            padding: 4px 0;
+        }
+        .category-dropdown.open { display: flex; }
+        .category-dropdown .cat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .category-dropdown .cat-item:hover { background: #f4f5f7; }
+        .category-dropdown .cat-item .type { color: #555; font-size: 12px; }
+        .category-dropdown .cat-add {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: #0056b3;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .bill-bottom-fields {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .bill-bottom-fields .bill-field.grow { flex: 1; min-width: 280px; }
+        .attachment-box {
+            border: 1px dashed #ccc;
+            border-radius: 4px;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            min-width: 280px;
+        }
+        .attachment-box .link { color: #0056b3; cursor: pointer; }
+
+        .bill-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-top: 1px solid #e0e0e0;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .bill-footer .footer-left, .bill-footer .footer-center, .bill-footer .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bill-footer .footer-center { gap: 24px; font-size: 12px; color: #555; }
+        .bill-footer .footer-center span { cursor: pointer; }
+
+        .row-action-menu {
+            position: absolute;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            width: 220px;
+            z-index: 80;
+            display: none;
+            flex-direction: column;
+            padding: 6px 0;
+        }
+        .row-action-menu.open { display: flex; }
+        .row-action-menu a {
+            padding: 8px 16px;
+            color: #111;
+            font-size: 13px;
+            text-align: left;
+        }
+        .row-action-menu a:hover { background: #f4f5f7; text-decoration: none; }
+
+        /* Recurring bill */
+        .recurring-banner {
+            background: #f7f8f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 16px;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin: 16px 0;
+        }
+        .recurring-banner .badge {
+            background: #ff5c8a;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 3px;
+            letter-spacing: 0.04em;
+        }
+        .recurring-banner .body { flex: 1; }
+        .recurring-banner .body h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .recurring-banner .body p { font-size: 12px; color: #555; margin-bottom: 8px; }
+        .recurring-banner .close-x { cursor: pointer; color: #555; }
+
+        .interval-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .interval-row .bill-field { min-width: 0; }
+
+        /* =========================================
+           PAY BILLS VIEW
+           ========================================= */
+        .pay-bills-view {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .pay-top-section {
+            background: #f7f8f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 32px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .pay-top-left { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+        .pay-field { display: flex; flex-direction: column; gap: 4px; position: relative; }
+        .pay-field label { font-size: 11px; color: #555; }
+        .pay-field select, .pay-field input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            min-width: 160px;
+            background: #fff;
+        }
+        .pay-field .balance-line { font-size: 11px; color: #555; margin-top: 2px; }
+        .pay-top-right { text-align: right; }
+        .pay-top-right .label { font-size: 11px; color: #555; letter-spacing: 0.04em; }
+        .pay-top-right .amount { font-size: 32px; font-weight: 400; }
+
+        .payment-account-dropdown {
+            position: absolute;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            width: 260px;
+            z-index: 60;
+            display: none;
+            flex-direction: column;
+            padding: 4px 0;
+            top: 58px;
+            left: 0;
+        }
+        .payment-account-dropdown.open { display: flex; }
+        .payment-account-dropdown .cat-add {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: #0056b3;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .payment-account-dropdown .cat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .payment-account-dropdown .cat-item:hover { background: #f4f5f7; }
+        .payment-account-dropdown .cat-item .type { color: #555; font-size: 12px; }
+
+        .pay-bills-filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            position: relative;
+            flex-wrap: wrap;
+        }
+        .pay-bills-filter-bar .filter-group { min-width: 160px; }
+
+        .pay-bills-table-container {
+            flex: 1;
+            overflow-y: auto;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            position: relative;
+        }
+        .pay-bills-table-container table { min-width: 1100px; }
+        .pay-bills-table-container .bill-row { cursor: pointer; }
+        .pay-bills-table-container .bill-row.selected td { background: #f0f7f2; }
+        .pay-bills-table-container .payment-input {
+            width: 90px;
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            text-align: right;
+        }
+        .pay-bills-table-container .payment-input.has-value { border-color: #0d472b; }
+        .pay-bills-table-container .status-due { color: #b45309; }
+        .pay-bills-table-container .credits-badge {
+            background: #ff5c8a;
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin-left: 6px;
+            letter-spacing: 0.04em;
+        }
+        .pay-bills-table-container .total-row td {
+            background: #fafafa;
+            font-weight: 500;
+            border-top: 1px solid #e0e0e0;
+        }
+        .pay-bills-table-container .schedule-payment-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: flex-end;
+            color: #0056b3;
+            white-space: nowrap;
+            position: relative;
+        }
+        .pay-bills-table-container .schedule-payment-link .caret { font-size: 10px; }
+
+        .schedule-dropdown {
+            position: absolute;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            width: 200px;
+            z-index: 90;
+            display: none;
+            flex-direction: column;
+            padding: 6px 0;
+            top: 24px;
+            right: 0;
+        }
+        .schedule-dropdown.open { display: flex; }
+        .schedule-dropdown a {
+            padding: 8px 16px;
+            color: #111;
+            font-size: 13px;
+            text-align: left;
+        }
+        .schedule-dropdown a:hover { background: #f4f5f7; text-decoration: none; }
+
+        .multi-select-bar {
+            position: absolute;
+            left: 24px;
+            top: 92px;
+            background: #1a1a1a;
+            color: #fff;
+            border-radius: 6px;
+            padding: 12px 16px;
+            display: none;
+            align-items: center;
+            gap: 16px;
+            z-index: 95;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+            font-size: 12px;
+        }
+        .multi-select-bar.open { display: flex; }
+        .multi-select-bar .bar-actions { display: flex; gap: 8px; }
+        .multi-select-bar .bar-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .multi-select-bar .bar-btn:hover { background: #333; }
+        .multi-select-bar .bar-close {
+            background: transparent;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* =========================================
+           BILL PAYMENT DETAIL VIEW
+           ========================================= */
+        .bill-payment-view {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+            background: #fff;
+        }
+        .bill-payment-top-section {
+            background: #f7f8f9;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            gap: 32px;
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .bill-payment-top-left { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+        .bill-payment-top-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 220px; }
+        .bill-payment-top-right .label { font-size: 11px; color: #555; letter-spacing: 0.04em; }
+        .bill-payment-top-right .amount { font-size: 32px; font-weight: 400; }
+
+        .outstanding-section {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+        .outstanding-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #fafafa;
+        }
+        .outstanding-header h3 { font-size: 16px; font-weight: 400; }
+        .outstanding-tools {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            padding: 0 16px 12px 16px;
+        }
+        .outstanding-tools input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            width: 180px;
+        }
+        .outstanding-tools .filter-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+            background: #fff;
+        }
+        .outstanding-section table { min-width: 0; }
+        .outstanding-section th { background: #fff; }
+        .outstanding-section .payment-cell input {
+            width: 120px;
+            padding: 6px 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            text-align: right;
+        }
+        .outstanding-section .payment-cell input:focus { border-color: #0d472b; }
+
+        .bill-payment-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 24px;
+            border-top: 1px solid #e0e0e0;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        .bill-payment-footer .footer-left, .bill-payment-footer .footer-center, .bill-payment-footer .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .bill-payment-footer .footer-center { gap: 24px; font-size: 12px; color: #555; }
+        .bill-payment-footer .footer-center span { cursor: pointer; position: relative; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Nav -->
+    <nav class="top-nav">
+        <div class="nav-left">ManageKube LLC</div>
+        <div class="nav-center">
+            <div class="search-bar">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Navigate. Find transactions, contacts, help, reports, and more.">
+            </div>
+        </div>
+        <div class="nav-right"></div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-layout" id="landingView">
+        
+        <div class="breadcrumb">Expenses & Pay Bills / Bills</div>
+        
+        <div class="page-header">
+            <h1>Bills</h1>
+            <div class="header-actions">
+                <button class="btn-outline" style="border-color: transparent;">Manage email settings</button>
+                <button class="btn-outline" onclick="openPayBills()">Pay bills</button>
+                <div class="btn-primary-group">
+                    <button class="btn-primary" onclick="openCreateBill()">Add bill</button>
+                    <button class="btn-primary" onclick="toggleDropdown('addBillDropdown', event)">▼</button>
+                </div>
+                <div class="dropdown-menu" id="addBillDropdown" style="width: 220px;">
+                    <a href="#" onclick="openCreateBill(); event.preventDefault();">Create bill</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Banner -->
+        <div class="bills-banner">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <span><strong>Anyone can autofill multiple receipts</strong> or create bills and expenses by sending files to: <strong>managekube_llc+expenses@assist.intuit.com</strong></span>
+            <span style="margin-left: auto; cursor: pointer;">📋</span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="bills-tabs">
+            <div class="bills-tab active" onclick="switchBillsTab('tab-review', this)">For review</div>
+            <div class="bills-tab" onclick="switchBillsTab('tab-unpaid', this)">Unpaid</div>
+            <div class="bills-tab" onclick="switchBillsTab('tab-paid', this)">Paid</div>
+        </div>
+
+        <!-- ==============================================
+             TAB: FOR REVIEW
+             ============================================== -->
+        <div id="tab-review" class="tab-content" style="display: flex; flex-direction: column; flex: 1; overflow: hidden;">
+            
+            <div class="bills-filter-bar">
+                <div class="filter-group">
+                    <label>Vendor</label>
+                    <select><option>All</option></select>
+                </div>
+                <div class="filter-group">
+                    <label>Bill Date</label>
+                    <input type="text" value="This Year">
+                </div>
+                
+                <div class="filter-btn" onclick="toggleFilterPopover(event)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg> Filters
+                </div>
+
+                <div style="margin-left: auto; display: flex; gap: 16px; align-items: center;">
+                    <button class="btn-outline" style="border: none; padding: 4px;">⬇️</button>
+                    <!-- Trigger Settings Drawer -->
+                    <span style="font-size: 13px; color: #111; font-weight: 500; display:flex; align-items:center; gap:4px; cursor:pointer;" onclick="toggleSettingsDrawer()">Customize ⚙</span>
+                </div>
+
+                <!-- Filter Popover -->
+                <div class="filter-popover" id="filterPopover">
+                    <div class="filter-popover-header">
+                        <span>Filter By</span>
+                        <span style="cursor:pointer;" onclick="toggleFilterPopover(event)">✕</span>
+                    </div>
+                    <div class="filter-popover-body">
+                        <div class="filter-group">
+                            <label>Status</label>
+                            <select><option>All</option></select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <select><option>All</option></select>
+                        </div>
+                    </div>
+                    <div class="filter-popover-footer">
+                        <button class="btn-sm">Reset</button>
+                        <button class="btn-sm primary" onclick="toggleFilterPopover(event)">Apply</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-tag">
+                Bill Date: 01/01/2026-12/31/2026 <span class="close">&times;</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox"></th>
+                            <th>VENDOR</th>
+                            <th>DUE DATE ↑</th>
+                            <th style="text-align: right;">BILL AMOUNT</th>
+                            <th style="text-align: right;">OPEN BALANCE</th>
+                            <th>STATUS</th>
+                            <th style="text-align: right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <h3>No bills found</h3>
+                                    <p>Remove filters to find bills or select Upload files to create bills automatically.</p>
+                                    <a href="#" onclick="toggleUploadModal()">Upload files</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-footer">
+                <span>0 - 0 of 0 items</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="page-btn disabled">‹</span>
+                    <span>Page</span>
+                    <span class="page-btn">1</span>
+                    <span>of 1</span>
+                    <span class="page-btn disabled">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==============================================
+             TAB: UNPAID
+             ============================================== -->
+        <div id="tab-unpaid" class="tab-content" style="display: none; flex-direction: column; flex: 1; overflow: hidden;">
+            
+            <div class="bills-filter-bar">
+                <div class="filter-group">
+                    <label>Vendor</label>
+                    <select><option>All</option></select>
+                </div>
+                <div class="filter-group">
+                    <label>Bill Date</label>
+                    <input type="text" value="This Year">
+                </div>
+                <div class="filter-btn" onclick="toggleFilterPopover(event)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg> Filters
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 16px; align-items: center;">
+                    <button class="btn-outline" style="border: none; padding: 4px;">⬇️</button>
+                    <span style="font-size: 13px; color: #111; font-weight: 500; display:flex; align-items:center; gap:4px; cursor:pointer;" onclick="toggleSettingsDrawer()">Customize ⚙</span>
+                </div>
+            </div>
+
+            <div class="filter-tag">
+                Bill Date: 01/01/2026-12/31/2026 <span class="close">&times;</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox"></th>
+                            <th>BILL</th>
+                            <th>SOURCE ⓘ</th>
+                            <th>VENDOR ↑</th>
+                            <th>BILL NO</th>
+                            <th>BILL DATE</th>
+                            <th>CATEGORY</th>
+                            <th>DUE DATE</th>
+                            <th style="text-align: right;">BILL AMOUNT</th>
+                            <th style="text-align: right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="10">
+                                <div class="empty-state">
+                                    <h3>No bills found</h3>
+                                    <p>Select Upload files to create bills automatically.</p>
+                                    <a href="#" onclick="toggleUploadModal()">Upload files</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-footer">
+                <span>0 - 0 of 0 items</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="page-btn disabled">‹</span>
+                    <span>Page</span>
+                    <span class="page-btn">1</span>
+                    <span>of 1</span>
+                    <span class="page-btn disabled">›</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==============================================
+             TAB: PAID
+             ============================================== -->
+        <div id="tab-paid" class="tab-content" style="display: none; flex-direction: column; flex: 1; overflow: hidden;">
+            
+            <div class="warning-banner">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>You've hit your monthly bills limit. <a href="#">Upgrade to add unlimited bills and sync your data directly with your bank.</a></span>
+                <span style="margin-left: auto; cursor: pointer;">✕</span>
+            </div>
+
+            <div class="bills-filter-bar">
+                <div class="filter-group">
+                    <label>Vendor</label>
+                    <select><option>All</option></select>
+                </div>
+                <div class="filter-group">
+                    <label>Bill Date</label>
+                    <input type="text" value="This Year">
+                </div>
+                <div style="margin-left: auto; display: flex; gap: 16px; align-items: center; margin-top: 18px;">
+                    <button class="btn-outline" style="border: none; padding: 4px;">⬇️</button>
+                    <span style="font-size: 13px; color: #111; font-weight: 500; display:flex; align-items:center; gap:4px; cursor:pointer;" onclick="toggleSettingsDrawer()">Customize ⚙</span>
+                </div>
+            </div>
+
+            <div class="filter-tag">
+                Bill Date: 01/01/2026-12/31/2026 <span class="close">&times;</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox"></th>
+                            <th>VENDOR</th>
+                            <th>SOURCE</th>
+                            <th>BILL NO.</th>
+                            <th>BILL DATE ↑</th>
+                            <th>CATEGORY</th>
+                            <th>CLASS</th>
+                            <th>LOCATION</th>
+                            <th>MEMO</th>
+                            <th>DUE DATE</th>
+                            <th style="text-align: right;">BILL AMOUNT</th>
+                            <th>ATTACHMENTS</th>
+                            <th style="text-align: right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="cursor: pointer;" onclick="togglePaidRow(this)">
+                            <td><input type="checkbox"></td>
+                            <td><a href="#">Microsoft</a></td>
+                            <td></td>
+                            <td>101</td>
+                            <td>11/22/2026</td>
+                            <td>Cost of Goods Sold</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>11/22/2026</td>
+                            <td style="text-align: right;">$150.00</td>
+                            <td>0</td>
+                            <td style="text-align: right;">
+                                <a href="#">Show payments</a> <span style="font-size: 10px;">▼</span>
+                            </td>
+                        </tr>
+                        <tr class="expanded-row" style="display: none;">
+                            <td colspan="13">
+                                <div class="expanded-content">
+                                    <div class="expanded-details">
+                                        <span><span class="label">Payment date:</span> <span class="value">11/22/2026</span></span>
+                                        <span><span class="label">Amount:</span> <span class="value">$150.00</span></span>
+                                        <span><span class="label">Pay from:</span> <span class="value">Offline | #To print</span></span>
+                                        <span><span class="label">Payment status:</span> <span class="value text-green">Paid</span></span>
+                                    </div>
+                                    <div style="display:flex; gap:16px; align-items:center;">
+                                        <!-- THIS IS THE VIEW DETAILS LINK -->
+                                        <a href="#" onclick="openBillPaymentDetail(); event.preventDefault();">View details</a>
+                                        <span style="cursor: pointer; font-size: 16px;">&times;</span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pagination-footer">
+                <span>1 - 1 of 1 items</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="page-btn disabled">‹</span>
+                    <span>Page</span>
+                    <span class="page-btn">1</span>
+                    <span>of 1</span>
+                    <span class="page-btn disabled">›</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==============================================
+         CREATE BILL VIEW
+         ============================================== -->
+    <div class="main-layout bill-view" id="createBillView" style="display: none; padding: 0;">
+        <div class="bill-view-header">
+            <div class="bill-view-header-left">
+                <button class="back-btn" onclick="closeCreateBill()">↩</button>
+                <h2 id="billViewTitle">Bill</h2>
+            </div>
+            <div class="bill-view-header-actions">
+                <button class="icon-action" onclick="copyBill()">⧉ Copy</button>
+                <button class="icon-action">💬 Give feedback</button>
+                <button class="icon-btn">⚙</button>
+                <button class="icon-btn">?</button>
+                <button class="sparkle-btn">✦</button>
+                <button class="icon-btn" onclick="closeCreateBill()">✕</button>
+            </div>
+        </div>
+
+        <div class="bill-view-body">
+            <div class="bill-top-section">
+                <div class="bill-top-left">
+                    <div class="bill-field-row">
+                        <div class="bill-field grow" style="max-width: 380px; position: relative;">
+                            <label>Vendor</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="vendorInput" value="Microsoft" onfocus="openVendorDropdown()" oninput="filterVendorDropdown()">
+                                <select style="width: 40px;" aria-label="Vendor options"><option></option></select>
+                            </div>
+                            <div id="vendorDropdown" class="category-dropdown" style="top: 58px; left: 0; width: 100%;">
+                                <div class="cat-add">+ Add new</div>
+                                <div class="cat-item"><span>Microsoft</span><span class="type">Vendor</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vendor-info-box" id="vendorInfoBox">
+                        <span class="vendor-name">Microsoft</span>
+                        <span>Bill Pay ACH info</span>
+                        <span class="missing">Missing <a href="#">Add payment info</a></span>
+                    </div>
+
+                    <div class="bill-field-row">
+                        <div class="bill-field" style="min-width: 140px;">
+                            <label>Terms</label>
+                            <select>
+                                <option>Due on receipt</option>
+                                <option>Net 15</option>
+                                <option>Net 30</option>
+                                <option>Net 60</option>
+                            </select>
+                        </div>
+                        <div class="bill-field" style="min-width: 140px;">
+                            <label>Bill date</label>
+                            <input type="text" value="11/22/2026" placeholder="MM/DD/YYYY">
+                        </div>
+                        <div class="bill-field" style="min-width: 140px;">
+                            <label>Due date</label>
+                            <input type="text" value="11/22/2026" placeholder="MM/DD/YYYY">
+                        </div>
+                        <div class="bill-field" style="min-width: 140px;">
+                            <label>Bill no.</label>
+                            <input type="text" value="101" id="billNoInput">
+                        </div>
+                    </div>
+
+                    <div class="bill-field" style="max-width: 380px;">
+                        <label>Mailing address</label>
+                        <textarea>Microsoft</textarea>
+                    </div>
+                </div>
+
+                <div class="bill-top-right">
+                    <div class="balance-due-box">
+                        <div class="label">BALANCE DUE</div>
+                        <div class="amount" id="balanceDueAmount">$0.00</div>
+                    </div>
+                    <div class="bill-top-actions">
+                        <button class="btn-primary" id="schedulePaymentBtn" style="display: none;">Schedule online payment</button>
+                        <button class="btn-outline" id="markAsPaidBtn" style="display: none;">Mark as paid</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="line-items-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 24px;"></th>
+                            <th style="width: 40px;"></th>
+                            <th>CATEGORY</th>
+                            <th>DESCRIPTION</th>
+                            <th style="text-align: right; width: 140px;">AMOUNT</th>
+                            <th style="width: 70px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="lineItemsBody">
+                        <tr>
+                            <td class="drag-cell">⠿</td>
+                            <td class="line-num">1</td>
+                            <td style="position: relative;">
+                                <input class="cell-input category-input" type="text" placeholder="Add new" onfocus="openCategoryDropdown(this)">
+                                <div class="category-dropdown">
+                                    <div class="cat-add">+ Add new</div>
+                                    <div class="cat-item"><span>Advertising &amp; marketing</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Amortization expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Bad debt expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Building &amp; land rent</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Commissions &amp; fees</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contract labor</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contributions to charities</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Cost of Goods Sold</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Depreciation expense</span><span class="type">Expense</span></div>
+                                </div>
+                            </td>
+                            <td><input class="cell-input desc-input" type="text" placeholder="Description"></td>
+                            <td class="amount-cell"><input class="cell-input amount-input" type="text" placeholder="$0.00" oninput="recalculateBillTotal()"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span title="Split line">⧉</span>
+                                    <span title="Delete line" onclick="deleteLine(this)">🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⠿</td>
+                            <td class="line-num">2</td>
+                            <td style="position: relative;">
+                                <input class="cell-input category-input" type="text" placeholder="Add new" onfocus="openCategoryDropdown(this)">
+                                <div class="category-dropdown">
+                                    <div class="cat-add">+ Add new</div>
+                                    <div class="cat-item"><span>Advertising &amp; marketing</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Amortization expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Bad debt expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Building &amp; land rent</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Commissions &amp; fees</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contract labor</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contributions to charities</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Cost of Goods Sold</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Depreciation expense</span><span class="type">Expense</span></div>
+                                </div>
+                            </td>
+                            <td><input class="cell-input desc-input" type="text" placeholder="Description"></td>
+                            <td class="amount-cell"><input class="cell-input amount-input" type="text" placeholder="$0.00" oninput="recalculateBillTotal()"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span title="Split line">⧉</span>
+                                    <span title="Delete line" onclick="deleteLine(this)">🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="line-items-footer">
+                    <div class="left-actions">
+                        <button class="btn-outline" onclick="addLineItem()">Add lines</button>
+                        <button class="btn-outline" onclick="clearAllLines()">Clear all lines</button>
+                    </div>
+                    <div class="total">Total <span class="amount" id="billTotalAmount">$0.00</span></div>
+                </div>
+            </div>
+
+            <div class="bill-bottom-fields">
+                <div class="bill-field grow">
+                    <label>Memo</label>
+                    <textarea></textarea>
+                </div>
+                <div class="bill-field">
+                    <label>Attachments</label>
+                    <div class="attachment-box">
+                        <span class="link">Add attachment</span>
+                        <span style="font-size: 11px; color: #555;">Max file size: 20 MB</span>
+                        <span class="link">Show existing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bill-footer">
+            <div class="footer-left">
+                <button class="btn-outline" onclick="closeCreateBill()">Cancel</button>
+                <button class="btn-outline" onclick="clearBillForm()">Clear</button>
+            </div>
+            <div class="footer-center">
+                <span>Print</span>
+                <span onclick="openRecurringBill()" style="cursor:pointer;">Make recurring</span>
+                <span onclick="toggleMoreMenu(event)" style="position:relative;">
+                    More ▾
+                    <div class="row-action-menu" id="moreActionMenu" style="right: 0; top: 20px;">
+                        <a href="#">Copy</a>
+                        <a href="#">Delete</a>
+                        <a href="#">Copy to vendor credit</a>
+                        <a href="#">Transaction journal</a>
+                        <a href="#">Audit history</a>
+                    </div>
+                </span>
+            </div>
+            <div class="footer-right">
+                <button class="btn-outline">Save bill</button>
+                <div class="btn-primary-group">
+                    <button class="btn-primary">Save and schedule payment</button>
+                    <button class="btn-primary">▼</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         RECURRING BILL VIEW
+         ============================================== -->
+    <div class="main-layout bill-view" id="recurringBillView" style="display: none; padding: 0;">
+        <div class="bill-view-header">
+            <div class="bill-view-header-left">
+                <button class="back-btn" onclick="closeRecurringBill()">↩</button>
+                <h2>Bill</h2>
+            </div>
+            <div class="bill-view-header-actions">
+                <button class="icon-action">💬 Give feedback</button>
+                <button class="icon-btn">⚙</button>
+                <button class="icon-btn">?</button>
+                <button class="sparkle-btn">✦</button>
+                <button class="icon-btn" onclick="closeRecurringBill()">✕</button>
+            </div>
+        </div>
+
+        <div class="bill-view-body">
+            <div style="display:flex; gap:16px; align-items:flex-end; flex-wrap:wrap; margin-bottom:24px; border-bottom:1px solid #e0e0e0; padding-bottom:16px;">
+                <div style="font-size:18px; font-weight:400;">Recurring Bill</div>
+                <div class="bill-field">
+                    <label>Template name</label>
+                    <input type="text">
+                </div>
+                <div class="bill-field">
+                    <label>Type</label>
+                    <select>
+                        <option>Scheduled</option>
+                    </select>
+                </div>
+                <div class="bill-field">
+                    <label>Create</label>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <input type="text" value="0" style="width:60px;">
+                        <span style="font-size:13px;">days in advance</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bill-field-row">
+                <div class="bill-field" style="min-width: 280px;">
+                    <label>Vendor</label>
+                    <div class="input-with-btn">
+                        <input type="text" placeholder="Choose a vendor">
+                        <select style="width:40px;"><option></option></select>
+                    </div>
+                </div>
+                <div class="bill-field">
+                    <label>Terms</label>
+                    <select>
+                        <option>Due on receipt</option>
+                        <option>Net 15</option>
+                        <option>Net 30</option>
+                    </select>
+                </div>
+                <div class="bill-field" style="min-width: 280px;">
+                    <label>Mailing address</label>
+                    <textarea></textarea>
+                </div>
+            </div>
+
+            <div class="interval-row" style="margin-top:24px; border-bottom:1px solid #e0e0e0; padding-bottom:16px;">
+                <div class="bill-field">
+                    <label>Interval</label>
+                    <select><option>Monthly</option><option>Weekly</option><option>Quarterly</option></select>
+                </div>
+                <div class="bill-field">
+                    <label>&nbsp;</label>
+                    <select><option>day</option><option>week</option></select>
+                </div>
+                <div class="bill-field">
+                    <label>&nbsp;</label>
+                    <select><option>1st</option><option>2nd</option></select>
+                </div>
+                <div class="bill-field">
+                    <label>&nbsp;</label>
+                    <span style="font-size:13px;">of every</span>
+                </div>
+                <div class="bill-field">
+                    <label>&nbsp;</label>
+                    <input type="text" value="1" style="width:60px;">
+                </div>
+                <div class="bill-field">
+                    <label>&nbsp;</label>
+                    <span style="font-size:13px;">month(s)</span>
+                </div>
+                <div class="bill-field">
+                    <label>Start date</label>
+                    <input type="text" placeholder="MM/DD/YYYY">
+                </div>
+                <div class="bill-field">
+                    <label>End</label>
+                    <select><option>None</option></select>
+                </div>
+            </div>
+
+            <div class="recurring-banner">
+                <div style="flex:1;">
+                    <span class="badge">NEW</span>
+                    <div class="body" style="margin-top:6px;">
+                        <h4>Autopay</h4>
+                        <p>Automate your spend. Set up automatic bill payments using Bill Pay.</p>
+                        <button class="btn-outline" style="background:#fff;">Get Bill Pay</button>
+                    </div>
+                </div>
+                <span class="close-x">✕</span>
+            </div>
+
+            <div class="line-items-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 24px;"></th>
+                            <th style="width: 40px;"></th>
+                            <th>CATEGORY</th>
+                            <th>DESCRIPTION</th>
+                            <th style="text-align: right; width: 140px;">AMOUNT</th>
+                            <th style="width: 70px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="recurringLineItemsBody">
+                        <tr>
+                            <td class="drag-cell">⠿</td>
+                            <td class="line-num">1</td>
+                            <td style="position: relative;">
+                                <input class="cell-input category-input" type="text" placeholder="Add new" onfocus="openCategoryDropdown(this)">
+                                <div class="category-dropdown">
+                                    <div class="cat-add">+ Add new</div>
+                                    <div class="cat-item"><span>Advertising &amp; marketing</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Amortization expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Bad debt expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Building &amp; land rent</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Commissions &amp; fees</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contract labor</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contributions to charities</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Cost of Goods Sold</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Depreciation expense</span><span class="type">Expense</span></div>
+                                </div>
+                            </td>
+                            <td><input class="cell-input desc-input" type="text" placeholder="Description"></td>
+                            <td class="amount-cell"><input class="cell-input amount-input" type="text" placeholder="$0.00" oninput="recalculateRecurringTotal()"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span title="Split line">⧉</span>
+                                    <span title="Delete line" onclick="deleteLine(this)">🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="drag-cell">⠿</td>
+                            <td class="line-num">2</td>
+                            <td style="position: relative;">
+                                <input class="cell-input category-input" type="text" placeholder="Add new" onfocus="openCategoryDropdown(this)">
+                                <div class="category-dropdown">
+                                    <div class="cat-add">+ Add new</div>
+                                    <div class="cat-item"><span>Advertising &amp; marketing</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Amortization expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Bad debt expense</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Building &amp; land rent</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Commissions &amp; fees</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contract labor</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Contributions to charities</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Cost of Goods Sold</span><span class="type">Expense</span></div>
+                                    <div class="cat-item"><span>Depreciation expense</span><span class="type">Expense</span></div>
+                                </div>
+                            </td>
+                            <td><input class="cell-input desc-input" type="text" placeholder="Description"></td>
+                            <td class="amount-cell"><input class="cell-input amount-input" type="text" placeholder="$0.00" oninput="recalculateRecurringTotal()"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span title="Split line">⧉</span>
+                                    <span title="Delete line" onclick="deleteLine(this)">🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="line-items-footer">
+                    <div class="left-actions">
+                        <button class="btn-outline" onclick="addRecurringLineItem()">Add lines</button>
+                        <button class="btn-outline" onclick="clearAllRecurringLines()">Clear all lines</button>
+                    </div>
+                    <div class="total">Total <span class="amount" id="recurringTotalAmount">$0.00</span></div>
+                </div>
+            </div>
+
+            <div class="bill-bottom-fields">
+                <div class="bill-field grow">
+                    <label>Memo</label>
+                    <textarea></textarea>
+                </div>
+                <div class="bill-field">
+                    <label>Attachments</label>
+                    <div class="attachment-box">
+                        <span class="link">Add attachment</span>
+                        <span style="font-size: 11px; color: #555;">Max file size: 20 MB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bill-footer">
+            <div class="footer-left">
+                <button class="btn-outline" onclick="closeRecurringBill()">Cancel</button>
+                <button class="btn-outline" onclick="cancelMakeRecurring()" style="border:none; color:#0056b3;">Cancel make recurring</button>
+            </div>
+            <div class="footer-center"></div>
+            <div class="footer-right">
+                <button class="btn-primary">Save template</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         PAY BILLS VIEW
+         ============================================== -->
+    <div class="main-layout pay-bills-view" id="payBillsView" style="display: none;">
+        <div class="page-header" style="margin-bottom: 16px;">
+            <h1>Pay Bills</h1>
+            <div class="header-actions">
+                <button class="icon-btn" title="Help" style="background:none;border:none;cursor:pointer;color:#111;font-size:16px;">?</button>
+                <button class="sparkle-btn" title="Assistant">✦</button>
+                <button class="icon-btn" title="Close" onclick="closePayBills()" style="background:none;border:none;cursor:pointer;color:#111;font-size:18px;">✕</button>
+            </div>
+        </div>
+
+        <div class="pay-top-section">
+            <div class="pay-top-left">
+                <div class="pay-field" style="position: relative;">
+                    <label>Payment account</label>
+                    <select id="paymentAccountSelect" onclick="togglePaymentAccountDropdown(event)" onchange="updatePayBalance()" style="cursor:pointer;">
+                        <option>Cash</option>
+                    </select>
+                    <div class="payment-account-dropdown" id="paymentAccountDropdown">
+                        <div class="cat-add">+ Add new</div>
+                        <div class="cat-item"><span>Cash</span><span class="type">Bank</span></div>
+                    </div>
+                    <div class="balance-line" id="payBalanceLine">Balance: $0.00</div>
+                </div>
+
+                <div class="pay-field">
+                    <label>Payment date</label>
+                    <input type="text" value="11/22/2026" placeholder="MM/DD/YYYY">
+                </div>
+
+                <div class="pay-field">
+                    <label>Starting check no.</label>
+                    <input type="text" value="1">
+                </div>
+
+                <div class="pay-field" style="justify-content: flex-end;">
+                    <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:#111;">
+                        <input type="checkbox" style="width:16px;height:16px;accent-color:#0d472b;cursor:pointer;"> Print later
+                    </label>
+                </div>
+            </div>
+
+            <div class="pay-top-right">
+                <button class="icon-action" style="display:flex;align-items:center;gap:6px;background:none;border:none;font-family:inherit;font-size:13px;color:#111;cursor:pointer;margin-bottom:8px;">💬 Give feedback</button>
+                <div class="label">TOTAL PAYMENT AMOUNT</div>
+                <div class="amount" id="payTotalAmount">$0.00</div>
+            </div>
+        </div>
+
+        <div class="pay-bills-filter-bar">
+            <div class="filter-group">
+                <label>Due Date</label>
+                <input type="text" value="Last 12 months">
+            </div>
+            <div class="filter-btn" onclick="toggleFilterPopover(event)" style="margin-top: 18px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg> Filters
+            </div>
+            <div style="margin-left: auto; display: flex; gap: 16px; align-items: center; margin-top: 18px;">
+                <span style="font-size: 13px; color: #111; font-weight: 500; display:flex; align-items:center; gap:4px; cursor:pointer;" onclick="toggleSettingsDrawer()">⚙ Customize</span>
+            </div>
+        </div>
+
+        <div class="filter-tag">
+            Due Date: 11/22/2025-11/22/2026 <span class="close">&times;</span>
+        </div>
+
+        <div style="position: relative; flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+            <div class="multi-select-bar" id="multiSelectBar">
+                <div>
+                    <div style="font-weight:500;" id="multiSelectCount">1 item selected</div>
+                    <div style="color:#aaa; font-size:11px;">You can schedule up to 20 bills at a time.</div>
+                </div>
+                <div class="bar-actions">
+                    <button class="bar-btn" onclick="openBillPaymentDetail()">Schedule payment</button>
+                    <button class="bar-btn">Save and close</button>
+                    <button class="bar-btn">Save</button>
+                    <button class="bar-btn">Save and print</button>
+                </div>
+                <button class="bar-close" onclick="clearPaySelection()">✕</button>
+            </div>
+
+            <div class="pay-bills-table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox" id="paySelectAll" onclick="togglePaySelectAll(this)"></th>
+                            <th>PAYEE</th>
+                            <th>REF NO.</th>
+                            <th>DUE DATE ↑</th>
+                            <th>STATUS</th>
+                            <th>BILL APPROVAL</th>
+                            <th style="text-align: right;">OPEN BALANCE</th>
+                            <th style="text-align: right;">CREDITS <span style="cursor:help;">ⓘ</span> <span class="credits-badge">NEW</span></th>
+                            <th style="text-align: right;">PAYMENT</th>
+                            <th style="text-align: right;">TOTAL AMOUNT</th>
+                            <th style="text-align: right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payBillsBody">
+                        <tr class="bill-row" onclick="togglePayRowSelection(this, event)">
+                            <td><input type="checkbox" class="pay-row-checkbox" onclick="event.stopPropagation(); togglePayRowSelection(this.closest('tr'), event)"></td>
+                            <td><a href="#" onclick="event.stopPropagation(); openBillPaymentDetail(); event.preventDefault();">Microsoft</a></td>
+                            <td>101</td>
+                            <td>11/22/2026</td>
+                            <td class="status-due">Due today</td>
+                            <td></td>
+                            <td style="text-align: right;">$150.00</td>
+                            <td style="text-align: right;">-</td>
+                            <td style="text-align: right;">
+                                <input type="text" class="payment-input" value="0.00" onclick="event.stopPropagation();" oninput="updatePayRowAmount(this)" onfocus="selectPayRowForInput(this)">
+                            </td>
+                            <td style="text-align: right;" class="row-total">$0.00</td>
+                            <td style="text-align: right;">
+                                <div class="schedule-payment-link" onclick="event.stopPropagation(); toggleScheduleDropdown(event, this);">
+                                    <span>Schedule payment</span> <span class="caret">▼</span>
+                                    <div class="schedule-dropdown" onclick="event.stopPropagation();">
+                                        <a href="#" onclick="openBillPaymentDetail(); event.preventDefault();">Save and close</a>
+                                        <a href="#" onclick="event.preventDefault();">Save</a>
+                                        <a href="#" onclick="event.preventDefault();">Save and print</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="6">Total payment</td>
+                            <td style="text-align: right;">$150.00</td>
+                            <td style="text-align: right;">$0.00</td>
+                            <td style="text-align: right;" id="payTotalPaymentCell">$0.00</td>
+                            <td style="text-align: right;" id="payTotalAmountCell">$0.00</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-footer">
+                <span>1 - 1 of 1 items</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span class="page-btn disabled">‹</span>
+                    <span>Page</span>
+                    <span class="page-btn">1</span>
+                    <span>of 1</span>
+                    <span class="page-btn disabled">›</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==============================================
+         BILL PAYMENT DETAIL VIEW (EXACT MATCH)
+         ============================================== -->
+    <div class="main-layout bill-payment-view" id="billPaymentView" style="display: none; padding: 0;">
+        <div class="bill-view-header">
+            <div class="bill-view-header-left">
+                <button class="back-btn" onclick="closeBillPaymentDetail()">↩</button>
+                <h2 id="billPaymentTitle">Bill Payment #To print</h2>
+            </div>
+            <div class="bill-view-header-actions">
+                <button class="icon-action">💬 Give feedback</button>
+                <button class="icon-btn">?</button>
+                <button class="icon-btn" onclick="closeBillPaymentDetail()">✕</button>
+            </div>
+        </div>
+
+        <div class="bill-view-body">
+            <!-- Top Section -->
+            <div class="bill-payment-top-section">
+                <div class="bill-payment-top-left">
+                    <div class="bill-field-row">
+                        <div class="bill-field grow" style="max-width: 320px; position: relative;">
+                            <label>Payee</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="paymentPayeeInput" value="Microsoft" onfocus="openPaymentPayeeDropdown()">
+                                <select style="width: 40px;" aria-label="Payee options"><option></option></select>
+                            </div>
+                            <div id="paymentPayeeDropdown" class="category-dropdown" style="top: 58px; left: 0; width: 100%;">
+                                <div class="cat-add">+ Add new</div>
+                                <div class="cat-item"><span>Microsoft</span><span class="type">Vendor</span></div>
+                            </div>
+                        </div>
+                        <div class="bill-field" style="min-width: 220px;">
+                            <label>Bank/Credit account</label>
+                            <select>
+                                <option>Choose an account</option>
+                                <option>Cash</option>
+                            </select>
+                        </div>
+                        <div class="bill-field" style="justify-content: flex-end;">
+                            <label style="display:flex; align-items:center; gap:6px; font-size:13px; color:#111;">
+                                <input type="checkbox" style="width:16px;height:16px;accent-color:#0d472b;cursor:pointer;"> Balance $0.00
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bill-field-row">
+                        <div class="bill-field" style="max-width: 380px; flex: 1;">
+                            <label>Mailing address</label>
+                            <textarea>Microsoft</textarea>
+                        </div>
+                        <div class="bill-field" style="min-width: 140px;">
+                            <label>Payment date</label>
+                            <input type="text" value="11/22/2026" placeholder="MM/DD/YYYY">
+                        </div>
+                        <div class="bill-field" style="min-width: 140px;">
+                            <label>Ref no.</label>
+                            <input type="text" value="To print">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bill-payment-top-right">
+                    <div class="label">AMOUNT PAID</div>
+                    <div class="amount" id="paymentAmountPaid">$0.00</div>
+                </div>
+            </div>
+
+            <!-- Outstanding Transactions -->
+            <div class="outstanding-section">
+                <div class="outstanding-header">
+                    <h3>Outstanding Transactions</h3>
+                    <div style="text-align: right; min-width: 160px;">
+                        <div class="label" style="font-size:11px;color:#555;">Amount</div>
+                        <input type="text" value="$0.00" style="width:140px; padding:8px 12px; border:1px solid #ccc; border-radius:4px; font-family:inherit; font-size:13px; text-align:right;">
+                    </div>
+                </div>
+                <div class="outstanding-tools">
+                    <input type="text" placeholder="Find Bill No.">
+                    <div class="filter-chip">Filter ›</div>
+                    <span style="font-size:13px; color:#111;">All</span>
+                    <span style="margin-left:auto; cursor:pointer; font-size:16px; color:#555;">⚙</span>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox"></th>
+                            <th>DESCRIPTION</th>
+                            <th>DUE DATE ▲</th>
+                            <th style="text-align: right;">ORIGINAL AMOUNT</th>
+                            <th style="text-align: right;">OPEN BALANCE</th>
+                            <th style="text-align: right;">PAYMENT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td><a href="#">Bill # 101 (11/22/2026)</a></td>
+                            <td>11/22/2026</td>
+                            <td style="text-align: right;">$150.00</td>
+                            <td style="text-align: right;">$140.00</td>
+                            <td class="payment-cell" style="text-align: right;"><input type="text" placeholder=""></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination-footer" style="border-top:1px solid #e0e0e0;">
+                    <span>1 - 1 of 1 items</span>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span class="page-btn disabled">‹</span>
+                        <span>Page</span>
+                        <span class="page-btn">1</span>
+                        <span>of 1</span>
+                        <span class="page-btn disabled">›</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memo & Attachments -->
+            <div class="bill-bottom-fields">
+                <div class="bill-field grow">
+                    <label>Memo</label>
+                    <textarea></textarea>
+                </div>
+                <div class="bill-field">
+                    <label>Attachments</label>
+                    <div class="attachment-box">
+                        <span class="link">Add attachment</span>
+                        <span style="font-size: 11px; color: #555;">Max file size: 20 MB</span>
+                        <span class="link">Show existing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer EXACT MATCH to screenshot 2 -->
+        <div class="bill-payment-footer">
+            <div class="footer-left">
+                <button class="btn-outline" onclick="closeBillPaymentDetail()">Cancel</button>
+            </div>
+            <div class="footer-center">
+                <span onclick="togglePaymentMoreMenu(event)">
+                    More
+                    <div class="row-action-menu" id="paymentMoreActionMenu" style="left: 0; bottom: 20px; top: auto;">
+                        <a href="#" onclick="event.preventDefault();">Void</a>
+                        <a href="#" onclick="event.preventDefault();">Delete</a>
+                        <a href="#" onclick="event.preventDefault();">Transaction journal</a>
+                        <a href="#" onclick="event.preventDefault();">Audit history</a>
+                    </div>
+                </span>
+            </div>
+            <div class="footer-right">
+                <div class="btn-primary-group">
+                    <button class="btn-primary" onclick="closeBillPaymentDetail()">Save and close</button>
+                    <button class="btn-primary">▼</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Autofill Modal -->
+    <div class="modal-overlay" id="uploadModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="toggleUploadModal()">&times;</span>
+            
+            <h2 style="font-size: 20px; font-weight: 500; margin-bottom: 8px; display:flex; align-items:center; justify-content:center; gap:8px;">
+                <span style="color: #0056b3;">✨</span> Autofill multiple bills
+            </h2>
+            <p style="font-size: 13px; color: #555;">Each document you add becomes one new bill</p>
+            
+            <div class="upload-box">
+                <p style="font-size: 13px; color: #111;">Drag and drop documents anywhere in the dotted lines or select another option</p>
+                <p style="font-size: 11px; color: #777;">Supported formats: PDF, PNG, JPEG, HEIC.</p>
+                <button class="btn-primary" style="margin-top: 8px;">Upload from this device</button>
+            </div>
+            
+            <a href="#" style="font-size: 11px; color: #555;">Review before you send. Important information about how we use generative AI.</a>
+        </div>
+    </div>
+
+    <!-- =========================================
+         TABLE SETTINGS DRAWER
+         ========================================= -->
+    <div class="settings-overlay" id="settingsOverlay" onclick="toggleSettingsDrawer(event)">
+        <div class="settings-drawer" onclick="event.stopPropagation()">
+            
+            <div class="settings-header">
+                <h2>Table settings</h2>
+                <button class="settings-close" onclick="toggleSettingsDrawer()">✕</button>
+            </div>
+
+            <div class="settings-body">
+                
+                <!-- Sort Section -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                            Sort
+                        </span>
+                    </div>
+                    
+                    <div class="sort-row">
+                        <div class="sort-drag">⠿</div>
+                        <div class="sort-fields">
+                            <select>
+                                <option>Bill Date</option>
+                            </select>
+                            <select>
+                                <option>Ascending</option>
+                                <option>Descending</option>
+                            </select>
+                        </div>
+                        <div class="sort-trash">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="add-sort-btn">
+                        <span style="font-size: 16px;">+</span> Add sort
+                    </div>
+                </div>
+
+                <!-- Rows Section -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                            Rows
+                        </span>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Rows per page</label>
+                        <select>
+                            <option>50</option>
+                            <option>75</option>
+                            <option>100</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-field">
+                        <label>Row height</label>
+                        <select>
+                            <option>Cozy</option>
+                            <option>Compact</option>
+                        </select>
+                    </div>
+
+                    <label class="checkbox-row">
+                        <input type="checkbox"> Alternate row color
+                    </label>
+                </div>
+
+                <!-- Columns Section -->
+                <div class="settings-section">
+                    <div class="settings-section-header">
+                        <span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                            Columns
+                        </span>
+                    </div>
+
+                    <div class="help-text">Drag to change the order of columns</div>
+
+                    <div class="columns-list">
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-vendor">
+                            <label for="c-vendor">Vendor</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-source">
+                            <label for="c-source">Source</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-billno">
+                            <label for="c-billno">Bill No.</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-billdate">
+                            <label for="c-billdate">Bill Date</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-category">
+                            <label for="c-category">Category</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-class">
+                            <label for="c-class">Class</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-location">
+                            <label for="c-location">Location</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-memo">
+                            <label for="c-memo">Memo</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-duedate">
+                            <label for="c-duedate">Due Date</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-billamount">
+                            <label for="c-billamount">Bill Amount</label>
+                        </div>
+                        <div class="column-item">
+                            <span class="drag-handle">⠿</span>
+                            <input type="checkbox" checked id="c-attachments">
+                            <label for="c-attachments">Attachments</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dropdown Logic
+        function toggleDropdown(dropdownId, event) {
+            if(event) event.stopPropagation();
+            document.querySelectorAll('.dropdown-menu').forEach(d => {
+                if(d.id !== dropdownId) d.classList.remove('open');
+            });
+            const dropdown = document.getElementById(dropdownId);
+            if(dropdown) dropdown.classList.toggle('open');
+        }
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.header-actions')) {
+                document.querySelectorAll('.dropdown-menu').forEach(d => d.classList.remove('open'));
+            }
+            // Close vendor dropdown
+            if (!event.target.closest('#vendorDropdown') && !event.target.closest('#vendorInput')) {
+                const vd = document.getElementById('vendorDropdown');
+                if (vd) vd.classList.remove('open');
+            }
+            // Close category dropdowns
+            if (!event.target.closest('.category-input') && !event.target.closest('.category-dropdown')) {
+                document.querySelectorAll('.category-dropdown.open').forEach(d => d.classList.remove('open'));
+            }
+            // Close more menu
+            if (!event.target.closest('#moreActionMenu') && !event.target.closest('.footer-center span')) {
+                const mm = document.getElementById('moreActionMenu');
+                if (mm) mm.classList.remove('open');
+            }
+            // Close payment account dropdown
+            if (!event.target.closest('#paymentAccountDropdown') && !event.target.closest('#paymentAccountSelect')) {
+                const pad = document.getElementById('paymentAccountDropdown');
+                if (pad) pad.classList.remove('open');
+            }
+            // Close schedule dropdowns
+            if (!event.target.closest('.schedule-dropdown') && !event.target.closest('.schedule-payment-link')) {
+                document.querySelectorAll('.schedule-dropdown.open').forEach(d => d.classList.remove('open'));
+            }
+            // Close payment more menus
+            if (!event.target.closest('#paymentMoreActionMenu') && !event.target.closest('.bill-payment-footer .footer-center span')) {
+                const pmm = document.getElementById('paymentMoreActionMenu');
+                if (pmm) pmm.classList.remove('open');
+            }
+        });
+
+        // Tab Switching Logic
+        function switchBillsTab(tabId, btnElement) {
+            document.querySelectorAll('.bills-tab').forEach(tab => tab.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+            
+            const target = document.getElementById(tabId);
+            if(target) {
+                target.style.display = 'flex';
+                target.style.flexDirection = 'column';
+                target.style.flex = '1';
+                target.style.overflow = 'hidden';
+            }
+        }
+
+        // Filter Popover Logic
+        function toggleFilterPopover(event) {
+            if(event) event.stopPropagation();
+            const popover = document.getElementById('filterPopover');
+            popover.classList.toggle('open');
+        }
+        
+        document.addEventListener('click', function(event) {
+            const popover = document.getElementById('filterPopover');
+            if (popover && !popover.contains(event.target) && !event.target.closest('.filter-btn')) {
+                popover.classList.remove('open');
+            }
+        });
+
+        // Expand Paid Row
+        function togglePaidRow(row) {
+            const expandedRow = row.nextElementSibling;
+            if (expandedRow.style.display === 'none') {
+                expandedRow.style.display = 'table-row';
+            } else {
+                expandedRow.style.display = 'none';
+            }
+        }
+
+        // Upload Modal Logic
+        function toggleUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            modal.classList.toggle('open');
+        }
+
+        // =========================================
+        // Settings Drawer Logic
+        // =========================================
+        function toggleSettingsDrawer(event) {
+            if(event) event.stopPropagation();
+            const overlay = document.getElementById('settingsOverlay');
+            overlay.classList.toggle('open');
+        }
+
+        // =========================================
+        // CREATE BILL VIEW LOGIC
+        // =========================================
+        function openCreateBill() {
+            document.getElementById('landingView').style.display = 'none';
+            document.getElementById('createBillView').style.display = 'flex';
+            document.getElementById('recurringBillView').style.display = 'none';
+            document.getElementById('payBillsView').style.display = 'none';
+            document.getElementById('billPaymentView').style.display = 'none';
+            document.getElementById('billViewTitle').textContent = 'Bill';
+            // Show/hide actions based on whether the bill has an amount (simulate)
+            recalculateBillTotal();
+        }
+
+        function closeCreateBill() {
+            document.getElementById('createBillView').style.display = 'none';
+            document.getElementById('landingView').style.display = 'flex';
+        }
+
+        function openRecurringBill() {
+            document.getElementById('createBillView').style.display = 'none';
+            document.getElementById('recurringBillView').style.display = 'flex';
+        }
+
+        function closeRecurringBill() {
+            document.getElementById('recurringBillView').style.display = 'none';
+            document.getElementById('createBillView').style.display = 'flex';
+        }
+
+        function cancelMakeRecurring() {
+            closeRecurringBill();
+        }
+
+        // Vendor dropdown
+        function openVendorDropdown() {
+            document.getElementById('vendorDropdown').classList.add('open');
+        }
+
+        function filterVendorDropdown() {
+            openVendorDropdown();
+        }
+
+        // Category dropdown
+        function openCategoryDropdown(input) {
+            // Close other category dropdowns
+            document.querySelectorAll('.category-dropdown.open').forEach(d => d.classList.remove('open'));
+            const dropdown = input.parentElement.querySelector('.category-dropdown');
+            if (dropdown) {
+                dropdown.classList.add('open');
+                // Position dropdown below input
+                dropdown.style.top = input.offsetTop + input.offsetHeight + 'px';
+                dropdown.style.left = input.offsetLeft + 'px';
+            }
+        }
+
+        // Handle category selection
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.category-dropdown .cat-item')) {
+                const item = e.target.closest('.cat-item');
+                const text = item.querySelector('span').textContent;
+                const input = item.closest('td').querySelector('.category-input');
+                if (input) {
+                    input.value = text;
+                }
+                item.closest('.category-dropdown').classList.remove('open');
+            }
+            if (e.target.closest('.category-dropdown .cat-add')) {
+                e.target.closest('.category-dropdown').classList.remove('open');
+            }
+        });
+
+        // Add line item
+        function addLineItem() {
+            const tbody = document.getElementById('lineItemsBody');
+            const rowCount = tbody.querySelectorAll('tr').length + 1;
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td class="drag-cell">⠿</td>
+                <td class="line-num">${rowCount}</td>
+                <td style="position: relative;">
+                    <input class="cell-input category-input" type="text" placeholder="Add new" onfocus="openCategoryDropdown(this)">
+                    <div class="category-dropdown">
+                        <div class="cat-add">+ Add new</div>
+                        <div class="cat-item"><span>Advertising &amp; marketing</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Amortization expense</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Bad debt expense</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Building &amp; land rent</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Commissions &amp; fees</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Contract labor</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Contributions to charities</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Cost of Goods Sold</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Depreciation expense</span><span class="type">Expense</span></div>
+                    </div>
+                </td>
+                <td><input class="cell-input desc-input" type="text" placeholder="Description"></td>
+                <td class="amount-cell"><input class="cell-input amount-input" type="text" placeholder="$0.00" oninput="recalculateBillTotal()"></td>
+                <td>
+                    <div class="row-actions">
+                        <span title="Split line">⧉</span>
+                        <span title="Delete line" onclick="deleteLine(this)">🗑</span>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(newRow);
+        }
+
+        function deleteLine(btn) {
+            const row = btn.closest('tr');
+            const tbody = row.parentElement;
+            row.remove();
+            // Renumber rows
+            Array.from(tbody.querySelectorAll('tr')).forEach((tr, i) => {
+                tr.querySelector('.line-num').textContent = i + 1;
+            });
+            recalculateBillTotal();
+            recalculateRecurringTotal();
+        }
+
+        function clearAllLines() {
+            const tbody = document.getElementById('lineItemsBody');
+            tbody.innerHTML = '';
+            addLineItem();
+            addLineItem();
+            recalculateBillTotal();
+        }
+
+        function recalculateBillTotal() {
+            let total = 0;
+            document.querySelectorAll('#lineItemsBody .amount-input').forEach(inp => {
+                const val = parseFloat(inp.value.replace(/[^0-9.-]+/g, ''));
+                if (!isNaN(val)) total += val;
+            });
+            document.getElementById('billTotalAmount').textContent = '$' + total.toFixed(2);
+            document.getElementById('balanceDueAmount').textContent = '$' + total.toFixed(2);
+            // Show/hide actions
+            const scheduleBtn = document.getElementById('schedulePaymentBtn');
+            const markPaidBtn = document.getElementById('markAsPaidBtn');
+            if (total > 0) {
+                scheduleBtn.style.display = 'flex';
+                markPaidBtn.style.display = 'flex';
+            } else {
+                scheduleBtn.style.display = 'none';
+                markPaidBtn.style.display = 'none';
+            }
+        }
+
+        function copyBill() {
+            // Simple copy simulation
+            alert('Bill copied');
+        }
+
+        function clearBillForm() {
+            // Reset vendor, bill no, amounts
+            document.getElementById('vendorInput').value = '';
+            document.getElementById('billNoInput').value = '';
+            document.querySelectorAll('#lineItemsBody .cell-input').forEach(inp => inp.value = '');
+            recalculateBillTotal();
+        }
+
+        function toggleMoreMenu(event) {
+            if (event) event.stopPropagation();
+            document.getElementById('moreActionMenu').classList.toggle('open');
+        }
+
+        // =========================================
+        // RECURRING BILL LOGIC
+        // =========================================
+        function addRecurringLineItem() {
+            const tbody = document.getElementById('recurringLineItemsBody');
+            const rowCount = tbody.querySelectorAll('tr').length + 1;
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td class="drag-cell">⠿</td>
+                <td class="line-num">${rowCount}</td>
+                <td style="position: relative;">
+                    <input class="cell-input category-input" type="text" placeholder="Add new" onfocus="openCategoryDropdown(this)">
+                    <div class="category-dropdown">
+                        <div class="cat-add">+ Add new</div>
+                        <div class="cat-item"><span>Advertising &amp; marketing</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Amortization expense</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Bad debt expense</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Building &amp; land rent</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Commissions &amp; fees</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Contract labor</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Contributions to charities</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Cost of Goods Sold</span><span class="type">Expense</span></div>
+                        <div class="cat-item"><span>Depreciation expense</span><span class="type">Expense</span></div>
+                    </div>
+                </td>
+                <td><input class="cell-input desc-input" type="text" placeholder="Description"></td>
+                <td class="amount-cell"><input class="cell-input amount-input" type="text" placeholder="$0.00" oninput="recalculateRecurringTotal()"></td>
+                <td>
+                    <div class="row-actions">
+                        <span title="Split line">⧉</span>
+                        <span title="Delete line" onclick="deleteLine(this)">🗑</span>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(newRow);
+        }
+
+        function clearAllRecurringLines() {
+            const tbody = document.getElementById('recurringLineItemsBody');
+            tbody.innerHTML = '';
+            addRecurringLineItem();
+            addRecurringLineItem();
+            recalculateRecurringTotal();
+        }
+
+        function recalculateRecurringTotal() {
+            let total = 0;
+            document.querySelectorAll('#recurringLineItemsBody .amount-input').forEach(inp => {
+                const val = parseFloat(inp.value.replace(/[^0-9.-]+/g, ''));
+                if (!isNaN(val)) total += val;
+            });
+            document.getElementById('recurringTotalAmount').textContent = '$' + total.toFixed(2);
+        }
+
+        // =========================================
+        // PAY BILLS LOGIC
+        // =========================================
+        function openPayBills() {
+            document.getElementById('landingView').style.display = 'none';
+            document.getElementById('createBillView').style.display = 'none';
+            document.getElementById('recurringBillView').style.display = 'none';
+            document.getElementById('billPaymentView').style.display = 'none';
+            document.getElementById('payBillsView').style.display = 'flex';
+            updatePayBalance();
+        }
+
+        function closePayBills() {
+            document.getElementById('payBillsView').style.display = 'none';
+            document.getElementById('landingView').style.display = 'flex';
+        }
+
+        function togglePaymentAccountDropdown(event) {
+            if (event) event.preventDefault();
+            const dd = document.getElementById('paymentAccountDropdown');
+            dd.classList.toggle('open');
+        }
+
+        // Handle payment account selection
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('#paymentAccountDropdown .cat-item')) {
+                const item = e.target.closest('.cat-item');
+                const text = item.querySelector('span').textContent;
+                document.getElementById('paymentAccountSelect').value = text;
+                document.getElementById('paymentAccountDropdown').classList.remove('open');
+                updatePayBalance();
+            }
+            if (e.target.closest('#paymentAccountDropdown .cat-add')) {
+                document.getElementById('paymentAccountDropdown').classList.remove('open');
+            }
+            if (e.target.closest('#paymentPayeeDropdown .cat-item')) {
+                const item = e.target.closest('.cat-item');
+                const text = item.querySelector('span').textContent;
+                const input = document.getElementById('paymentPayeeInput');
+                if (input) input.value = text;
+                document.getElementById('paymentPayeeDropdown').classList.remove('open');
+            }
+            if (e.target.closest('#paymentPayeeDropdown .cat-add')) {
+                document.getElementById('paymentPayeeDropdown').classList.remove('open');
+            }
+        });
+
+        function updatePayBalance() {
+            // For demo, show 0.00 balance line
+            const el = document.getElementById('payBalanceLine');
+            if (el) el.textContent = 'Balance: $0.00';
+        }
+
+        function togglePaySelectAll(checkbox) {
+            const rows = document.querySelectorAll('#payBillsBody .bill-row');
+            rows.forEach(row => {
+                const cb = row.querySelector('.pay-row-checkbox');
+                if (cb) cb.checked = checkbox.checked;
+                if (checkbox.checked) {
+                    row.classList.add('selected');
+                    // Set payment to full open balance for convenience
+                    const openBalText = row.children[6].textContent.replace(/[^0-9.-]+/g, '');
+                    const openBal = parseFloat(openBalText) || 0;
+                    const input = row.querySelector('.payment-input');
+                    if (input && (parseFloat(input.value) || 0) === 0) {
+                        input.value = openBal.toFixed(2);
+                        updatePayRowAmount(input);
+                    }
+                } else {
+                    row.classList.remove('selected');
+                }
+            });
+            updateMultiSelectBar();
+        }
+
+        function togglePayRowSelection(row, event) {
+            if (event) event.stopPropagation();
+            const cb = row.querySelector('.pay-row-checkbox');
+            if (!cb) return;
+            // If the event came from clicking a checkbox, the checkbox already toggled; otherwise toggle it
+            if (event && event.target.type !== 'checkbox') {
+                cb.checked = !cb.checked;
+            }
+            row.classList.toggle('selected', cb.checked);
+            if (cb.checked) {
+                const openBalText = row.children[6].textContent.replace(/[^0-9.-]+/g, '');
+                const openBal = parseFloat(openBalText) || 0;
+                const input = row.querySelector('.payment-input');
+                if (input && (parseFloat(input.value) || 0) === 0) {
+                    input.value = openBal.toFixed(2);
+                    updatePayRowAmount(input);
+                }
+            }
+            updateMultiSelectBar();
+        }
+
+        function selectPayRowForInput(input) {
+            const row = input.closest('tr');
+            if (!row) return;
+            const cb = row.querySelector('.pay-row-checkbox');
+            if (cb && !cb.checked) {
+                cb.checked = true;
+                row.classList.add('selected');
+            }
+            updateMultiSelectBar();
+        }
+
+        function updatePayRowAmount(input) {
+            const row = input.closest('tr');
+            if (!row) return;
+            const val = parseFloat(input.value.replace(/[^0-9.-]+/g, '')) || 0;
+            const openBalText = row.children[6].textContent.replace(/[^0-9.-]+/g, '');
+            const openBal = parseFloat(openBalText) || 0;
+
+            // Update total amount column (payment amount)
+            const totalCell = row.querySelector('.row-total');
+            if (totalCell) totalCell.textContent = '$' + val.toFixed(2);
+
+            // Show partial payment note when less than open balance
+            // (we keep it simple here)
+
+            // Mark the input as having a value
+            if (val > 0) input.classList.add('has-value');
+            else input.classList.remove('has-value');
+
+            updatePayTotals();
+            updateMultiSelectBar(); // Ensure the bar is visible if a value is typed
+        }
+
+        function updatePayTotals() {
+            let totalPayment = 0;
+            document.querySelectorAll('#payBillsBody .payment-input').forEach(inp => {
+                const val = parseFloat(inp.value.replace(/[^0-9.-]+/g, '')) || 0;
+                totalPayment += val;
+            });
+            const totalPaymentCell = document.getElementById('payTotalPaymentCell');
+            const totalAmountCell = document.getElementById('payTotalAmountCell');
+            const payTotalAmount = document.getElementById('payTotalAmount');
+            if (totalPaymentCell) totalPaymentCell.textContent = '$' + totalPayment.toFixed(2);
+            if (totalAmountCell) totalAmountCell.textContent = '$' + totalPayment.toFixed(2);
+            if (payTotalAmount) payTotalAmount.textContent = '$' + totalPayment.toFixed(2);
+        }
+
+        function updateMultiSelectBar() {
+            let checked = 0;
+            document.querySelectorAll('#payBillsBody .pay-row-checkbox:checked').forEach(() => checked++);
+            // Also count rows with payment > 0 to show the bar (since entering an amount triggers the black bar)
+            let active = checked;
+            document.querySelectorAll('#payBillsBody .payment-input').forEach(inp => {
+                const val = parseFloat(inp.value.replace(/[^0-9.-]+/g, '')) || 0;
+                if (val > 0) active++;
+            });
+
+            const bar = document.getElementById('multiSelectBar');
+            const count = document.getElementById('multiSelectCount');
+            if (active > 0) {
+                bar.classList.add('open');
+                // Show the actual number of active rows (unique count simplified)
+                const uniqueCount = Math.max(checked, 1);
+                count.textContent = uniqueCount + (uniqueCount === 1 ? ' item selected' : ' items selected');
+            } else {
+                bar.classList.remove('open');
+            }
+        }
+
+        function clearPaySelection() {
+            document.querySelectorAll('#payBillsBody .pay-row-checkbox').forEach(cb => cb.checked = false);
+            document.querySelectorAll('#payBillsBody .bill-row').forEach(row => row.classList.remove('selected'));
+            document.querySelectorAll('#payBillsBody .payment-input').forEach(inp => inp.value = '0.00');
+            updatePayTotals();
+            updateMultiSelectBar();
+        }
+
+        function toggleScheduleDropdown(event, el) {
+            if (event) event.stopPropagation();
+            const dd = el.querySelector('.schedule-dropdown');
+            if (!dd) return;
+            document.querySelectorAll('.schedule-dropdown.open').forEach(d => {
+                if (d !== dd) d.classList.remove('open');
+            });
+            dd.classList.toggle('open');
+        }
+
+        // =========================================
+        // BILL PAYMENT DETAIL VIEW LOGIC
+        // =========================================
+        function openBillPaymentDetail() {
+            // Hide all other views
+            document.getElementById('landingView').style.display = 'none';
+            document.getElementById('createBillView').style.display = 'none';
+            document.getElementById('recurringBillView').style.display = 'none';
+            document.getElementById('payBillsView').style.display = 'none';
+            
+            // Show the payment detail view
+            document.getElementById('billPaymentView').style.display = 'flex';
+            document.getElementById('billPaymentTitle').textContent = 'Bill Payment #To print';
+            document.getElementById('multiSelectBar').classList.remove('open'); // Hide bar
+        }
+
+        function closeBillPaymentDetail() {
+            // Return to the landing page (Bills Paid tab) as per your logic
+            document.getElementById('billPaymentView').style.display = 'none';
+            document.getElementById('landingView').style.display = 'flex';
+        }
+
+        function openPaymentPayeeDropdown() {
+            document.getElementById('paymentPayeeDropdown').classList.add('open');
+        }
+
+        function togglePaymentMoreMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('paymentMoreActionMenu');
+            if (menu) menu.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

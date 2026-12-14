@@ -1,0 +1,8 @@
+{
+  "name": "Unsaid Workspace",
+  "description": "Unified business finance, operations, and CRM workspace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

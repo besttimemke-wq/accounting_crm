@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Management</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        .view-container { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+        .view-container.active { display: flex; }
+
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .nav-left { font-weight: 500; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+        .nav-left svg { width: 20px; height: 20px; stroke: #111; fill: none; }
+        .nav-left h1 { font-size: 20px; font-weight: 400; }
+        .nav-right { display: flex; align-items: center; gap: 16px; color: #555; }
+        .nav-right .icon-btn { cursor: pointer; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: none; border: none; color: #555; }
+        .nav-right .icon-btn:hover { background: #f0f0f0; }
+        .nav-right .icon-btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
+        .nav-right .icon-btn.sparkle { color: #0056b3; font-size: 18px; }
+
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            background: #ffffff;
+        }
+
+        .warning-banner {
+            background-color: #fdf2f2;
+            border: 1px solid #f8d7da;
+            color: #c0392b;
+            padding: 12px 16px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .warning-banner svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+        .form-section { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+        .form-row { display: flex; gap: 16px; align-items: flex-start; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+        .form-group label { font-size: 12px; color: #555; }
+        .form-group input[type="text"],
+        .form-group select,
+        .form-group textarea {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            background: #fff;
+            color: #111;
+            outline: none;
+        }
+        .form-group input[type="text"]:focus,
+        .form-group select:focus,
+        .form-group textarea:focus { border-color: #0d472b; }
+        .form-group textarea { resize: vertical; min-height: 80px; }
+
+        .input-with-btn { display: flex; }
+        .input-with-btn input { border-top-right-radius: 0; border-bottom-right-radius: 0; flex: 1; border-right: none; }
+        .input-with-btn select { border-top-left-radius: 0; border-bottom-left-radius: 0; width: 40px; background-color: #f4f5f7; color: #555; cursor: pointer; }
+
+        .w-300 { width: 300px; }
+        .w-140 { width: 140px; }
+
+        .top-right-amount { margin-left: auto; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+        .top-right-amount .label { font-size: 11px; color: #555; letter-spacing: 0.04em; margin-bottom: 4px; }
+        .top-right-amount .amount { font-size: 28px; font-weight: 400; }
+        .balance-text { font-size: 12px; color: #555; margin-top: 4px; display: flex; align-items: center; gap: 4px;}
+
+        .table-section { border: 1px solid #e0e0e0; border-radius: 4px; overflow: hidden; margin-bottom: 24px; position: relative; }
+        .table-toolbar { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 16px; background: #fff; border-bottom: 1px solid #e0e0e0; }
+        .table-toolbar span { cursor: pointer; color: #555; font-size: 16px; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; font-size: 11px; font-weight: 500; color: #555; padding: 10px 16px; border-bottom: 1px solid #e0e0e0; background: #fafafa; }
+        td { padding: 8px 16px; border-bottom: 1px solid #f0f0f0; font-size: 13px; vertical-align: middle; }
+        td input { width: 100%; border: none; background: transparent; padding: 4px 0; outline: none; font-family: inherit; font-size: 13px; }
+        td input:focus { box-shadow: 0 1px 0 #0d472b; }
+        .line-num { width: 40px; text-align: center; color: #555; font-size: 12px; }
+        .drag-handle { width: 24px; text-align: center; color: #999; cursor: grab; }
+        .amount-cell { text-align: right; }
+        .row-actions { display: flex; gap: 8px; justify-content: flex-end; color: #555; }
+        .row-actions span { cursor: pointer; }
+        
+        .table-footer { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: #fff; border-top: 1px solid #e0e0e0; }
+        .table-footer .left-actions { display: flex; gap: 8px; }
+        .total-row { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 16px; font-weight: 500; }
+        
+        .btn-outline { background-color: #fff; color: #111; border: 1px solid #ccc; padding: 6px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; }
+        .btn-outline:hover { border-color: #888; }
+
+        .bottom-fields { display: flex; gap: 32px; margin-bottom: 24px; }
+        .bottom-fields .form-group { flex: 1; max-width: 400px; }
+        .attachment-box { border: 1px dashed #ccc; border-radius: 4px; padding: 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-height: 90px; justify-content: center; }
+        .attachment-box .link { color: #0056b3; cursor: pointer; font-size: 12px; }
+        
+        .footer-bar { display: flex; align-items: center; justify-content: space-between; padding: 12px 32px; background: #fff; border-top: 1px solid #e0e0e0; flex-shrink: 0; }
+        .footer-left { display: flex; align-items: center; gap: 16px; }
+        .footer-center { display: flex; gap: 24px; font-size: 12px; color: #555; }
+        .footer-center span { cursor: pointer; }
+        .footer-right { display: flex; align-items: center; gap: 12px; }
+
+        .btn-primary { background-color: #0d472b; color: #fff; border: 1px solid #0d472b; padding: 8px 16px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; }
+        .btn-primary:hover { background-color: #082d1b; }
+        .btn-primary-group { display: flex; }
+        .btn-primary-group .btn-primary:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; border-right: none; }
+        .btn-primary-group .btn-primary:last-child { border-top-left-radius: 0; border-bottom-left-radius: 0; padding: 8px 10px; }
+
+        .dropdown-wrapper { position: relative; }
+        .dropdown-menu { position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 100%; z-index: 100; display: none; flex-direction: column; max-height: 250px; overflow-y: auto; padding: 4px 0; margin-top: 2px; }
+        .dropdown-menu.open { display: flex; }
+        .dropdown-menu .dropdown-header { display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 13px; color: #0056b3; cursor: pointer; border-bottom: 1px solid #e0e0e0; }
+        .dropdown-menu .dropdown-item { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 13px; cursor: pointer; color: #111; }
+        .dropdown-menu .dropdown-item:hover { background: #f4f5f7; }
+        .dropdown-menu .dropdown-item.selected { background: #e8f5e9; color: #0d472b; }
+        .dropdown-menu .dropdown-item .subtype { color: #777; font-size: 11px; }
+
+        .columns-popover { position: absolute; top: 50px; right: 16px; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 180px; z-index: 100; display: none; flex-direction: column; padding: 8px 0; }
+        .columns-popover.open { display: flex; }
+        .columns-popover .col-header { display: flex; justify-content: space-between; padding: 8px 16px; font-size: 12px; font-weight: 600; color: #111; border-bottom: 1px solid #e0e0e0; }
+        .columns-popover .col-item { display: flex; align-items: center; gap: 8px; padding: 6px 16px; font-size: 12px; cursor: pointer; color: #111; }
+        .columns-popover .col-item input { width: 14px; height: 14px; accent-color: #0d472b; cursor: pointer; }
+
+        .sub-view-header { padding: 16px 32px; background: #f4f5f7; border-bottom: 1px solid #e0e0e0; margin-bottom: 24px; }
+        .sub-view-header h2 { font-size: 20px; font-weight: 400; }
+
+        /* Specifically for the print check and other simple views */
+        .simple-view-content { padding: 24px 32px; }
+        .simple-view-content h2 { font-size: 24px; font-weight: 400; margin-bottom: 16px; }
+        .simple-view-content p { font-size: 14px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================
+         LANDING VIEW (Check #2)
+         ========================================= -->
+    <div id="checkView" class="view-container active">
+        <nav class="top-nav">
+            <div class="nav-left">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Check #2</h1>
+            </div>
+            <div class="nav-right">
+                <span style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    Give feedback
+                </span>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+                <button class="icon-btn sparkle">✦</button>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </nav>
+
+        <div class="main-layout">
+            <div class="warning-banner">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                Please enter at least one line item.
+            </div>
+
+            <div class="form-section">
+                <div class="form-row" style="align-items: flex-start;">
+                    <div class="form-group w-300" style="position: relative;">
+                        <label>Payee</label>
+                        <div class="input-with-btn">
+                            <input type="text" placeholder="Who did you pay?" id="payeeInput" onfocus="openPayeeDropdown()">
+                            <select style="width:40px;"><option></option></select>
+                        </div>
+                        <div class="dropdown-menu" id="payeeDropdown">
+                            <div class="dropdown-header">+ Add new</div>
+                            <div class="dropdown-item"><span>Microsoft</span><span class="subtype">Vendor</span></div>
+                            <div class="dropdown-item"><span>Sample Customer</span><span class="subtype">Customer</span></div>
+                            <div class="dropdown-item"><span>Sunny Brannon</span><span class="subtype">Employee</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group w-300" style="position: relative;">
+                        <label>Bank Account</label>
+                        <div class="input-with-btn">
+                            <select id="bankAccountSelect" style="width:100%; border-radius:4px;">
+                                <option>Cash</option>
+                            </select>
+                        </div>
+                        <div class="balance-text">Balance <span>-</span>$10.00</div>
+                    </div>
+                    <div class="top-right-amount">
+                        <div class="label">AMOUNT</div>
+                        <div class="amount">$0.00</div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group w-300">
+                        <label>Mailing address</label>
+                        <textarea style="min-height:100px;"></textarea>
+                    </div>
+                    <div class="form-group w-140">
+                        <label>Payment date</label>
+                        <input type="text" value="12/13/2026">
+                    </div>
+                    <div class="form-group w-140">
+                        <label>Check no.</label>
+                        <input type="text" value="2">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:12px; margin-top:8px; cursor:pointer;">
+                            <input type="checkbox" style="width:14px; height:14px; accent-color:#0d472b; cursor:pointer;"> Print later
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-toolbar">
+                    <span onclick="toggleColumnsPopover(event)">⚙</span>
+                </div>
+                <div class="columns-popover" id="columnsPopover">
+                    <div class="col-header">
+                        <span>Columns</span>
+                        <span style="cursor:pointer; color:#555;" onclick="toggleColumnsPopover(event)">✕</span>
+                    </div>
+                    <label class="col-item"><input type="checkbox" checked> CATEGORY</label>
+                    <label class="col-item"><input type="checkbox" checked> DESCRIPTION</label>
+                    <label class="col-item"><input type="checkbox" checked> AMOUNT</label>
+                    <label class="col-item"><input type="checkbox" checked> CLASS</label>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:24px;"></th>
+                            <th style="width:40px;"></th>
+                            <th>CATEGORY</th>
+                            <th>DESCRIPTION</th>
+                            <th style="width:120px; text-align:right;">AMOUNT</th>
+                            <th style="width:50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">1</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">2</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div class="left-actions">
+                        <button class="btn-outline">Add lines</button>
+                        <button class="btn-outline">Clear all lines</button>
+                    </div>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span>$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-fields">
+                <div class="form-group">
+                    <label>Memo</label>
+                    <textarea style="min-height:100px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attachments</label>
+                    <div class="attachment-box">
+                        <span class="link">Add attachment</span>
+                        <span style="font-size:11px; color:#555;">Max file size: 20 MB</span>
+                        <span class="link">Show existing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button class="btn-outline" style="border:none; color:#0056b3;">Cancel</button>
+            </div>
+            <div class="footer-center">
+                <span onclick="switchView('printCheckView')">Print check</span>
+                <span onclick="switchView('orderChecksView')">Order checks</span>
+                <span onclick="switchView('recurringCheckView')">Make recurring</span>
+                <span onclick="switchView('moreView')">More</span>
+            </div>
+            <div class="footer-right">
+                <button class="btn-outline">Save</button>
+                <div class="btn-primary-group">
+                    <button class="btn-primary">Save and close</button>
+                    <button class="btn-primary">▼</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         RECURRING CHECK VIEW
+         ========================================= -->
+    <div id="recurringCheckView" class="view-container">
+        <nav class="top-nav">
+            <div class="nav-left" onclick="switchView('checkView')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Check</h1>
+            </div>
+            <div class="nav-right">
+                <span style="font-size:13px; display:flex; align-items:center; gap:6px; cursor:pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    Give feedback
+                </span>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></button>
+                <button class="icon-btn sparkle">✦</button>
+                <button class="icon-btn"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </nav>
+
+        <div class="main-layout">
+            <div class="sub-view-header" style="margin-top: -24px; margin-left: -32px; margin-right: -32px; border-top: 1px solid #e0e0e0;">
+                <h2>Recurring Check</h2>
+            </div>
+
+            <div class="form-section">
+                <div class="form-row" style="align-items: flex-start;">
+                    <div class="form-group w-300" style="position: relative;">
+                        <label>Payee</label>
+                        <div class="input-with-btn">
+                            <input type="text" placeholder="Who did you pay?" id="recurringPayeeInput" onfocus="openRecurringPayeeDropdown()">
+                            <select style="width:40px;"><option></option></select>
+                        </div>
+                        <div class="dropdown-menu" id="recurringPayeeDropdown">
+                            <div class="dropdown-header">+ Add new</div>
+                            <div class="dropdown-item"><span>Microsoft</span><span class="subtype">Vendor</span></div>
+                            <div class="dropdown-item"><span>Sample Customer</span><span class="subtype">Customer</span></div>
+                            <div class="dropdown-item"><span>Sunny Brannon</span><span class="subtype">Employee</span></div>
+                        </div>
+                    </div>
+                    <div class="form-group w-300" style="position: relative;">
+                        <label>Bank Account</label>
+                        <div class="input-with-btn">
+                            <select id="recurringBankAccountSelect" style="width:100%; border-radius:4px;">
+                                <option>Cash</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group w-300">
+                        <label>Mailing address</label>
+                        <textarea style="min-height:100px;"></textarea>
+                    </div>
+                    <div class="form-group w-140">
+                        <label>Check no.</label>
+                        <input type="text" value="2">
+                        <label style="display:flex; align-items:center; gap:6px; font-size:12px; margin-top:8px; cursor:pointer;">
+                            <input type="checkbox" style="width:14px; height:14px; accent-color:#0d472b; cursor:pointer;"> Print later
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <div class="table-toolbar">
+                    <span onclick="toggleRecurringColumnsPopover(event)">⚙</span>
+                </div>
+                <div class="columns-popover" id="recurringColumnsPopover">
+                    <div class="col-header">
+                        <span>Columns</span>
+                        <span style="cursor:pointer; color:#555;" onclick="toggleRecurringColumnsPopover(event)">✕</span>
+                    </div>
+                    <label class="col-item"><input type="checkbox" checked> CATEGORY</label>
+                    <label class="col-item"><input type="checkbox" checked> DESCRIPTION</label>
+                    <label class="col-item"><input type="checkbox" checked> AMOUNT</label>
+                    <label class="col-item"><input type="checkbox" checked> CLASS</label>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:24px;"></th>
+                            <th style="width:40px;"></th>
+                            <th>CATEGORY</th>
+                            <th>DESCRIPTION</th>
+                            <th style="width:120px; text-align:right;">AMOUNT</th>
+                            <th style="width:50px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">1</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="drag-handle">⠿</td>
+                            <td class="line-num">2</td>
+                            <td><input type="text"></td>
+                            <td><input type="text"></td>
+                            <td class="amount-cell"><input type="text"></td>
+                            <td>
+                                <div class="row-actions">
+                                    <span>↗</span>
+                                    <span>🗑</span>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div class="left-actions">
+                        <button class="btn-outline">Add lines</button>
+                        <button class="btn-outline">Clear all lines</button>
+                    </div>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span>$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-fields">
+                <div class="form-group">
+                    <label>Memo</label>
+                    <textarea style="min-height:100px;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attachments</label>
+                    <div class="attachment-box">
+                        <span class="link">Add attachment</span>
+                        <span style="font-size:11px; color:#555;">Max file size: 20 MB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button class="btn-outline" style="border:none; color:#0056b3;" onclick="switchView('checkView')">Cancel</button>
+            </div>
+            <div class="footer-center">
+                <span onclick="switchView('printCheckView')">Print check</span>
+                <span onclick="switchView('orderChecksView')">Order checks</span>
+                <span onclick="switchView('checkView')">Cancel make recurring</span>
+                <span onclick="switchView('moreView')">More</span>
+            </div>
+            <div class="footer-right">
+                <button class="btn-primary">Save template</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         PRINT CHECK VIEW
+         ========================================= -->
+    <div id="printCheckView" class="view-container">
+        <nav class="top-nav">
+            <div class="nav-left" onclick="switchView('checkView')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Print Check</h1>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn" onclick="switchView('checkView')"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </nav>
+        <div class="simple-view-content">
+            <h2>Print Check</h2>
+            <p>Select a check to print.</p>
+        </div>
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button class="btn-outline" style="border:none; color:#0056b3;" onclick="switchView('checkView')">Cancel</button>
+            </div>
+            <div class="footer-center"></div>
+            <div class="footer-right">
+                <button class="btn-primary">Print</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         ORDER CHECKS VIEW
+         ========================================= -->
+    <div id="orderChecksView" class="view-container">
+        <nav class="top-nav">
+            <div class="nav-left" onclick="switchView('checkView')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>Order Checks</h1>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn" onclick="switchView('checkView')"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </nav>
+        <div class="simple-view-content">
+            <h2>Order Checks</h2>
+            <p>Order new checks for your account.</p>
+        </div>
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button class="btn-outline" style="border:none; color:#0056b3;" onclick="switchView('checkView')">Cancel</button>
+            </div>
+            <div class="footer-center"></div>
+            <div class="footer-right">
+                <button class="btn-primary">Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         MORE VIEW
+         ========================================= -->
+    <div id="moreView" class="view-container">
+        <nav class="top-nav">
+            <div class="nav-left" onclick="switchView('checkView')">
+                <svg viewBox="0 0 24 24" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                <h1>More Options</h1>
+            </div>
+            <div class="nav-right">
+                <button class="icon-btn" onclick="switchView('checkView')"><svg viewBox="0 0 24 24" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </nav>
+        <div class="simple-view-content">
+            <h2>More Actions</h2>
+            <p>Additional actions for this check.</p>
+        </div>
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button class="btn-outline" style="border:none; color:#0056b3;" onclick="switchView('checkView')">Cancel</button>
+            </div>
+            <div class="footer-center"></div>
+            <div class="footer-right"></div>
+        </div>
+    </div>
+
+    <script>
+        function switchView(viewId) {
+            document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.add('active');
+            }
+        }
+
+        function openPayeeDropdown() {
+            document.getElementById('payeeDropdown').classList.add('open');
+        }
+        function openRecurringPayeeDropdown() {
+            document.getElementById('recurringPayeeDropdown').classList.add('open');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#payeeInput') && !e.target.closest('#payeeDropdown')) {
+                document.getElementById('payeeDropdown').classList.remove('open');
+            }
+            if (!e.target.closest('#recurringPayeeInput') && !e.target.closest('#recurringPayeeDropdown')) {
+                document.getElementById('recurringPayeeDropdown').classList.remove('open');
+            }
+            if (!e.target.closest('.table-toolbar span') && !e.target.closest('.columns-popover')) {
+                document.getElementById('columnsPopover').classList.remove('open');
+                document.getElementById('recurringColumnsPopover').classList.remove('open');
+            }
+        });
+
+        document.querySelectorAll('#payeeDropdown .dropdown-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.getElementById('payeeInput').value = this.querySelector('span').textContent;
+                document.getElementById('payeeDropdown').classList.remove('open');
+            });
+        });
+        document.querySelectorAll('#recurringPayeeDropdown .dropdown-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.getElementById('recurringPayeeInput').value = this.querySelector('span').textContent;
+                document.getElementById('recurringPayeeDropdown').classList.remove('open');
+            });
+        });
+
+        function toggleColumnsPopover(event) {
+            event.stopPropagation();
+            document.getElementById('columnsPopover').classList.toggle('open');
+        }
+        function toggleRecurringColumnsPopover(event) {
+            event.stopPropagation();
+            document.getElementById('recurringColumnsPopover').classList.toggle('open');
+        }
+    </script>
+</body>
+</html>

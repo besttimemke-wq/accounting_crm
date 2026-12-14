@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Hub - Full Interactions</title>
+    <style>
+        /* Base Reset & Monochrome Tokens */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a {
+            color: #0056b3;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        a:hover { text-decoration: underline; }
+
+        /* Top Navigation */
+        .top-nav {
+            height: 48px;
+            background-color: #f4f5f7;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: center;
+            position: relative;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 6px 12px;
+            width: 500px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: transparent;
+            outline: none;
+            margin-left: 8px;
+            width: 100%;
+            font-family: inherit;
+            font-size: 13px;
+            color: #111;
+        }
+        
+        .top-nav-left {
+            position: absolute;
+            left: 24px;
+            font-weight: 500;
+        }
+
+        /* Main Content Layout */
+        .main-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Background Content */
+        .content-area {
+            flex: 1;
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            transition: padding-right 0.3s ease;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .page-title-section h1 {
+            font-size: 26px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+
+        .beta-badge {
+            background-color: #00897b;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .btn-primary {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary:hover { background-color: #082d1b; }
+        
+        .btn-secondary {
+            background-color: #fff;
+            color: #0d472b;
+            border: 1px solid #0d472b;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        /* Table Area */
+        .table-card {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .table-toolbar {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .form-group input, .form-group select {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            background-color: #fff;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #111;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+        .search-input-wrapper input {
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+        .clear-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 500;
+            color: #555;
+            padding: 12px 16px;
+            border-bottom: 1px solid #e0e0e0;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        
+        tr:hover td {
+            background-color: #fafafa;
+        }
+
+        .customer-link {
+            color: #0056b3;
+            font-weight: 500;
+        }
+
+        /* Action Button */
+        .action-btn-container {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            color: #0056b3;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+        }
+        .action-btn:hover { text-decoration: underline; }
+
+        /* Action Dropdown */
+        .action-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 200px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+        }
+        .action-dropdown.open { display: flex; }
+        
+        .action-dropdown a {
+            padding: 8px 16px;
+            color: #111;
+            font-size: 13px;
+            text-align: left;
+        }
+        .action-dropdown a:hover {
+            background-color: #f4f5f7;
+            text-decoration: none;
+        }
+
+        /* Filter Button & Popover */
+        .filter-btn {
+            background: none;
+            border: 1px solid transparent;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 13px;
+            color: #111;
+            margin-bottom: 2px;
+        }
+        .filter-btn:hover { background-color: #f4f5f7; }
+        .filter-btn.active { background-color: #e0e0e0; }
+
+        .filter-popover {
+            position: absolute;
+            top: 70px;
+            right: 120px; 
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 280px;
+            z-index: 50;
+            display: none;
+            flex-direction: column;
+        }
+        
+        .filter-popover.open { display: flex; }
+        
+        .filter-header {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .filter-header span { cursor: pointer; color: #666; }
+        
+        .filter-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .filter-footer {
+            padding: 16px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        /* Customize Button & Right Drawer */
+        .customize-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 13px;
+            color: #111;
+            padding: 8px;
+        }
+        .customize-btn:hover { text-decoration: underline; }
+
+        .right-drawer {
+            position: fixed;
+            top: 48px; /* Below top nav */
+            bottom: 0;
+            right: 0;
+            width: 380px;
+            background-color: #fff;
+            border-left: 1px solid #e0e0e0;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            z-index: 90;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .right-drawer.open { transform: translateX(0); }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+        .drawer-header h2 { font-size: 16px; font-weight: 400; }
+        .close-btn { font-size: 20px; border: none; background: none; cursor: pointer; color: #555; }
+
+        .drawer-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .customize-section {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 24px;
+        }
+        .customize-section:last-child { border-bottom: none; }
+        
+        .customize-section-header {
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .sort-box {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+        }
+        .sort-box .form-group select { width: 100%; }
+        
+        .drag-handle {
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ccc;
+            cursor: grab;
+        }
+        .delete-icon {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            color: #888;
+            cursor: pointer;
+        }
+
+        .checkbox-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .checkbox-list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+        }
+        .checkbox-list-item.disabled { color: #888; }
+
+        /* Customer Drawer (RIGHT SIDE) */
+        .customer-drawer {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            right: 0; 
+            width: 650px;
+            background-color: #fff;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.15); 
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            transform: translateX(100%); 
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 1px solid #e0e0e0;
+        }
+        .customer-drawer.open { transform: translateX(0); }
+
+        /* Drawer Sections */
+        .drawer-section { display: none; flex-direction: column; padding-top: 16px; }
+        .drawer-section.active { display: flex; }
+        
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .section-title { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; color: #111; }
+        
+        .form-row { display: flex; gap: 12px; margin-bottom: 16px; }
+        .form-row .form-group { flex: 1; }
+        .form-row .form-group.small { flex: 0 0 80px; }
+        
+        .drawer-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: flex-end;
+            background-color: #fff;
+            flex-shrink: 0;
+        }
+        
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            cursor: pointer;
+            color: #555;
+            transition: all 0.2s;
+        }
+        .icon-btn:hover { background-color: #f4f5f7; }
+        .icon-btn.active { border-color: #111; color: #111; }
+
+        .attachment-box { border: 1px dashed #ccc; border-radius: 4px; padding: 24px; text-align: center; color: #555; background-color: #fff; font-size: 13px; }
+        .empty-state { text-align: center; color: #555; padding: 40px 20px; font-size: 13px; border-top: 1px solid #e0e0e0; margin-top: 20px; }
+
+        /* Specific SVG styling */
+        svg { width: 16px; height: 16px; stroke-width: 2; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Nav -->
+    <nav class="top-nav">
+        <div class="top-nav-left">ManageKube LLC</div>
+        <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Navigate. Find transactions, contacts, help, reports, and more.">
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-layout">
+        
+        <!-- Background View (Customer List) -->
+        <main class="content-area" id="mainContent">
+            <div class="breadcrumb">Customer Hub / Customers</div>
+            
+            <div class="page-header">
+                <div class="page-title-section">
+                    <h1>Customers</h1>
+                    <span class="beta-badge">BETA</span>
+                    <a href="#">Return to the original table view</a>
+                </div>
+                <button class="btn-primary" onclick="openNewCustomerDrawer()">
+                    New customer <span style="font-size: 10px; margin-left: 4px;">▼</span>
+                </button>
+            </div>
+
+            <div class="table-card">
+                <!-- Toolbar -->
+                <div class="table-toolbar">
+                    <div class="form-group" style="width: 220px;">
+                        <label>Search</label>
+                        <div class="search-input-wrapper">
+                            <span class="search-icon">🔍</span>
+                            <input type="text">
+                            <span class="clear-icon">✕</span>
+                        </div>
+                    </div>
+                    <div class="form-group" style="width: 150px;">
+                        <label>Customer Status</label>
+                        <select>
+                            <option>Active</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="width: 150px;">
+                        <label>Company Name</label>
+                        <input type="text" placeholder="Type...">
+                    </div>
+                    <div class="form-group" style="width: 150px;">
+                        <label>Billing City</label>
+                        <input type="text" placeholder="Type...">
+                    </div>
+                    
+                    <div style="margin-left: auto; display: flex; align-items: center; gap: 16px;">
+                        <button class="filter-btn" id="filterBtn" onclick="toggleFilter(event)">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> Filters
+                        </button>
+                        <button class="customize-btn" onclick="toggleRightDrawer()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg> Customize
+                        </button>
+                        <button style="background:none; border:none; cursor:pointer; padding: 8px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px; height:18px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Filter Popover -->
+                    <div class="filter-popover" id="filterPopover">
+                        <div class="filter-header">
+                            Filter By
+                            <span onclick="toggleFilter(event)">✕</span>
+                        </div>
+                        <div class="filter-body">
+                            <div class="form-group">
+                                <label>Billing State</label>
+                                <input type="text" placeholder="Type...">
+                            </div>
+                            <div class="form-group">
+                                <label>Billing Zipcode</label>
+                                <input type="text" placeholder="Type...">
+                            </div>
+                            <div class="form-group">
+                                <label>Shipping State</label>
+                                <input type="text" placeholder="Type...">
+                            </div>
+                        </div>
+                        <div class="filter-footer">
+                            <button class="btn-primary" style="justify-content: center;">Apply</button>
+                            <button class="btn-secondary">Clear All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table -->
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 40px;"><input type="checkbox"></th>
+                            <th>NAME ↑</th>
+                            <th>COMPANY NAME</th>
+                            <th>PHONE</th>
+                            <th>BILLING ADDRESS</th>
+                            <th style="text-align: right;">OPEN BALANCE</th>
+                            <th style="text-align: right;">ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td><a href="#" class="customer-link" onclick="openExistingCustomerDrawer()">Sample Customer</a></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td style="text-align: right;">$5.00</td>
+                            <td style="text-align: right;">
+                                <div class="action-btn-container">
+                                    <button class="action-btn" onclick="toggleActionDropdown(event)">
+                                        Create invoice <span style="font-size: 10px;">▼</span>
+                                    </button>
+                                    <div class="action-dropdown">
+                                        <a href="#">Create sales receipt</a>
+                                        <a href="#">Create estimate</a>
+                                        <a href="#">Send payment link</a>
+                                        <a href="#">Create charge</a>
+                                        <a href="#">Create time activity</a>
+                                        <a href="#">Create statement</a>
+                                        <a href="#">Make inactive</a>
+                                        <a href="#">Receive payment</a>
+                                        <a href="#">Create task</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="padding: 16px; border-top: 1px solid #e0e0e0; display:flex; justify-content: space-between; font-size: 12px; color: #555;">
+                    <span style="visibility: hidden;">Placeholder</span>
+                    <div style="display:flex; gap: 16px; align-items: center;">
+                        <span>1 - 1 of 1 items</span>
+                        <span style="display:flex; align-items:center; gap:4px;">‹ Page <input type="text" value="1" style="width:30px; text-align:center; border:1px solid #ccc; border-radius:4px; padding:4px;"> of 1 ›</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 24px;">
+                <a href="#" style="color:#0056b3;">Privacy</a>
+            </div>
+        </main>
+
+        <!-- Right Drawer (Customize) -->
+        <div class="right-drawer" id="rightDrawer">
+            <div class="drawer-header">
+                <h2>Customize</h2>
+                <button class="close-btn" onclick="toggleRightDrawer()">✕</button>
+            </div>
+            <div class="drawer-body">
+                <!-- Sort Section -->
+                <div class="customize-section">
+                    <div class="customize-section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px; height:12px;"><polyline points="6 9 12 15 18 9"></polyline></svg> Sort
+                    </div>
+                    <div class="sort-box">
+                        <div class="drag-handle">⋮⋮</div>
+                        <div class="delete-icon">🗑️</div>
+                        <div class="form-group" style="padding-left: 16px;">
+                            <label>Sort by</label>
+                            <select><option>Name</option></select>
+                        </div>
+                        <div class="form-group" style="padding-left: 16px;">
+                            <label style="visibility: hidden;">Direction</label>
+                            <select><option>Ascending</option></select>
+                        </div>
+                    </div>
+                    <div style="color: #ccc; font-size: 13px; display: flex; align-items: center; gap: 8px; cursor:not-allowed;">
+                        <span>+</span> Add sort
+                    </div>
+                </div>
+
+                <!-- Rows Section -->
+                <div class="customize-section">
+                    <div class="customize-section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px; height:12px;"><polyline points="6 9 12 15 18 9"></polyline></svg> Rows
+                    </div>
+                    <div class="form-group">
+                        <label>Rows per page</label>
+                        <select><option>50</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Row height</label>
+                        <select><option>Comfortable</option></select>
+                    </div>
+                    <div class="checkbox-list-item">
+                        <input type="checkbox"> Alternate row color
+                    </div>
+                </div>
+
+                <!-- Columns Section (Full List) -->
+                <div class="customize-section">
+                    <div class="customize-section-header">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px; height:12px;"><polyline points="6 9 12 15 18 9"></polyline></svg> Columns
+                    </div>
+                    <p style="font-size:12px; color:#555; margin-bottom: 8px;">Drag to change the order of columns</p>
+                    <div class="checkbox-list">
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox" checked> Name</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox" checked> Company Name</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox" checked> Phone</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox" checked> Billing Address</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox" checked> Open Balance</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Shipping Address</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Create Date</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Email</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Billing City</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Billing State</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Billing Zipcode</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Shipping State</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Shipping City</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Shipping Zipcode</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Display Name</div>
+                        <div class="checkbox-list-item"><span class="drag-handle" style="position:static; transform:none; margin-right:4px;">⋮⋮</span><input type="checkbox"> Customer Status</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Customer Drawer (RIGHT SIDE) -->
+        <div class="customer-drawer" id="customerDrawer">
+            
+            <div class="drawer-header">
+                <div class="drawer-title" style="font-size: 20px; font-weight: 400;">Customer</div>
+                
+                <div class="drawer-icons" style="display:flex; gap:4px; align-items:center;">
+                    <button class="icon-btn active" onclick="switchDrawerSection('contact', this)" title="Name and contact">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    </button>
+                    <button class="icon-btn" onclick="switchDrawerSection('communication', this)" title="Communication permissions">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </button>
+                    <button class="icon-btn" onclick="switchDrawerSection('addresses', this)" title="Addresses">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </button>
+                    <button class="icon-btn" onclick="switchDrawerSection('notes', this)" title="Notes and attachments">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    </button>
+                    <button class="icon-btn" onclick="switchDrawerSection('payments', this)" title="Payments">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    </button>
+                    <button class="icon-btn" onclick="switchDrawerSection('additional', this)" title="Additional info">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </button>
+                    <button class="close-btn" onclick="closeCustomerDrawer()">✕</button>
+                </div>
+            </div>
+
+            <div class="drawer-body">
+                <!-- SECTION 1: Name and Contact -->
+                <div id="section-contact" class="drawer-section active">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px; height:18px;"><rect x="3" y="4" width="18" height="16" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            Name and contact
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px; cursor:pointer;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group small">
+                            <label>Title</label>
+                            <input type="text" id="custTitle">
+                        </div>
+                        <div class="form-group">
+                            <label>First name</label>
+                            <input type="text" id="custFirstName">
+                        </div>
+                        <div class="form-group">
+                            <label>Middle name</label>
+                            <input type="text" id="custMiddleName">
+                        </div>
+                        <div class="form-group">
+                            <label>Last name</label>
+                            <input type="text" id="custLastName">
+                        </div>
+                        <div class="form-group small">
+                            <label>Suffix</label>
+                            <input type="text" id="custSuffix">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Company name</label>
+                            <input type="text" id="custCompany">
+                        </div>
+                        <div class="form-group">
+                            <label>Customer display name *</label>
+                            <input type="text" id="custDisplayName">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="text" id="custEmail">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone number</label>
+                            <input type="text" id="custPhone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Cc</label>
+                            <input type="text" id="custCc">
+                        </div>
+                        <div class="form-group">
+                            <label>Bcc</label>
+                            <input type="text" id="custBcc">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Mobile number</label>
+                            <input type="text" id="custMobile">
+                        </div>
+                        <div class="form-group">
+                            <label>Fax</label>
+                            <input type="text" id="custFax">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Other</label>
+                            <input type="text" id="custOther">
+                        </div>
+                        <div class="form-group">
+                            <label>Website</label>
+                            <input type="text" id="custWebsite">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="margin-top: 8px;">
+                        <div class="form-group" style="max-width: 250px;">
+                            <label>Name to print on checks</label>
+                            <input type="text" id="custPrintName">
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-wrapper" style="display:flex; gap:8px; margin-bottom: 16px;">
+                        <input type="checkbox" id="subCustomer">
+                        <label for="subCustomer">Is a sub-customer</label>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: Communication Permissions -->
+                <div id="section-communication" class="drawer-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px; height:18px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                            Communication permissions
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px; cursor:pointer;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label>Customer Email</label>
+                        <input type="email" id="consentEmail" placeholder="Enter customer email address">
+                    </div>
+                    
+                    <div class="checkbox-wrapper" style="display:flex; gap:8px; margin-bottom: 24px;">
+                        <input type="checkbox" id="marketingConsent">
+                        <label for="marketingConsent" style="font-size:13px;">Customer has opted in to receive email marketing communications</label>
+                    </div>
+
+                    <div class="empty-state">
+                        <div style="font-size: 32px; margin-bottom: 16px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:40px; height:40px; stroke-width:1.5;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <div style="font-weight: 600; color: #111; margin-bottom: 8px; font-size: 14px;">Enter an email to record customer consent.</div>
+                        <div style="line-height: 1.6;">If the customer has opted in to receive email marketing communications, acknowledge it here once you've added an email.</div>
+                    </div>
+                </div>
+
+                <!-- SECTION 3: Addresses -->
+                <div id="section-addresses" class="drawer-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px; height:18px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            Addresses
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px; cursor:pointer;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    
+                    <div style="font-weight: 600; margin-bottom: 16px; font-size: 13px;">Billing address</div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Street address 1</label>
+                            <input type="text" id="billStreet1">
+                        </div>
+                        <div class="form-group">
+                            <label>Street address 2</label>
+                            <input type="text" id="billStreet2">
+                        </div>
+                    </div>
+                    
+                    <div style="cursor:pointer; margin-bottom: 16px; font-size:12px; display:flex; align-items:center; gap:4px; color:#555;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:12px; height:12px;"><polyline points="6 9 12 15 18 9"></polyline></svg> Add lines
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>City</label>
+                            <input type="text" id="billCity">
+                        </div>
+                        <div class="form-group">
+                            <label>State</label>
+                            <input type="text" id="billState">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>ZIP code</label>
+                            <input type="text" id="billZip">
+                        </div>
+                        <div class="form-group">
+                            <label>Country</label>
+                            <input type="text" id="billCountry">
+                        </div>
+                    </div>
+                    <a href="#" style="margin-bottom: 24px; display:block;">Preview address</a>
+                    
+                    <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 24px 0;">
+                    
+                    <div style="font-weight: 600; margin-bottom: 16px; font-size: 13px;">Shipping address</div>
+                    <div class="checkbox-wrapper" style="display:flex; gap:8px; margin-bottom: 16px;">
+                        <input type="checkbox" id="sameShip" checked>
+                        <label for="sameShip" style="font-size:13px;">Add your billing address as one of the shipping addresses</label>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label>Default shipping address</label>
+                        <select><option>Same as billing address</option></select>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:24px; margin-bottom:16px;">
+                        <div style="font-weight: 600; font-size:13px;">Saved addresses</div>
+                        <button style="background:#fff; border:1px solid #ccc; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:12px; display:flex; align-items:center; gap:4px;">
+                            <span>+</span> New address
+                        </button>
+                    </div>
+                    <div style="font-size:13px;"><strong>Same as billing address</strong> <span style="color:#666;">(Default shipping address)</span></div>
+                </div>
+
+                <!-- SECTION 4: Notes and Attachments -->
+                <div id="section-notes" class="drawer-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px; height:18px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            Notes and attachments
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px; cursor:pointer;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label>Notes</label>
+                        <textarea rows="5" style="resize:vertical; width:100%; padding:8px 12px; border:1px solid #ccc; border-radius:4px; font-family:inherit; font-size:13px;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Attachments</label>
+                        <div class="attachment-box">
+                            <a href="#">Add attachment</a><br>
+                            <span style="font-size:12px; color:#666;">Max file size: 20 MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 5: Payments -->
+                <div id="section-payments" class="drawer-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px; height:18px;"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                            Payments
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px; cursor:pointer;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Primary payment method</label>
+                            <select><option>Select a primary payment method</option></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Terms</label>
+                            <select></select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><a href="#">Sales form delivery options</a></label>
+                            <select></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Language to use when you send invoices</label>
+                            <select><option>English</option></select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 6: Additional Info -->
+                <div id="section-additional" class="drawer-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:18px; height:18px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                            Additional info
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px; cursor:pointer;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    
+                    <div style="font-weight: 600; margin-bottom: 12px; font-size:13px;">Sales tax</div>
+                    <div class="form-group" style="margin-bottom: 24px; max-width: 250px;">
+                        <label>Exemption details</label>
+                        <input type="text">
+                    </div>
+                    
+                    <div style="font-weight: 600; margin-bottom: 12px; font-size:13px;">Opening balance <span style="font-weight:400; color:#888; font-size:12px;">(?)</span></div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Opening balance</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>As of</label>
+                            <input type="date" value="2026-11-22">
+                        </div>
+                    </div>
+                    
+                    <hr style="border: 0; border-top: 1px solid #e0e0e0; margin: 24px 0;">
+                    
+                    <div class="section-title" style="margin-bottom: 8px; font-size:14px; font-weight:600;">
+                        Custom fields
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:16px; height:16px; margin-left:auto; cursor:pointer;"><polyline points="18 15 12 9 6 15"></polyline></svg>
+                    </div>
+                    <p style="font-size:13px; color:#111;">Add customer details. Sort, filter, and track. Create reports your business needs.</p>
+                </div>
+
+            </div>
+
+            <div class="drawer-footer">
+                <button class="btn-primary" onclick="saveCustomer()">Save</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- Action Dropdown Logic ---
+        function toggleActionDropdown(event) {
+            event.stopPropagation();
+            const dropdown = event.currentTarget.nextElementSibling;
+            document.querySelectorAll('.action-dropdown').forEach(d => {
+                if(d !== dropdown) d.classList.remove('open');
+            });
+            dropdown.classList.toggle('open');
+        }
+        
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.action-btn-container')) {
+                document.querySelectorAll('.action-dropdown').forEach(d => d.classList.remove('open'));
+            }
+        });
+
+
+        // --- Filter Popover Logic ---
+        function toggleFilter(event) {
+            if(event) event.stopPropagation();
+            const popover = document.getElementById('filterPopover');
+            const btn = document.getElementById('filterBtn');
+            
+            popover.classList.toggle('open');
+            btn.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const popover = document.getElementById('filterPopover');
+            const btn = document.getElementById('filterBtn');
+            if (!popover.contains(event.target) && !btn.contains(event.target)) {
+                popover.classList.remove('open');
+                btn.classList.remove('active');
+            }
+        });
+
+
+        // --- Right Drawer (Customize) Logic ---
+        function toggleRightDrawer() {
+            const drawer = document.getElementById('rightDrawer');
+            drawer.classList.toggle('open');
+            
+            // Close customer drawer if opening this
+            if(drawer.classList.contains('open')) {
+                document.getElementById('customerDrawer').classList.remove('open');
+            }
+        }
+
+        // --- Right Customer Drawer Logic ---
+        function openNewCustomerDrawer() {
+            document.querySelectorAll('.customer-drawer input[type="text"], .customer-drawer input[type="email"], .customer-drawer textarea').forEach(input => input.value = '');
+            document.getElementById('marketingConsent').checked = false;
+            
+            const defaultBtn = document.querySelectorAll('.customer-drawer .icon-btn')[0];
+            switchDrawerSection('contact', defaultBtn);
+
+            document.getElementById('customerDrawer').classList.add('open');
+            document.getElementById('rightDrawer').classList.remove('open');
+        }
+
+        function openExistingCustomerDrawer() {
+            document.getElementById('custFirstName').value = 'Sample';
+            document.getElementById('custLastName').value = 'Customer';
+            document.getElementById('custDisplayName').value = 'Sample Customer';
+            document.getElementById('custEmail').value = 'sample@example.com';
+            document.getElementById('consentEmail').value = 'sample@example.com';
+            
+            const defaultBtn = document.querySelectorAll('.customer-drawer .icon-btn')[0];
+            switchDrawerSection('contact', defaultBtn);
+
+            document.getElementById('customerDrawer').classList.add('open');
+            document.getElementById('rightDrawer').classList.remove('open');
+        }
+
+        function closeCustomerDrawer() {
+            document.getElementById('customerDrawer').classList.remove('open');
+        }
+
+        // Switch Drawer Sections
+        function switchDrawerSection(sectionId, btnElement) {
+            const icons = document.querySelectorAll('.customer-drawer .icon-btn');
+            icons.forEach(icon => icon.classList.remove('active'));
+            if(btnElement) btnElement.classList.add('active');
+
+            const sections = document.querySelectorAll('.customer-drawer .drawer-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const targetSection = document.getElementById('section-' + sectionId);
+            if(targetSection) targetSection.classList.add('active');
+        }
+
+        // Save Logic
+        function saveCustomer() {
+            const newName = document.getElementById('custDisplayName').value || 'New Customer';
+            const tbody = document.querySelector('tbody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><input type="checkbox"></td>
+                <td><a href="#" class="customer-link" onclick="openExistingCustomerDrawer()">${newName}</a></td>
+                <td>${document.getElementById('custCompany').value}</td>
+                <td>${document.getElementById('custPhone').value}</td>
+                <td></td>
+                <td style="text-align: right;">$0.00</td>
+                <td style="text-align: right;">
+                    <div class="action-btn-container">
+                        <button class="action-btn" onclick="toggleActionDropdown(event)">
+                            Create invoice <span style="font-size: 10px;">▼</span>
+                        </button>
+                        <div class="action-dropdown">
+                            <a href="#">Create sales receipt</a>
+                            <a href="#">Create estimate</a>
+                            <a href="#">Send payment link</a>
+                            <a href="#">Create charge</a>
+                            <a href="#">Create time activity</a>
+                            <a href="#">Create statement</a>
+                            <a href="#">Make inactive</a>
+                            <a href="#">Receive payment</a>
+                            <a href="#">Create task</a>
+                        </div>
+                    </div>
+                </td>
+            `;
+            tbody.prepend(newRow);
+            closeCustomerDrawer();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Customize & Create Actions</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f5f7;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Top Header (Customize only) */
+        .top-header {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 16px 32px 8px 32px;
+            background: #fff;
+        }
+        .header-customize-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #555;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .header-customize-btn:hover { background: #f0f0f0; }
+        .header-customize-btn svg { width: 16px; height: 16px; }
+
+        /* Quick Actions Rail */
+        .quick-actions-rail {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 32px;
+            background: #fff;
+            border-bottom: 1px solid #e0e0e0;
+            flex-wrap: wrap;
+        }
+        .quick-actions-label {
+            font-weight: 600;
+            font-size: 13px;
+            margin-right: 8px;
+        }
+        .qa-btn {
+            background: #fff;
+            border: 1px solid #ccc;
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+        .qa-btn:hover { border-color: #888; }
+        .qa-btn.link-btn { border: none; color: #0056b3; font-weight: 500; }
+        .qa-btn.link-btn:hover { text-decoration: underline; }
+
+        /* Main Dashboard Layout */
+        .dashboard-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .section-header {
+            font-size: 13px;
+            font-weight: 500;
+            color: #111;
+            margin-bottom: 8px;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 16px;
+        }
+        
+        .widget-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .widget-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .widget-dropdown {
+            font-size: 12px;
+            color: #555;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Funnel specific */
+        .funnel-row {
+            display: flex;
+            gap: 16px;
+        }
+        .funnel-box {
+            flex: 1;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 16px;
+            position: relative;
+        }
+        .funnel-box .title { font-size: 12px; color: #555; margin-bottom: 4px; }
+        .funnel-box .amount { font-size: 20px; font-weight: 500; }
+        .funnel-box .sub { font-size: 11px; color: #777; margin-top: 4px; }
+        .funnel-box.top-bar { border-top: 3px solid #4caf50; }
+
+        /* Profit & Loss specific */
+        .pl-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+        .pl-bar-bg {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .pl-bar-fill { height: 100%; background: #00897b; width: 80%; }
+
+        /* Bank accounts specific */
+        .bank-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .bank-icon {
+            width: 32px;
+            height: 32px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        .bank-info { flex: 1; }
+        .bank-info .name { font-weight: 500; font-size: 13px; }
+        .bank-info .type { font-size: 11px; color: #555; }
+
+        /* Bottom row of widgets */
+        .bottom-widgets {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        /* =========================================
+           CUSTOMIZE SIDE PANEL
+           ========================================= */
+        .customize-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.3);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+        .customize-overlay.open { display: flex; }
+        
+        .customize-panel {
+            width: 340px;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.2s ease-in-out;
+        }
+        .customize-overlay.open .customize-panel {
+            transform: translateX(0);
+        }
+
+        .customize-header {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .customize-header h2 {
+            font-size: 16px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .customize-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .customize-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .widget-section {
+            margin-bottom: 24px;
+        }
+        .widget-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .widget-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .widget-checkbox input {
+            width: 16px;
+            height: 16px;
+            accent-color: #0d472b;
+            cursor: pointer;
+        }
+
+        .customize-footer {
+            padding: 16px 24px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            background: #fff;
+        }
+        .btn-outline {
+            background: #fff;
+            border: 1px solid #ccc;
+            color: #111;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: #0d472b;
+            border: 1px solid #0d472b;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary:hover { background: #082d1b; }
+
+        /* =========================================
+           CREATE ACTIONS PANEL (SEE ALL)
+           ========================================= */
+        .actions-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.3);
+            z-index: 210;
+            display: none;
+            justify-content: flex-end;
+        }
+        .actions-overlay.open { display: flex; }
+        
+        .actions-panel {
+            width: 340px;
+            background: #fff;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+            transform: translateX(100%);
+            transition: transform 0.2s ease-in-out;
+        }
+        .actions-overlay.open .actions-panel {
+            transform: translateX(0);
+        }
+
+        .actions-header {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .actions-header h2 {
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .actions-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0;
+        }
+        
+        .action-group {
+            padding: 16px 24px 8px 24px;
+        }
+        .action-group-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        
+        .action-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            cursor: pointer;
+            font-size: 13px;
+            color: #111;
+        }
+        .action-item:hover { color: #0056b3; }
+        .action-star {
+            color: #999;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .action-star.filled { color: #f5a623; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Header (Customize only) -->
+    <div class="top-header">
+        <button class="header-customize-btn" onclick="toggleCustomize(event)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Customize
+        </button>
+    </div>
+
+    <!-- Quick Actions Rail -->
+    <div class="quick-actions-rail">
+        <span class="quick-actions-label">Create actions</span>
+        <button class="qa-btn">Create sales receipt</button>
+        <button class="qa-btn">Get paid online</button>
+        <button class="qa-btn">Create invoice</button>
+        <button class="qa-btn">Record expense</button>
+        <button class="qa-btn">Add bank deposit</button>
+        <!-- TRIGGER FOR ACTIONS PANEL -->
+        <button class="qa-btn link-btn" onclick="toggleActionsPanel(event)">Show all</button>
+    </div>
+
+    <!-- Main Dashboard Area -->
+    <div class="dashboard-layout">
+        <div class="dashboard-content">
+            
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="section-header">Business at a glance</div>
+            </div>
+
+            <!-- Top Widgets Grid -->
+            <div class="dashboard-grid">
+                
+                <!-- Sales & Get Paid Funnel -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <div class="widget-title">Sales & Get Paid Funnel</div>
+                        <div class="widget-dropdown">Last 30 days <span>▼</span></div>
+                    </div>
+                    <div class="funnel-row">
+                        <div class="funnel-box">
+                            <div class="title">Create a new payment request</div>
+                            <div class="sub">Start getting paid faster</div>
+                            <div class="sub" style="color:#0056b3; margin-top:8px;">⚡ Activate payments</div>
+                            <button class="qa-btn" style="margin-top:12px;">Request payment ▼</button>
+                        </div>
+                        <div class="funnel-box top-bar">
+                            <div class="title">Not Paid</div>
+                            <div class="amount">$5.00</div>
+                        </div>
+                        <div class="funnel-box top-bar">
+                            <div class="title">Paid</div>
+                            <div class="amount">$0.00</div>
+                        </div>
+                        <div class="funnel-box top-bar">
+                            <div class="title">Deposited</div>
+                            <div class="amount">$0.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bank Accounts (Removed QuickBooks references) -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <div class="widget-title">Bank Accounts</div>
+                        <div class="widget-dropdown">As of today <span>▼</span></div>
+                    </div>
+                    <div style="font-size:11px; color:#777;">Total bank balance</div>
+                    <div style="font-size:24px; font-weight:400; margin-bottom:8px;">$0.00</div>
+                    <div class="bank-item">
+                        <div class="bank-icon">🏦</div>
+                        <div class="bank-info">
+                            <div class="name">Cash</div>
+                            <div class="type">Bank Account</div>
+                        </div>
+                        <div style="font-weight:500;">-$10.00</div>
+                    </div>
+                    <div style="text-align:right; margin-top:8px;">
+                        <span style="color:#0056b3; font-size:12px; cursor:pointer;">Go to registers ▼</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Widgets Grid -->
+            <div class="bottom-widgets">
+                
+                <!-- Profit & Loss -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <div class="widget-title">Profit & Loss</div>
+                        <div class="widget-dropdown">Last month <span>▼</span></div>
+                    </div>
+                    <div style="font-size:12px; color:#555;">Net profit for October</div>
+                    <div style="font-size:24px; font-weight:400; margin-bottom:4px;">-$10 <span style="font-size:11px; color:#777;">ℹ️ 100%</span></div>
+                    <div style="font-size:11px; color:#f57c00; margin-bottom:12px;">⬇ Down 100% from</div>
+                    <div class="pl-row">
+                        <span>$0</span>
+                        <span>Income</span>
+                    </div>
+                    <div class="pl-bar-bg"><div class="pl-bar-fill" style="width:0%;"></div></div>
+                    <div class="pl-row" style="margin-top:8px;">
+                        <span>$10</span>
+                        <span>Expenses</span>
+                    </div>
+                    <div class="pl-bar-bg"><div class="pl-bar-fill" style="width:100%;"></div></div>
+                    <div style="margin-top:16px; font-size:12px; color:#0056b3;">✨ Analyze my profit & loss</div>
+                </div>
+
+                <!-- Expenses -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <div class="widget-title">Expenses</div>
+                        <div class="widget-dropdown">Last 30 days <span>▼</span></div>
+                    </div>
+                    <div style="font-size:12px; color:#555;">Spending for last 30 days</div>
+                    <div style="font-size:24px; font-weight:400; margin-bottom:4px;">$10 <span style="font-size:11px; color:#777;">ℹ️ 100%</span></div>
+                    <div style="font-size:11px; color:#f57c00; margin-bottom:16px;">⬆ Up 100% from prior 30 days</div>
+                    
+                    <div style="display:flex; align-items:center; gap:16px;">
+                        <div style="width:80px; height:80px; border-radius:50%; background:conic-gradient(#2b82db 0% 100%, #f0f0f0 100% 100%); display:flex; justify-content:center; align-items:center;">
+                            <div style="width:40px; height:40px; background:#fff; border-radius:50%;"></div>
+                        </div>
+                        <div style="font-size:12px;">
+                            <span style="display:inline-block; width:8px; height:8px; background:#2b82db; border-radius:50%; margin-right:6px;"></span>
+                            Cost of goods sold: $10.00 ⬆ 100%
+                        </div>
+                    </div>
+                    <div style="margin-top:16px; font-size:12px; color:#0056b3;">View all spending</div>
+                </div>
+
+                <!-- Cash Flow -->
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <div class="widget-title">Cash Flow</div>
+                        <div class="widget-dropdown">6 Jul-20 Dec '26 <span>▼</span></div>
+                    </div>
+                    <div style="font-size:12px; color:#555;">Today's cash balance</div>
+                    <div style="font-size:24px; font-weight:400; margin-bottom:4px;">-$10 <span style="font-size:11px; color:#777;">ℹ️</span></div>
+                    
+                    <!-- Mock Chart Area -->
+                    <div style="height:100px; position:relative; border-bottom:1px solid #ccc; margin-top:16px; display:flex; align-items:flex-end;">
+                        <div style="position:absolute; left:0; right:0; bottom:30%; border-bottom:1px dashed #ccc;"></div>
+                        <div style="position:absolute; left:0; right:0; bottom:60%; border-bottom:1px dashed #ccc;"></div>
+                        
+                        <div style="width:100%; display:flex; justify-content:space-between; align-items:flex-end; padding:0 10px; font-size:10px; color:#777; position:relative; z-index:2;">
+                            <span>6-12 Jul '26</span>
+                            <span>27 Jul-2 Aug</span>
+                            <span>17-23 Aug</span>
+                            <span>7-13 Sep</span>
+                            <span>28 Sep-4 Oct</span>
+                            <span>19-25 Oct</span>
+                            <span>9-15 Nov</span>
+                            <span>30 Nov-6 Dec</span>
+                        </div>
+
+                        <!-- Green Fill block simulation -->
+                        <div style="position:absolute; right:0; bottom:0; width:150px; height:60px; background:rgba(76, 175, 80, 0.2); border-top:2px solid #4caf50; clip-path: polygon(0 100%, 0 0, 100% 20%, 100% 100%);"></div>
+                    </div>
+                    
+                    <div style="margin-top:12px; font-size:12px; color:#0056b3;">What's driving this?</div>
+                </div>
+
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- =========================================
+         CUSTOMIZE WIDGETS PANEL
+         ========================================= -->
+    <div class="customize-overlay" id="customizeOverlay" onclick="toggleCustomize(event)">
+        <div class="customize-panel" onclick="event.stopPropagation()">
+            
+            <div class="customize-header">
+                <h2>Select widgets for your dashboard</h2>
+                <button class="customize-close" onclick="toggleCustomize()">✕</button>
+            </div>
+
+            <div class="customize-body">
+                
+                <div class="widget-section">
+                    <div class="widget-section-title">Operational</div>
+                    <label class="widget-checkbox">
+                        <input type="checkbox" checked> App carousel
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox" checked> Create actions
+                    </label>
+                </div>
+
+                <div class="widget-section">
+                    <div class="widget-section-title">All widgets</div>
+                    
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Accounts payable
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Accounts receivable
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox" checked> Bank accounts
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Bills funnel
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox" checked> Cash flow
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Customers Funnel
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Deposits
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox" checked> Expenses
+                    </label>
+                    <!-- Removed Intuit Business Credit Card -->
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Invoices
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Mileage
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> My integrations
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Open Estimates
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Overdue Invoices
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox" checked> Profit & loss
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Reviews & Testimonials
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Sales
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox" checked> Sales & Get Paid funnel
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Spend over time
+                    </label>
+                    <label class="widget-checkbox">
+                        <input type="checkbox"> Taxable profit
+                    </label>
+                </div>
+
+            </div>
+
+            <div class="customize-footer">
+                <button class="btn-outline" onclick="toggleCustomize()">Cancel</button>
+                <button class="btn-primary" onclick="toggleCustomize()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================
+         CREATE ACTIONS PANEL (SEE ALL)
+         ========================================= -->
+    <div class="actions-overlay" id="actionsOverlay" onclick="toggleActionsPanel(event)">
+        <div class="actions-panel" onclick="event.stopPropagation()">
+            
+            <div class="actions-header">
+                <h2>Create actions</h2>
+                <button class="customize-close" onclick="toggleActionsPanel()">✕</button>
+            </div>
+
+            <div class="actions-body">
+                
+                <!-- Favorites -->
+                <div class="action-group">
+                    <div class="action-group-title">Favorites</div>
+                    <div class="action-item">
+                        <span class="action-star filled">★</span> Create sales receipt
+                    </div>
+                    <div class="action-item">
+                        <span class="action-star filled">★</span> Get paid online
+                    </div>
+                    <div class="action-item">
+                        <span class="action-star filled">★</span> Create invoice
+                    </div>
+                    <div class="action-item">
+                        <span class="action-star filled">★</span> Record expense
+                    </div>
+                    <div class="action-item">
+                        <span class="action-star filled">★</span> Add bank deposit
+                    </div>
+                </div>
+
+                <!-- Customers -->
+                <div class="action-group">
+                    <div class="action-group-title">Customers</div>
+                    <div class="action-item"><span class="action-star filled">★</span> Get paid online</div>
+                    <div class="action-item"><span class="action-star filled">★</span> Create invoice</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create estimate</div>
+                    <div class="action-item"><span class="action-star">☆</span> Record payment</div>
+                    <div class="action-item"><span class="action-star filled">★</span> Create sales receipt</div>
+                    <div class="action-item"><span class="action-star">☆</span> Add customer</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create payment link</div>
+                    <div class="action-item"><span class="action-star">☆</span> Recurring sales receipt</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create statement</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create recurring payment</div>
+                </div>
+
+                <!-- Vendors -->
+                <div class="action-group">
+                    <div class="action-group-title">Vendors</div>
+                    <div class="action-item"><span class="action-star filled">★</span> Record expense</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create check</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create bill</div>
+                    <div class="action-item"><span class="action-star">☆</span> Pay bills</div>
+                    <div class="action-item"><span class="action-star">☆</span> Add vendor</div>
+                    <div class="action-item"><span class="action-star">☆</span> Print checks</div>
+                    <div class="action-item"><span class="action-star">☆</span> Recurring bill</div>
+                    <div class="action-item"><span class="action-star">☆</span> Upload multiple bills</div>
+                    <div class="action-item"><span class="action-star">☆</span> Schedule online payment</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create vendor credit</div>
+                </div>
+
+                <!-- Team -->
+                <div class="action-group">
+                    <div class="action-group-title">Team</div>
+                    <div class="action-item"><span class="action-star">☆</span> Add employee</div>
+                    <div class="action-item"><span class="action-star">☆</span> Add time entry</div>
+                </div>
+
+                <!-- Other -->
+                <div class="action-group">
+                    <div class="action-group-title">Other</div>
+                    <div class="action-item"><span class="action-star">☆</span> Get Live Bookkeeping</div>
+                    <div class="action-item"><span class="action-star filled">★</span> Add bank deposit</div>
+                    <div class="action-item"><span class="action-star">☆</span> Add product or service</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create journal entry</div>
+                </div>
+
+                <!-- Business Tax -->
+                <div class="action-group">
+                    <div class="action-group-title">Business Tax</div>
+                    <div class="action-item"><span class="action-star">☆</span> Create tax return</div>
+                    <div class="action-item"><span class="action-star">☆</span> Bookkeeper tax review</div>
+                    <div class="action-item"><span class="action-star">☆</span> Download tax summary</div>
+                </div>
+                
+                <!-- Inventory -->
+                <div class="action-group">
+                    <div class="action-group-title">Inventory</div>
+                    <div class="action-item"><span class="action-star">☆</span> Add product or service</div>
+                </div>
+
+            </div>
+
+            <div class="customize-footer">
+                <button class="btn-outline" onclick="toggleActionsPanel()">Cancel</button>
+                <button class="btn-primary" onclick="toggleActionsPanel()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Customize Panel Logic
+        function toggleCustomize(event) {
+            if (event) event.stopPropagation();
+            const overlay = document.getElementById('customizeOverlay');
+            overlay.classList.toggle('open');
+        }
+
+        // Actions Panel Logic
+        function toggleActionsPanel(event) {
+            if (event) event.stopPropagation();
+            const overlay = document.getElementById('actionsOverlay');
+            overlay.classList.toggle('open');
+        }
+
+        // Prevent clicks inside the panel from closing it
+        document.getElementById('customizeOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleCustomize();
+            }
+        });
+        
+        document.getElementById('actionsOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                toggleActionsPanel();
+            }
+        });
+    </script>
+</body>
+</html>
