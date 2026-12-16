@@ -658,7 +658,7 @@ export default function CompleteReportViewer({
                   <td className={`px-3 pl-6 ${rowPad}`}>
                     <Link
                       href={`/account-report?account=${encodeURIComponent(r.account.name)}&id=${encodeURIComponent(r.account.id)}`}
-                      className="text-sky-700 hover:underline font-medium"
+                      className="text-blue-700 hover:underline font-medium"
                     >
                       {r.account.parentName ? `${r.account.parentName} : ${r.account.name}` : r.account.name}
                     </Link>
@@ -706,7 +706,7 @@ export default function CompleteReportViewer({
               </td>
             </tr>
             {renderPnlGroup('Expenses', pnlBreakdown.expenses, pnlBreakdown.totalExpenses, pnlBreakdown.prevExpenses)}
-            <tr className="border-t-2 border-b-4 border-double border-neutral-900 bg-emerald-50/40 font-bold text-neutral-950 text-[13px]">
+            <tr className="border-t-2 border-b-4 border-double border-neutral-900 bg-white font-bold text-neutral-950 text-[13px]">
               <td className="px-3 py-3">Net Income</td>
               <td className="px-3 py-3 text-right tabular-nums">{fmtMoney(pnlBreakdown.netIncome)}</td>
               <td className="px-3 py-3 text-right tabular-nums">{fmtMoney(pnlBreakdown.prevNetIncome)}</td>
@@ -740,7 +740,7 @@ export default function CompleteReportViewer({
                 <td className={`px-3 pl-6 ${rowPad}`}>
                   <Link
                     href={getPerspectiveRoute(a.accountType, a.name, a.id)}
-                    className="text-sky-700 hover:underline font-medium"
+                    className="text-blue-700 hover:underline font-medium"
                   >
                     {a.parentName ? `${a.parentName} : ${a.name}` : a.name}
                   </Link>
@@ -822,7 +822,7 @@ export default function CompleteReportViewer({
                 </>
               )}
             </tr>
-            <tr className="border-t-2 border-b-4 border-double border-neutral-900 bg-emerald-50/40 font-bold text-neutral-950">
+            <tr className="border-t-2 border-b-4 border-double border-neutral-900 bg-white font-bold text-neutral-950">
               <td className="px-3 py-3">TOTAL LIABILITIES AND EQUITY</td>
               <td className="px-3 py-3 text-right tabular-nums">{fmtMoney(bsBreakdown.totalLiabAndEquity)}</td>
               {isComparison && (
@@ -879,7 +879,7 @@ export default function CompleteReportViewer({
               <td className="px-3 py-2.5">Net cash increase for period</td>
               <td className="px-3 py-2.5 text-right tabular-nums">{fmtMoney(netCashChange)}</td>
             </tr>
-            <tr className="border-t-2 border-b-4 border-double border-neutral-900 bg-emerald-50/40 font-bold text-neutral-950">
+            <tr className="border-t-2 border-b-4 border-double border-neutral-900 bg-white font-bold text-neutral-950">
               <td className="px-3 py-3">Cash at end of period (Bank & Cash Accounts)</td>
               <td className="px-3 py-3 text-right tabular-nums">{fmtMoney(bsBreakdown.totalBank)}</td>
             </tr>
@@ -907,7 +907,7 @@ export default function CompleteReportViewer({
                 <td className={`px-3 ${rowPad}`}>
                   <Link
                     href={`/account-report?account=${encodeURIComponent(r.acc.name)}&id=${encodeURIComponent(r.acc.id)}`}
-                    className="font-medium text-sky-700 hover:underline"
+                    className="font-medium text-blue-700 hover:underline"
                   >
                     {r.acc.parentName ? `${r.acc.parentName} : ${r.acc.name}` : r.acc.name}
                   </Link>
@@ -973,7 +973,7 @@ export default function CompleteReportViewer({
                   <td className={`px-3 ${rowPad} text-right`}>
                     <Link
                       href={`/account-report?account=${encodeURIComponent(acc.name)}&id=${encodeURIComponent(acc.id)}`}
-                      className="inline-flex items-center gap-1 text-[12px] font-medium text-emerald-700 hover:underline"
+                      className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-700 hover:underline"
                     >
                       <span>Run QuickReport</span>
                       <ExternalLink className="h-3 w-3" />
@@ -992,7 +992,7 @@ export default function CompleteReportViewer({
       return (
         <div className="space-y-6">
           {generalLedgerGrouped.map((grp) => (
-            <div key={grp.accountName} className="rounded-lg border border-neutral-200 overflow-hidden">
+            <div key={grp.accountName} className="rounded-none border border-slate-200 overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 bg-neutral-50 px-4 py-2.5 border-b border-neutral-200">
                 <span className="text-[13px] font-semibold text-neutral-950">{grp.accountName}</span>
                 <div className="flex items-center gap-4">
@@ -1002,7 +1002,7 @@ export default function CompleteReportViewer({
                   {grp.accObj && (
                     <Link
                       href={`/account-report?account=${encodeURIComponent(grp.accObj.name)}&id=${encodeURIComponent(grp.accObj.id)}`}
-                      className="text-[12px] font-medium text-emerald-700 hover:underline"
+                      className="text-[12px] font-medium text-blue-700 hover:underline"
                     >
                       Open Account QuickReport
                     </Link>
@@ -1072,7 +1072,7 @@ export default function CompleteReportViewer({
                 <td className={`px-3 ${rowPad} text-right tabular-nums`}>{fmtMoney(rec.serviceCharge)}</td>
                 <td className={`px-3 ${rowPad} text-right tabular-nums`}>{fmtMoney(rec.interestEarned)}</td>
                 <td className={`px-3 ${rowPad} text-right`}>
-                  <Link href="/reconcile" className="text-[12px] font-medium text-emerald-700 hover:underline">
+                  <Link href="/reconcile" className="text-[12px] font-medium text-blue-700 hover:underline">
                     Open Reconcile
                   </Link>
                 </td>
@@ -1133,7 +1133,7 @@ export default function CompleteReportViewer({
               <tr>
                 <td colSpan={7} className="px-3 py-6 text-center text-neutral-500">
                   No recurring templates created yet.{' '}
-                  <Link href="/recurring-payment" className="text-emerald-700 font-medium hover:underline">
+                  <Link href="/recurring-payment" className="text-neutral-900 font-medium hover:underline">
                     Create a recurring payment
                   </Link>
                 </td>
@@ -1216,7 +1216,7 @@ export default function CompleteReportViewer({
                   <td className={`px-3 ${rowPad} font-medium text-neutral-950`}>
                     <Link
                       href={`/account-report?account=${encodeURIComponent(a.name)}&id=${encodeURIComponent(a.id)}`}
-                      className="text-sky-700 hover:underline"
+                      className="text-blue-700 hover:underline"
                     >
                       {a.parentName ? `${a.parentName} : ${a.name}` : a.name}
                     </Link>
@@ -1240,19 +1240,19 @@ export default function CompleteReportViewer({
       return (
         <div className="space-y-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-lg border border-neutral-200 p-4">
+            <div className="rounded-none border border-slate-200 p-4">
               <div className="text-[11.5px] font-medium text-neutral-500">Active Employees</div>
               <div className="mt-1 text-xl font-semibold text-neutral-950 tabular-nums">
                 {employees.filter((e) => e.status === 'Active').length}
               </div>
             </div>
-            <div className="rounded-lg border border-neutral-200 p-4">
+            <div className="rounded-none border border-slate-200 p-4">
               <div className="text-[11.5px] font-medium text-neutral-500">Gross Wages & Salaries</div>
               <div className="mt-1 text-xl font-semibold text-neutral-950 tabular-nums">
                 {fmtMoney(payrollPostings + wagesPostings)}
               </div>
             </div>
-            <div className="rounded-lg border border-neutral-200 p-4">
+            <div className="rounded-none border border-slate-200 p-4">
               <div className="text-[11.5px] font-medium text-neutral-500">Payroll Taxes Recorded</div>
               <div className="mt-1 text-xl font-semibold text-neutral-950 tabular-nums">
                 {fmtMoney(taxesPostings)}
@@ -1276,12 +1276,12 @@ export default function CompleteReportViewer({
               {employees.map((emp) => (
                 <tr key={emp.id} className="hover:bg-neutral-50/70">
                   <td className={`px-3 ${rowPad} font-medium text-neutral-950`}>
-                    <Link href="/employees" className="text-sky-700 hover:underline">
+                    <Link href="/employees" className="text-blue-700 hover:underline">
                       {emp.displayName}
                     </Link>
                   </td>
                   <td className={`px-3 ${rowPad}`}>
-                    <span className="inline-flex rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
+                    <span className="inline-flex rounded border border-neutral-200 bg-neutral-50 px-2 py-0.5 text-[11px] font-medium text-neutral-800">
                       {emp.status}
                     </span>
                   </td>
@@ -1378,31 +1378,30 @@ export default function CompleteReportViewer({
               <button
                 type="button"
                 onClick={() => router.push('/reports')}
-                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-neutral-700 hover:text-neutral-950"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 <span>Back to report list</span>
               </button>
               <div className="flex items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-950">
+                <h1 className="text-xl sm:text-2xl font-normal tracking-tight text-neutral-950">
                   {displayTitle}
                 </h1>
                 <button
                   type="button"
                   onClick={() => toggleFavoriteReport(reportDef.id)}
                   title={isStarred ? 'Remove from favorites' : 'Favorite report'}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-500 hover:bg-neutral-50"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-500 hover:bg-neutral-50"
                 >
-                  <Star className={`h-4 w-4 ${isStarred ? 'fill-amber-400 text-amber-500' : ''}`} />
+                  <Star className={`h-4 w-4 ${isStarred ? 'fill-neutral-900 text-neutral-900' : ''}`} />
                 </button>
               </div>
-              <p className="text-[12.5px] text-neutral-500">{reportDef.description}</p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/account-report"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-slate-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <span>Account QuickReports</span>
                 <ExternalLink className="h-3.5 w-3.5 text-neutral-500" />
@@ -1413,7 +1412,7 @@ export default function CompleteReportViewer({
                   setSaveAsName(`${displayTitle} — Custom`);
                   setSaveAsOpen(true);
                 }}
-                className="inline-flex h-9 items-center rounded-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 Save customization
               </button>
@@ -1422,7 +1421,7 @@ export default function CompleteReportViewer({
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-end gap-4 rounded-xl border border-neutral-200 bg-white px-5 py-4">
+        <div className="flex flex-wrap items-end gap-4 rounded-none border border-slate-200 bg-white px-5 py-4">
           <div>
             <label htmlFor="cv-period" className="block text-[11.5px] font-medium text-neutral-500 mb-1">
               Report period
@@ -1431,7 +1430,7 @@ export default function CompleteReportViewer({
               id="cv-period"
               value={period}
               onChange={(e) => handlePeriodChange(e.target.value as CustomReportRecord['dateRange'])}
-              className="h-9 min-w-[170px] rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+              className="h-9 min-w-[170px] rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
             >
               <option value="since_90_days">Since 90 days ago</option>
               <option value="this_month">This month</option>
@@ -1450,7 +1449,7 @@ export default function CompleteReportViewer({
               type="text"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="h-9 w-36 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+              className="h-9 w-36 rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -1463,20 +1462,20 @@ export default function CompleteReportViewer({
               type="text"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="h-9 w-36 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+              className="h-9 w-36 rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
             />
           </div>
 
           <div>
             <span className="block text-[11.5px] font-medium text-neutral-500 mb-1">Accounting method</span>
-            <div className="inline-flex h-9 rounded-lg border border-neutral-300 bg-white p-0.5 text-[12.5px]">
+            <div className="inline-flex h-9 rounded-none border border-slate-300 bg-white p-0.5 text-[12.5px]">
               {(['Accrual', 'Cash'] as const).map((m) => (
                 <button
                   key={m}
                   type="button"
                   onClick={() => setBasis(m)}
-                  className={`rounded-md px-3 font-medium transition-colors ${
-                    basis === m ? 'bg-neutral-900 text-white' : 'text-neutral-600 hover:text-neutral-950'
+                  className={`rounded-none px-3 font-medium transition-colors ${
+                    basis === m ? 'bg-blue-700 text-white' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {m}
@@ -1487,7 +1486,7 @@ export default function CompleteReportViewer({
         </div>
 
         {/* Pure White Report Sheet */}
-        <div className="mx-auto w-full max-w-[1220px] rounded-xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
+        <div className="mx-auto w-full max-w-[1220px] rounded-none border border-slate-200 bg-white shadow-xs overflow-hidden">
           <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3 text-[12px] text-neutral-600">
             <div className="relative">
               <button
@@ -1499,7 +1498,7 @@ export default function CompleteReportViewer({
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
               {densityOpen && (
-                <div className="absolute left-0 top-7 z-30 w-36 rounded-lg border border-neutral-200 bg-white py-1 shadow-lg">
+                <div className="absolute left-0 top-7 z-30 w-36 rounded-none border border-slate-200 bg-white py-1 shadow-lg">
                   {(['Compact', 'Cozy'] as const).map((d) => (
                     <button
                       key={d}
@@ -1522,7 +1521,7 @@ export default function CompleteReportViewer({
                 type="button"
                 onClick={() => showToast('Report data refreshed')}
                 title="Refresh"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <RefreshCw className="h-4 w-4" />
               </button>
@@ -1530,7 +1529,7 @@ export default function CompleteReportViewer({
                 type="button"
                 onClick={() => setEmailOpen(true)}
                 title="Email report"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <Mail className="h-4 w-4" />
               </button>
@@ -1538,7 +1537,7 @@ export default function CompleteReportViewer({
                 type="button"
                 onClick={() => window.print()}
                 title="Print report"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <Printer className="h-4 w-4" />
               </button>
@@ -1546,7 +1545,7 @@ export default function CompleteReportViewer({
                 type="button"
                 onClick={handleExportCsv}
                 title="Export CSV"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <Download className="h-4 w-4" />
               </button>
@@ -1571,7 +1570,7 @@ export default function CompleteReportViewer({
                   value={reportNote}
                   onChange={(e) => setReportNote(e.target.value)}
                   placeholder="Enter a footnote or audit remark..."
-                  className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[12.5px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="w-full rounded-none border border-slate-300 bg-white px-3 py-2 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end">
                   <button
@@ -1588,7 +1587,7 @@ export default function CompleteReportViewer({
               <button
                 type="button"
                 onClick={() => setNoteOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 font-medium text-sky-700 hover:underline"
+                className="inline-flex items-center gap-1.5 font-medium text-blue-700 hover:underline"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>{reportNote ? 'Edit note' : 'Add note'}</span>
@@ -1598,7 +1597,7 @@ export default function CompleteReportViewer({
               </span>
             </div>
             {reportNote && !noteOpen && (
-              <div className="rounded-lg border border-neutral-200 bg-neutral-50/70 px-3 py-2 text-[12.5px] text-neutral-800">
+              <div className="rounded-none border border-slate-200 bg-neutral-50/70 px-3 py-2 text-[12.5px] text-neutral-800">
                 {reportNote}
               </div>
             )}
@@ -1621,7 +1620,7 @@ export default function CompleteReportViewer({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 shadow-xl space-y-4"
+              className="w-full max-w-md rounded-none border border-slate-200 bg-white p-6 shadow-xl space-y-4"
             >
               <div className="flex items-start justify-between">
                 <h3 className="text-[16px] font-semibold text-neutral-950">Save Custom Report</h3>
@@ -1641,14 +1640,14 @@ export default function CompleteReportViewer({
                   type="text"
                   value={saveAsName}
                   onChange={(e) => setSaveAsName(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                  className="h-9 w-full rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSaveAsOpen(false)}
-                  className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
+                  className="h-8 rounded-none border border-slate-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
                 >
                   Cancel
                 </button>
@@ -1663,7 +1662,7 @@ export default function CompleteReportViewer({
                     });
                     setSaveAsOpen(false);
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Save
                 </button>
@@ -1688,7 +1687,7 @@ export default function CompleteReportViewer({
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 shadow-xl space-y-4"
+              className="w-full max-w-md rounded-none border border-slate-200 bg-white p-6 shadow-xl space-y-4"
             >
               <div className="flex items-start justify-between">
                 <h3 className="text-[16px] font-semibold text-neutral-950">Email {displayTitle}</h3>
@@ -1709,14 +1708,14 @@ export default function CompleteReportViewer({
                   value={emailTo}
                   onChange={(e) => setEmailTo(e.target.value)}
                   placeholder="finance@managekube.com"
-                  className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                  className="h-9 w-full rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setEmailOpen(false)}
-                  className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
+                  className="h-8 rounded-none border border-slate-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
                 >
                   Cancel
                 </button>
@@ -1726,7 +1725,7 @@ export default function CompleteReportViewer({
                     setEmailOpen(false);
                     showToast(`Sent ${displayTitle} to ${emailTo || 'recipient'}`);
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Send report
                 </button>

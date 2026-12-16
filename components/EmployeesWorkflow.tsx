@@ -306,7 +306,7 @@ export default function EmployeesWorkflow({
               <button
                 type="button"
                 onClick={() => setFeedbackModalOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Give feedback</span>
@@ -317,7 +317,7 @@ export default function EmployeesWorkflow({
           {/* Workforce Banner — Pure White Token */}
             <div className="flex flex-col gap-5 rounded-xl border border-neutral-200 bg-white p-6 sm:flex-row sm:items-center">
               <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-500">
-                <Users className="h-8 w-8 text-emerald-700" />
+                <Users className="h-8 w-8 text-blue-700" />
               </div>
               <div className="flex-1">
                 <h2 className="text-[17px] font-semibold text-neutral-950">
@@ -330,7 +330,7 @@ export default function EmployeesWorkflow({
                 <button
                   type="button"
                   onClick={() => setWorkforceModalOpen(true)}
-                  className="mt-3.5 inline-flex h-8 items-center rounded-md bg-emerald-800 px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-emerald-900"
+                  className="mt-3.5 inline-flex h-8 items-center rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-blue-800"
                 >
                   Explore Workforce plans
                 </button>
@@ -350,7 +350,7 @@ export default function EmployeesWorkflow({
                       setCurrentPage(1);
                     }}
                     placeholder="Search by name"
-                    className="h-9 w-60 rounded-md border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-none"
+                    className="h-9 w-60 rounded-md border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <select
@@ -360,7 +360,7 @@ export default function EmployeesWorkflow({
                     setStatusFilter(e.target.value as 'Active' | 'Inactive' | 'All');
                     setCurrentPage(1);
                   }}
-                  className="h-9 rounded-md border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="h-9 rounded-md border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="Active">Active ({activeCount})</option>
                   <option value="Inactive">Inactive ({inactiveCount})</option>
@@ -372,7 +372,7 @@ export default function EmployeesWorkflow({
                 <button
                   type="button"
                   onClick={() => setAddModalOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-50"
                 >
                   <Plus className="h-3.5 w-3.5 text-neutral-600" />
                   <span>Add employee</span>
@@ -380,7 +380,7 @@ export default function EmployeesWorkflow({
                 <button
                   type="button"
                   onClick={() => setCustomizeOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-900 transition-colors hover:bg-neutral-50"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-600" />
                   <span>Customize</span>
@@ -469,7 +469,7 @@ export default function EmployeesWorkflow({
                               <span
                                 className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px] font-medium ${
                                   emp.status === 'Active'
-                                    ? 'bg-emerald-50 text-emerald-800'
+                                    ? 'bg-blue-50 text-blue-700'
                                     : 'bg-neutral-100 text-neutral-600'
                                 }`}
                               >
@@ -566,7 +566,7 @@ export default function EmployeesWorkflow({
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                 </button>
@@ -577,7 +577,7 @@ export default function EmployeesWorkflow({
                   type="button"
                   disabled={safePage >= totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
                 >
                   <ChevronRight className="h-3.5 w-3.5" />
                 </button>
@@ -599,7 +599,7 @@ export default function EmployeesWorkflow({
             <button
               type="button"
               onClick={() => setFeedbackModalOpen(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
             >
               <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
               <span>Give feedback</span>
@@ -623,7 +623,7 @@ export default function EmployeesWorkflow({
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${
                       selectedEmployee.status === 'Active'
-                        ? 'bg-emerald-50 text-emerald-800'
+                        ? 'bg-blue-50 text-blue-700'
                         : 'bg-neutral-100 text-neutral-600'
                     }`}
                   >
@@ -636,7 +636,7 @@ export default function EmployeesWorkflow({
                 <button
                   type="button"
                   onClick={() => setNotesModalOpen(true)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   <span>
@@ -650,7 +650,7 @@ export default function EmployeesWorkflow({
                   type="button"
                   aria-label="Employee profile actions"
                   onClick={() => setProfileMenuOpen((o) => !o)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
                 >
                   <MoreVertical className="h-4 w-4" />
                 </button>
@@ -859,7 +859,7 @@ export default function EmployeesWorkflow({
                     <button
                       type="button"
                       onClick={() => setCheckrModalOpen(true)}
-                      className="inline-flex h-7 items-center gap-1 rounded border border-neutral-300 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
+                      className="inline-flex h-7 items-center gap-1 rounded-none border border-neutral-300 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
                     >
                       <span>Sign up</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -869,7 +869,7 @@ export default function EmployeesWorkflow({
                     Sign up to run your first background check. Starts at $29.99. Terms apply.
                   </p>
                   <div className="mt-auto flex items-center gap-1.5 text-[11.5px] text-neutral-500">
-                    <ShieldCheck className="h-3.5 w-3.5 text-emerald-700" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-blue-700" />
                     <span>Powered by</span>
                     <strong className="text-neutral-900">checkr</strong>
                   </div>
@@ -944,7 +944,7 @@ export default function EmployeesWorkflow({
                     <button
                       type="button"
                       onClick={() => openEditModal('contact')}
-                      className="inline-flex h-7 items-center rounded border border-neutral-300 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
+                      className="inline-flex h-7 items-center rounded-none border border-neutral-300 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
                     >
                       {selectedEmployee.email || selectedEmployee.phone ? 'Edit' : 'Add'}
                     </button>
@@ -992,7 +992,7 @@ export default function EmployeesWorkflow({
                     <button
                       type="button"
                       onClick={() => openEditModal('emergency')}
-                      className="inline-flex h-7 items-center rounded border border-neutral-300 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
+                      className="inline-flex h-7 items-center rounded-none border border-neutral-300 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
                     >
                       {selectedEmployee.emergencyContactName ? 'Edit' : 'Add'}
                     </button>
@@ -1038,13 +1038,13 @@ export default function EmployeesWorkflow({
               <div className="rounded-xl border border-neutral-200 bg-white p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Calendar className="h-4 w-4 text-emerald-700" />
+                    <Calendar className="h-4 w-4 text-blue-700" />
                     <h3 className="text-[16px] font-medium text-neutral-950">Time off</h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setTimeOffModalOpen(true)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add time off</span>
@@ -1073,7 +1073,7 @@ export default function EmployeesWorkflow({
                           </td>
                           <td className="py-3 pr-4 text-right tabular-nums">{row.hours}</td>
                           <td className="py-3 text-right">
-                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-800">
+                            <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-medium text-blue-700">
                               {row.status}
                             </span>
                           </td>
@@ -1090,13 +1090,13 @@ export default function EmployeesWorkflow({
               <div className="rounded-xl border border-neutral-200 bg-white p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Award className="h-4 w-4 text-emerald-700" />
+                    <Award className="h-4 w-4 text-blue-700" />
                     <h3 className="text-[16px] font-medium text-neutral-950">Performance</h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setPerfModalOpen(true)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add review</span>
@@ -1132,10 +1132,10 @@ export default function EmployeesWorkflow({
               <div className="rounded-xl border border-neutral-200 bg-white p-6">
                 <div className="mb-4 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-emerald-700" />
+                    <FileText className="h-4 w-4 text-blue-700" />
                     <h3 className="text-[16px] font-medium text-neutral-950">Documents</h3>
                   </div>
-                  <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900">
+                  <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800">
                     <Upload className="h-3.5 w-3.5" />
                     <span>Upload document</span>
                     <input
@@ -1245,7 +1245,7 @@ export default function EmployeesWorkflow({
                               setRowsPerPage(n);
                               setCurrentPage(1);
                             }}
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>{n} rows per page</span>
                         </label>
@@ -1291,7 +1291,7 @@ export default function EmployeesWorkflow({
                                 [col.key]: !prev[col.key],
                               }))
                             }
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>{col.label}</span>
                         </label>
@@ -1349,7 +1349,7 @@ export default function EmployeesWorkflow({
                       required
                       value={newFirstName}
                       onChange={(e) => setNewFirstName(e.target.value)}
-                      className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div className="col-span-2">
@@ -1361,7 +1361,7 @@ export default function EmployeesWorkflow({
                       maxLength={2}
                       value={newMiddleInitial}
                       onChange={(e) => setNewMiddleInitial(e.target.value)}
-                      className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div className="col-span-5">
@@ -1373,7 +1373,7 @@ export default function EmployeesWorkflow({
                       required
                       value={newLastName}
                       onChange={(e) => setNewLastName(e.target.value)}
-                      className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1386,7 +1386,7 @@ export default function EmployeesWorkflow({
                     type="email"
                     value={newEmail}
                     onChange={(e) => setNewEmail(e.target.value)}
-                    className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                    className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
@@ -1399,14 +1399,14 @@ export default function EmployeesWorkflow({
                     placeholder="mm/dd/yyyy"
                     value={newHireDate}
                     onChange={(e) => setNewHireDate(e.target.value)}
-                    className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                    className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
                 <div className="flex justify-center pt-3">
                   <button
                     type="submit"
-                    className="h-9 rounded-md bg-emerald-800 px-6 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-6 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Add employee
                   </button>
@@ -1769,7 +1769,7 @@ export default function EmployeesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save
                   </button>
@@ -1823,12 +1823,12 @@ export default function EmployeesWorkflow({
                   value={noteInput}
                   onChange={(e) => setNoteInput(e.target.value)}
                   placeholder="Write an internal HR or onboarding note..."
-                  className="w-full rounded-md border border-neutral-300 bg-white p-2.5 text-[13px] focus:border-emerald-700 focus:outline-none"
+                  className="w-full rounded-md border border-neutral-300 bg-white p-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end">
                   <button
                     type="submit"
-                    className="h-8 rounded-md bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="h-8 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     Add note
                   </button>
@@ -1948,7 +1948,7 @@ export default function EmployeesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save
                   </button>
@@ -2050,7 +2050,7 @@ export default function EmployeesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save review
                   </button>
@@ -2080,7 +2080,7 @@ export default function EmployeesWorkflow({
             >
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Briefcase className="h-5 w-5 text-emerald-700" />
+                  <Briefcase className="h-5 w-5 text-blue-700" />
                   <h3 className="text-[17px] font-semibold">Workforce Payroll Plans</h3>
                 </div>
                 <button
@@ -2094,14 +2094,14 @@ export default function EmployeesWorkflow({
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="rounded-lg border border-neutral-200 bg-white p-4">
                   <div className="font-semibold text-neutral-950">Payroll Core</div>
-                  <div className="mt-1 text-xl font-semibold text-emerald-800">$45/mo</div>
+                  <div className="mt-1 text-xl font-semibold text-blue-700">$45/mo</div>
                   <p className="mt-2 text-[12.5px] text-neutral-600">
                     Full-service payroll, automatic tax filings, and employee self-service.
                   </p>
                 </div>
-                <div className="rounded-lg border border-emerald-700 bg-white p-4">
+                <div className="rounded-lg border border-blue-700 bg-white p-4">
                   <div className="font-semibold text-neutral-950">Payroll Premium</div>
-                  <div className="mt-1 text-xl font-semibold text-emerald-800">$85/mo</div>
+                  <div className="mt-1 text-xl font-semibold text-blue-700">$85/mo</div>
                   <p className="mt-2 text-[12.5px] text-neutral-600">
                     Same-day direct deposit, time tracking, and dedicated HR support.
                   </p>
@@ -2121,7 +2121,7 @@ export default function EmployeesWorkflow({
                     setWorkforceModalOpen(false);
                     showToast('Workforce plan trial activated');
                   }}
-                  className="h-9 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Start free trial
                 </button>
@@ -2179,7 +2179,7 @@ export default function EmployeesWorkflow({
                       `Background check invite sent for ${selectedEmployee.displayName}`
                     );
                   }}
-                  className="h-9 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Send invite
                 </button>
@@ -2243,7 +2243,7 @@ export default function EmployeesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Submit
                   </button>

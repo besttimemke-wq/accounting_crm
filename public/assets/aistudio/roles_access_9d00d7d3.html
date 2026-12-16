@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles and Access</title>
+    <style>
+        /* Base Reset & Font */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #ffffff;
+            color: #111111;
+            font-size: 13px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        a { color: #0056b3; text-decoration: none; cursor: pointer; }
+        a:hover { text-decoration: underline; }
+
+        /* Top Navigation */
+        .top-nav {
+            height: 48px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .nav-left { font-weight: 500; display: flex; align-items: center; gap: 24px; }
+        .nav-left .back-btn { cursor: pointer; display: flex; align-items: center; gap: 4px; color: #0056b3; font-weight: 500; }
+        .nav-left .nav-item { color: #555; cursor: pointer; }
+        .nav-right { display: flex; align-items: center; gap: 16px; color: #555; }
+        .nav-right .icon { cursor: pointer; font-size: 16px; }
+
+        /* Main Layout */
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            max-width: 1000px;
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 24px;
+        }
+        .page-header .back-link {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: #0056b3;
+            font-weight: 500;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        .page-header h1 {
+            font-size: 24px;
+            font-weight: 400;
+            margin-bottom: 4px;
+        }
+        .page-header p {
+            font-size: 13px;
+            color: #555;
+        }
+
+        /* Form Row */
+        .form-row {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .form-group label {
+            font-size: 12px;
+            color: #555;
+        }
+        .form-group input {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            width: 100%;
+        }
+        .form-group input:focus {
+            border-color: #0d472b;
+            outline: none;
+        }
+
+        /* Accordion Sections */
+        .role-section {
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            background: #fff;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .section-header:hover {
+            background: #fafafa;
+        }
+        .section-header-left h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #111;
+            margin-bottom: 2px;
+        }
+        .section-header-left p {
+            font-size: 12px;
+            color: #777;
+        }
+        .section-header .chevron {
+            font-size: 12px;
+            color: #555;
+            transition: transform 0.2s;
+        }
+        .role-section.collapsed .section-header .chevron {
+            transform: rotate(-90deg);
+        }
+
+        .section-body {
+            padding: 16px 24px;
+            display: block;
+        }
+        .role-section.collapsed .section-body {
+            display: none;
+        }
+
+        /* Permissions Table */
+        .permissions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .permissions-table th {
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            color: #555;
+            padding: 8px 12px;
+            border-bottom: 1px solid #e0e0e0;
+            text-transform: uppercase;
+        }
+        .permissions-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            color: #111;
+        }
+        .permissions-table tr:last-child td {
+            border-bottom: none;
+        }
+        .permissions-table .col-access {
+            width: 40px;
+            text-align: center;
+        }
+        .permissions-table .col-action {
+            text-align: center;
+            width: 80px;
+        }
+        .permissions-table input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0d472b;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 24px;
+            padding-bottom: 24px;
+        }
+        .btn-primary {
+            background-color: #0d472b;
+            color: #fff;
+            border: 1px solid #0d472b;
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .btn-primary:hover {
+            background-color: #082d1b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Nav -->
+    <div class="top-nav">
+        <div class="nav-left">
+            <div class="back-btn">
+                <span>←</span> GO TO ACCOUNTING
+            </div>
+            <span class="nav-item">Accountant tools</span>
+        </div>
+        <div class="nav-right">
+            <span class="icon">🔍</span>
+            <span class="icon">🔔</span>
+            <span class="icon">👤</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-layout">
+        
+        <div class="page-header">
+            <div class="back-link">
+                <span>←</span> Back
+            </div>
+            <h1>Add a new client access role</h1>
+            <p>Add or edit a name for this role and select the permissions it should have</p>
+        </div>
+
+        <!-- Form Row -->
+        <div class="form-row">
+            <div class="form-group">
+                <label>Role name</label>
+                <input type="text" value="Junior Accountant">
+            </div>
+            <div class="form-group">
+                <label>Role description</label>
+                <input type="text" value="Bookkeeping, no money out">
+            </div>
+        </div>
+
+        <!-- Section: Sales -->
+        <div class="role-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Sales</h3>
+                    <p>Full access</p>
+                    <p style="font-size: 11px; margin-top: 4px;">Invoices, Estimates, Sales receipt, Receive payments, Credit memo, Refund receipt, Delayed credit, Delayed charge</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body" style="display: none;">
+                <!-- Content not shown in original screenshot -->
+            </div>
+        </div>
+
+        <!-- Section: Expenses (Expanded) -->
+        <div class="role-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Expenses</h3>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body">
+                <table class="permissions-table">
+                    <thead>
+                        <tr>
+                            <th class="col-access"></th>
+                            <th>ACCESS</th>
+                            <th class="col-action">VIEW</th>
+                            <th class="col-action">CREATE</th>
+                            <th class="col-action">EDIT</th>
+                            <th class="col-action">DELETE</th>
+                            <th class="col-action">PAY</th>
+                            <th class="col-action">APPROVE</th>
+                            <th class="col-action">SUBMIT</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row: All access -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td><strong>All access</strong></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+                        
+                        <!-- Row: Bills -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Bills</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Bill Payments -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Bill Payments</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Vendor credit -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Vendor credit</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Credit card credit -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Credit card credit</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Expenses -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Expenses</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Checks -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Checks</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Print checks -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox"></td>
+                            <td>Print checks: <span style="color:#555;">No access</span></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Purchase order -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Purchase order</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                        </tr>
+
+                        <!-- Row: Expense claims -->
+                        <tr>
+                            <td class="col-access"><input type="checkbox" checked></td>
+                            <td>Expense claims</td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"></td>
+                            <td class="col-action"><input type="checkbox" checked></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Section: Inventory -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Inventory</h3>
+                    <p>Full access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Section: Lists -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Lists</h3>
+                    <p>Full access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Section: Bookkeeping -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Bookkeeping</h3>
+                    <p>Full access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Section: Accounting -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Accounting</h3>
+                    <p>Full access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Section: Budgets -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Budgets</h3>
+                    <p>Full access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Section: Payroll -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Payroll</h3>
+                    <p>No access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Section: Reports -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Reports</h3>
+                    <p>Full access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Section: Account management -->
+        <div class="role-section collapsed">
+            <div class="section-header" onclick="toggleSection(this)">
+                <div class="section-header-left">
+                    <h3>Account management</h3>
+                    <p>Partial access</p>
+                </div>
+                <div class="chevron">▼</div>
+            </div>
+            <div class="section-body"></div>
+        </div>
+
+        <!-- Footer Button -->
+        <div class="footer-actions">
+            <button class="btn-primary">Save role</button>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.closest('.role-section');
+            section.classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>

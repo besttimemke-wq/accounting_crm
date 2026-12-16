@@ -310,7 +310,7 @@ export default function SalesReceiptForm() {
                 onClick={() => resetForm(false)}
                 title="Reset form"
                 aria-label="Reset form"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <RotateCcw className="h-4 w-4" />
               </button>
@@ -323,7 +323,7 @@ export default function SalesReceiptForm() {
               <button
                 type="button"
                 onClick={() => setFeedbackOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 whitespace-nowrap"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                 <span className="hidden sm:inline">Feedback</span>
@@ -333,7 +333,7 @@ export default function SalesReceiptForm() {
                 onClick={() => setCustomizeOpen(true)}
                 title="Customize fields"
                 aria-label="Customize fields"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <Settings className="h-3.5 w-3.5" />
               </button>
@@ -342,7 +342,7 @@ export default function SalesReceiptForm() {
                 onClick={() => setHelpOpen((h) => !h)}
                 title="Help"
                 aria-label="Help"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <HelpCircle className="h-3.5 w-3.5" />
               </button>
@@ -351,7 +351,7 @@ export default function SalesReceiptForm() {
                 onClick={() => router.push('/')}
                 title="Close and return to Dashboard"
                 aria-label="Close and return to Dashboard"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -397,7 +397,7 @@ export default function SalesReceiptForm() {
                     id="sr-customer"
                     value={customerId}
                     onChange={(e) => handleSelectCustomer(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   >
                     <option value="">Choose a customer</option>
                     {CUSTOMERS.map((c) => (
@@ -422,7 +422,7 @@ export default function SalesReceiptForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Email (Separate emails with a comma)"
-                    className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                   />
                   {showSendLaterField && (
                     <label className="inline-flex cursor-pointer items-center gap-2 pt-0.5 text-[12px] text-neutral-700">
@@ -430,7 +430,7 @@ export default function SalesReceiptForm() {
                         type="checkbox"
                         checked={sendLater}
                         onChange={(e) => setSendLater(e.target.checked)}
-                        className="h-3.5 w-3.5 rounded border-neutral-300 accent-neutral-900"
+                        className="h-3.5 w-3.5 rounded border-neutral-300 accent-blue-700"
                       />
                       <span>Send later</span>
                     </label>
@@ -450,7 +450,7 @@ export default function SalesReceiptForm() {
                     type="text"
                     value={receiptNo}
                     onChange={(e) => setReceiptNo(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
               </div>
@@ -482,13 +482,13 @@ export default function SalesReceiptForm() {
                 <div className="p-5 space-y-5">
                   {/* Radio Option Row */}
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-neutral-200 p-3 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-neutral-900 has-[:checked]:bg-neutral-50/40">
+                    <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-neutral-200 p-3 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-blue-700 has-[:checked]:bg-neutral-50/40">
                       <input
                         type="radio"
                         name="paymentType"
                         checked={paymentType === 'record'}
                         onChange={() => setPaymentType('record')}
-                        className="mt-0.5 h-4 w-4 accent-emerald-800 cursor-pointer"
+                        className="mt-0.5 h-4 w-4 accent-blue-700 cursor-pointer"
                       />
                       <div>
                         <div className="text-[13px] font-semibold text-neutral-900">
@@ -500,14 +500,14 @@ export default function SalesReceiptForm() {
                       </div>
                     </label>
 
-                    <div className="relative flex items-start gap-3 rounded-lg border border-neutral-200 p-3 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-neutral-900 has-[:checked]:bg-neutral-50/40">
+                    <div className="relative flex items-start gap-3 rounded-lg border border-neutral-200 p-3 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-blue-700 has-[:checked]:bg-neutral-50/40">
                       <input
                         type="radio"
                         id="chargePaymentRadio"
                         name="paymentType"
                         checked={paymentType === 'charge'}
                         onChange={() => setPaymentType('charge')}
-                        className="mt-0.5 h-4 w-4 accent-emerald-800 cursor-pointer"
+                        className="mt-0.5 h-4 w-4 accent-blue-700 cursor-pointer"
                       />
                       <div className="flex-1">
                         <div className="flex items-center gap-1.5">
@@ -521,7 +521,7 @@ export default function SalesReceiptForm() {
                             type="button"
                             onClick={() => setShowChargeHelp((v) => !v)}
                             aria-label="About charging payments"
-                            className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-neutral-300 text-[10px] text-neutral-500 hover:border-neutral-600 hover:text-neutral-900"
+                            className="inline-flex h-4 w-4 items-center justify-center rounded-none border border-neutral-300 text-[10px] text-neutral-500 hover:border-neutral-600 hover:text-neutral-900"
                           >
                             ?
                           </button>
@@ -565,7 +565,7 @@ export default function SalesReceiptForm() {
                           type="date"
                           value={receiptDate}
                           onChange={(e) => setReceiptDate(e.target.value)}
-                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                         />
                       </div>
 
@@ -583,7 +583,7 @@ export default function SalesReceiptForm() {
                             value={referenceNo}
                             onChange={(e) => setReferenceNo(e.target.value)}
                             placeholder="Optional check or ref #"
-                            className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                            className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                       )}
@@ -599,7 +599,7 @@ export default function SalesReceiptForm() {
                           id="sr-method"
                           value={paymentMethod}
                           onChange={(e) => setPaymentMethod(e.target.value)}
-                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                         >
                           <option value="">Select method</option>
                           <option value="Cash">Cash</option>
@@ -621,7 +621,7 @@ export default function SalesReceiptForm() {
                           id="sr-deposit"
                           value={depositTo}
                           onChange={(e) => setDepositTo(e.target.value)}
-                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                         >
                           <option value="Cash">Cash</option>
                           <option value="Operating Checking">Operating Checking</option>
@@ -640,7 +640,7 @@ export default function SalesReceiptForm() {
                           value={cardholderName}
                           onChange={(e) => setCardholderName(e.target.value)}
                           placeholder="Name on card or bank account"
-                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -653,7 +653,7 @@ export default function SalesReceiptForm() {
                           value={cardLast4}
                           onChange={(e) => setCardLast4(e.target.value)}
                           placeholder="e.g. 4242"
-                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -664,7 +664,7 @@ export default function SalesReceiptForm() {
                           type="date"
                           value={receiptDate}
                           onChange={(e) => setReceiptDate(e.target.value)}
-                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                         />
                       </div>
                       <div className="space-y-1.5">
@@ -674,7 +674,7 @@ export default function SalesReceiptForm() {
                         <select
                           value={depositTo}
                           onChange={(e) => setDepositTo(e.target.value)}
-                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                          className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                         >
                           <option value="Cash">Cash</option>
                           <option value="Operating Checking">Operating Checking</option>
@@ -703,7 +703,7 @@ export default function SalesReceiptForm() {
                     value={billingAddress}
                     onChange={(e) => setBillingAddress(e.target.value)}
                     placeholder="Street address, city, state, postal code"
-                    className="min-h-[120px] flex-1 w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                    className="min-h-[120px] flex-1 w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
               </div>
@@ -848,7 +848,7 @@ export default function SalesReceiptForm() {
               <button
                 type="button"
                 onClick={() => setLines((prev) => [...prev, createBlankLine(prev.length + 1)])}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50"
               >
                 <Plus className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Add lines</span>
@@ -856,7 +856,7 @@ export default function SalesReceiptForm() {
               <button
                 type="button"
                 onClick={() => setLines([createBlankLine(1)])}
-                className="inline-flex h-8 items-center rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
+                className="inline-flex h-8 items-center rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
               >
                 Clear all lines
               </button>
@@ -877,7 +877,7 @@ export default function SalesReceiptForm() {
                     value={receiptMessage}
                     onChange={(e) => setReceiptMessage(e.target.value)}
                     placeholder="Thank you for your business"
-                    className="h-20 w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                    className="h-20 w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
@@ -893,7 +893,7 @@ export default function SalesReceiptForm() {
                       id="sr-msg-statement"
                       value={statementMessage}
                       onChange={(e) => setStatementMessage(e.target.value)}
-                      className="h-20 w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                      className="h-20 w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 )}
@@ -999,16 +999,16 @@ export default function SalesReceiptForm() {
             <button
               type="button"
               onClick={() => handleSaveReceipt('stay')}
-              className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+              className="inline-flex h-9 items-center rounded-none border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap"
             >
               Record
             </button>
 
-            <div className="relative inline-flex rounded-lg bg-emerald-800 text-white shadow-xs">
+            <div className="relative inline-flex rounded-none bg-blue-700 text-white shadow-xs">
               <button
                 type="button"
                 onClick={() => handleSaveReceipt('close')}
-                className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-emerald-900 whitespace-nowrap"
+                className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-blue-800 whitespace-nowrap"
               >
                 Record and close
               </button>
@@ -1016,7 +1016,7 @@ export default function SalesReceiptForm() {
                 type="button"
                 onClick={() => setRecordMenuOpen((o) => !o)}
                 aria-label="More record options"
-                className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 px-2 transition-colors hover:bg-emerald-900"
+                className="inline-flex h-9 items-center rounded-none border-l border-blue-700 px-2 transition-colors hover:bg-blue-800"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -1037,7 +1037,7 @@ export default function SalesReceiptForm() {
                       className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12.5px] font-medium hover:bg-neutral-100"
                     >
                       <span>Record and close</span>
-                      <Check className="h-3.5 w-3.5 text-emerald-700" />
+                      <Check className="h-3.5 w-3.5 text-blue-700" />
                     </button>
                     <button
                       type="button"
@@ -1167,7 +1167,7 @@ export default function SalesReceiptForm() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print</span>
@@ -1214,7 +1214,7 @@ export default function SalesReceiptForm() {
                     type="checkbox"
                     checked={showSendLaterField}
                     onChange={(e) => setShowSendLaterField(e.target.checked)}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show &ldquo;Send later&rdquo; email option</span>
                 </label>
@@ -1223,7 +1223,7 @@ export default function SalesReceiptForm() {
                     type="checkbox"
                     checked={showRefField}
                     onChange={(e) => setShowRefField(e.target.checked)}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show Reference no. field</span>
                 </label>
@@ -1232,7 +1232,7 @@ export default function SalesReceiptForm() {
                     type="checkbox"
                     checked={showStatementMsg}
                     onChange={(e) => setShowStatementMsg(e.target.checked)}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show statement message field</span>
                 </label>
@@ -1241,7 +1241,7 @@ export default function SalesReceiptForm() {
                 <button
                   type="button"
                   onClick={() => setCustomizeOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Done
                 </button>
@@ -1293,7 +1293,7 @@ export default function SalesReceiptForm() {
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share suggestions for the Sales Receipt workflow..."
-                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -1305,7 +1305,7 @@ export default function SalesReceiptForm() {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Submit
                   </button>

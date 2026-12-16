@@ -493,7 +493,7 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => setFeedbackModalOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
                 >
                   <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                   <span>Give feedback</span>
@@ -501,7 +501,7 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => setHelpModalOpen(true)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
                   aria-label="Help"
                 >
                   <HelpCircle className="h-4 w-4" />
@@ -510,7 +510,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => setMoreMenuOpen((o) => !o)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
                   >
                     <span>More</span>
                     <ChevronDown className="h-3.5 w-3.5" />
@@ -569,7 +569,7 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => openNewProductDrawer('Inventory')}
-                  className="inline-flex h-9 items-center rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   New product/service
                 </button>
@@ -590,7 +590,7 @@ export default function ProductsServicesWorkflow({
                       setCurrentPage(1);
                     }}
                     placeholder="Search by name, SKU or category"
-                    className="h-9 w-64 rounded-md border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-none"
+                    className="h-9 w-64 rounded-md border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <select
@@ -602,7 +602,7 @@ export default function ProductsServicesWorkflow({
                     );
                     setCurrentPage(1);
                   }}
-                  className="h-9 rounded-md border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="h-9 rounded-md border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="All">All</option>
                   <option value="Service">Service</option>
@@ -616,7 +616,7 @@ export default function ProductsServicesWorkflow({
                     setStatusFilter(e.target.value as 'Active' | 'Inactive' | 'All');
                     setCurrentPage(1);
                   }}
-                  className="h-9 rounded-md border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="h-9 rounded-md border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
@@ -708,7 +708,7 @@ export default function ProductsServicesWorkflow({
                           <button
                             type="button"
                             onClick={() => setFiltersPopoverOpen(false)}
-                            className="h-8 rounded bg-emerald-800 px-3 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                            className="h-8 rounded-none bg-blue-700 px-3 text-[12.5px] font-medium text-white hover:bg-blue-800"
                           >
                             Apply
                           </button>
@@ -750,7 +750,7 @@ export default function ProductsServicesWorkflow({
                           }
                           setSelectedRowIds(next);
                         }}
-                        className="h-4 w-4 accent-emerald-800"
+                        className="h-4 w-4 accent-blue-700"
                       />
                     </th>
                     {visibleCols.name && <th className="px-4 py-3">Name</th>}
@@ -805,7 +805,7 @@ export default function ProductsServicesWorkflow({
                                     [item.id]: e.target.checked,
                                   }))
                                 }
-                                className="h-4 w-4 accent-emerald-800"
+                                className="h-4 w-4 accent-blue-700"
                               />
                             </td>
                             {visibleCols.name && (
@@ -1009,7 +1009,7 @@ export default function ProductsServicesWorkflow({
                   setCategoryDraft({ name: '', parentId: null });
                   setCategoryModalOpen(true);
                 }}
-                className="inline-flex h-9 items-center rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 New category
               </button>
@@ -1133,7 +1133,7 @@ export default function ProductsServicesWorkflow({
               <button
                 type="button"
                 onClick={() => setDetailMoreOpen((o) => !o)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 <span>More actions</span>
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -1184,7 +1184,7 @@ export default function ProductsServicesWorkflow({
           </div>
 
           <div className="border-b border-neutral-200">
-            <span className="inline-block border-b-2 border-emerald-800 pb-3 text-[13px] font-medium text-neutral-950">
+            <span className="inline-block border-b-2 border-blue-700 pb-3 text-[13px] font-medium text-neutral-950">
               Details
             </span>
           </div>
@@ -1290,12 +1290,9 @@ export default function ProductsServicesWorkflow({
           <div className="border-b border-neutral-200 bg-white px-6 py-5 sm:px-8">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <h1 className="text-[20px] font-normal text-neutral-950">
+                <h1 className="text-[20px] font-normal text-slate-900">
                   Inventory Quantity Adjustment #{adjRefNo}
                 </h1>
-                <span className="rounded bg-emerald-700 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
-                  BETA
-                </span>
               </div>
               <div className="flex items-center gap-2 text-neutral-500">
                 <button
@@ -1327,7 +1324,7 @@ export default function ProductsServicesWorkflow({
                     type="text"
                     value={adjDate}
                     onChange={(e) => setAdjDate(e.target.value)}
-                    className="h-9 w-full rounded border border-neutral-300 bg-white pl-3 pr-9 text-[13px] focus:border-emerald-700 focus:outline-none"
+                    className="h-9 w-full rounded border border-neutral-300 bg-white pl-3 pr-9 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                   <Calendar className="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-neutral-400" />
                 </div>
@@ -1340,7 +1337,7 @@ export default function ProductsServicesWorkflow({
                   type="text"
                   value={adjRefNo}
                   onChange={(e) => setAdjRefNo(e.target.value)}
-                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -1350,7 +1347,7 @@ export default function ProductsServicesWorkflow({
                 <select
                   value={adjStore}
                   onChange={(e) => setAdjStore(e.target.value)}
-                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 >
                   <option value="">Select...</option>
                   <option value="Main Store">Main Store</option>
@@ -1364,7 +1361,7 @@ export default function ProductsServicesWorkflow({
                 <select
                   value={adjReason}
                   onChange={(e) => setAdjReason(e.target.value)}
-                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 >
                   <option>Damaged Goods</option>
                   <option>Theft</option>
@@ -1379,7 +1376,7 @@ export default function ProductsServicesWorkflow({
                 <select
                   value={adjAccount}
                   onChange={(e) => setAdjAccount(e.target.value)}
-                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 >
                   <option>Inventory Shrinkage</option>
                   <option>Cost of Goods Sold</option>
@@ -1430,13 +1427,13 @@ export default function ProductsServicesWorkflow({
                               )
                             );
                           }}
-                          className="h-8 w-24 rounded border border-neutral-300 bg-white px-2.5 text-right text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                          className="h-8 w-24 rounded border border-neutral-300 bg-white px-2.5 text-right text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                         />
                       </td>
                       <td
                         className={`px-4 py-3 text-right font-medium tabular-nums ${
                           delta > 0
-                            ? 'text-emerald-700'
+                            ? 'text-blue-700'
                             : delta < 0
                               ? 'text-red-600'
                               : 'text-neutral-600'
@@ -1466,7 +1463,7 @@ export default function ProductsServicesWorkflow({
               <button
                 type="button"
                 onClick={() => setNewVariantModalOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add item row</span>
@@ -1486,14 +1483,14 @@ export default function ProductsServicesWorkflow({
               <button
                 type="button"
                 onClick={() => handleSaveAdjustment(false)}
-                className="h-9 rounded-md border border-emerald-800 bg-white px-5 text-[13px] font-medium text-emerald-800 hover:bg-emerald-50"
+                className="h-9 rounded-md border border-blue-700 bg-white px-5 text-[13px] font-medium text-blue-700 hover:bg-blue-50"
               >
                 Save
               </button>
               <button
                 type="button"
                 onClick={() => handleSaveAdjustment(true)}
-                className="h-9 rounded-md bg-emerald-800 px-5 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="h-9 rounded-none bg-blue-700 px-5 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 Save and close
               </button>
@@ -1523,7 +1520,7 @@ export default function ProductsServicesWorkflow({
               <button
                 type="button"
                 onClick={() => setNewOrderModalOpen(true)}
-                className="inline-flex h-9 items-center rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 New sales order
               </button>
@@ -1563,7 +1560,7 @@ export default function ProductsServicesWorkflow({
                           <span
                             className={`inline-flex h-5 w-5 items-center justify-center rounded text-[10px] font-bold ${
                               ord.channel === 'Shopify'
-                                ? 'bg-emerald-50 text-emerald-800'
+                                ? 'bg-blue-50 text-blue-700'
                                 : ord.channel === 'eBay'
                                   ? 'bg-blue-50 text-blue-700'
                                   : 'bg-neutral-100 text-neutral-700'
@@ -1581,7 +1578,7 @@ export default function ProductsServicesWorkflow({
                         <span
                           className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             ord.status === 'Finalized' || ord.status === 'Invoiced'
-                              ? 'bg-emerald-50 text-emerald-800'
+                              ? 'bg-blue-50 text-blue-700'
                               : ord.status === 'Void'
                                 ? 'bg-red-50 text-red-700'
                                 : 'bg-amber-50 text-amber-800'
@@ -1648,7 +1645,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => setActiveView('orders')}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
                     aria-label="Back to orders"
                   >
                     <ChevronLeft className="h-4 w-4" />
@@ -1662,7 +1659,7 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => handleCloneOrder(selectedOrder)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   <Copy className="h-3.5 w-3.5" />
                   <span>Clone sales order</span>
@@ -1670,14 +1667,14 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => setNewOrderModalOpen(true)}
-                  className="inline-flex h-9 items-center rounded-md bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   New sales order
                 </button>
                 <button
                   type="button"
                   onClick={() => setHelpModalOpen(true)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
                   aria-label="Help"
                 >
                   <HelpCircle className="h-4 w-4" />
@@ -1694,16 +1691,16 @@ export default function ProductsServicesWorkflow({
                   <h2 className="text-[21px] font-medium text-neutral-950">
                     {selectedOrder.customerName}
                   </h2>
-                  <span className="rounded bg-emerald-50 px-2 py-1 text-[11.5px] font-semibold text-emerald-800">
+                  <span className="rounded bg-blue-50 px-2 py-1 text-[11.5px] font-semibold text-blue-700">
                     {selectedOrder.status}
                   </span>
                   {selectedOrder.channelTag && (
-                    <span className="rounded bg-teal-50 px-2 py-1 text-[11.5px] font-semibold text-teal-800">
+                    <span className="rounded bg-blue-50 px-2 py-1 text-[11.5px] font-semibold text-blue-800">
                       {selectedOrder.channelTag}
                     </span>
                   )}
-                  <span className="inline-flex items-center gap-1.5 rounded border border-neutral-200 bg-white px-2 py-1 text-[11.5px] font-medium text-neutral-700">
-                    <span className="font-bold text-emerald-700">
+                  <span className="inline-flex items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2 py-1 text-[11.5px] font-medium text-neutral-700">
+                    <span className="font-bold text-blue-700">
                       {selectedOrder.channel[0]}
                     </span>
                     <span>{selectedOrder.channel}</span>
@@ -1718,7 +1715,7 @@ export default function ProductsServicesWorkflow({
                         `Order ${selectedOrder.orderNo} emailed to ${selectedOrder.email || selectedOrder.customerName}`
                       )
                     }
-                    className="inline-flex h-8 items-center gap-1.5 rounded border border-neutral-300 bg-white px-3 text-[12px] font-medium hover:bg-neutral-50"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12px] font-medium hover:bg-neutral-50"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     <span>Email</span>
@@ -1726,7 +1723,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => setOrderPrintModalOpen(true)}
-                    className="inline-flex h-8 items-center gap-1.5 rounded border border-neutral-300 bg-white px-3 text-[12px] font-medium hover:bg-neutral-50"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12px] font-medium hover:bg-neutral-50"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     <span>Print</span>
@@ -1740,7 +1737,7 @@ export default function ProductsServicesWorkflow({
                           selectedOrder.status === 'Draft' ? 'Finalized' : 'Finalized',
                       });
                     }}
-                    className="inline-flex h-8 items-center rounded border border-neutral-300 bg-white px-3 text-[12px] font-medium hover:bg-neutral-50"
+                    className="inline-flex h-8 items-center rounded-none border border-neutral-300 bg-white px-3 text-[12px] font-medium hover:bg-neutral-50"
                   >
                     Finalize
                   </button>
@@ -1749,7 +1746,7 @@ export default function ProductsServicesWorkflow({
                     onClick={() =>
                       saveSalesOrder({ ...selectedOrder, status: 'Void' })
                     }
-                    className="inline-flex h-8 items-center rounded border border-neutral-300 bg-white px-3 text-[12px] font-medium text-red-600 hover:bg-red-50"
+                    className="inline-flex h-8 items-center rounded-none border border-neutral-300 bg-white px-3 text-[12px] font-medium text-red-600 hover:bg-red-50"
                   >
                     Void
                   </button>
@@ -1878,7 +1875,7 @@ export default function ProductsServicesWorkflow({
             <div className="space-y-5 rounded-xl border border-neutral-200 bg-white p-6 lg:col-span-4">
               <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
                 <h3 className="text-[14px] font-semibold">Order {selectedOrder.orderNo}</h3>
-                <span className="text-[12px] font-semibold text-emerald-800">
+                <span className="text-[12px] font-semibold text-blue-700">
                   {selectedOrder.status}
                 </span>
               </div>
@@ -1898,7 +1895,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => router.push('/create-invoice')}
-                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded border border-neutral-300 bg-white text-[12.5px] font-medium hover:bg-neutral-50"
+                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-none border border-neutral-300 bg-white text-[12.5px] font-medium hover:bg-neutral-50"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Manual</span>
@@ -1906,7 +1903,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => handleInvoiceAllOrder(selectedOrder)}
-                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded bg-emerald-800 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-none bg-blue-700 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     <Play className="h-3 w-3" />
                     <span>Invoice all</span>
@@ -1930,7 +1927,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => router.push('/record-payment')}
-                    className="inline-flex h-8 items-center rounded border border-neutral-300 bg-white px-3 text-[12px] font-medium text-[#0056b3] hover:bg-neutral-50"
+                    className="inline-flex h-8 items-center rounded-none border border-neutral-300 bg-white px-3 text-[12px] font-medium text-[#0056b3] hover:bg-neutral-50"
                   >
                     Record payment
                   </button>
@@ -1940,7 +1937,7 @@ export default function ProductsServicesWorkflow({
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-[14px] font-semibold">Shipments</h3>
-                  <span className="text-[12px] font-medium text-emerald-800">
+                  <span className="text-[12px] font-medium text-blue-700">
                     {Math.max(
                       0,
                       selectedOrder.lines.reduce((s, l) => s + l.qty, 0) -
@@ -1955,7 +1952,7 @@ export default function ProductsServicesWorkflow({
                     <span>Create a partial shipment or pack all products in this order.</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
+                    <Check className="h-3.5 w-3.5 text-blue-700" />
                     <span>Fulfilling updates stock levels and delivery status.</span>
                   </div>
                 </div>
@@ -1963,7 +1960,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => handlePackAllOrder(selectedOrder)}
-                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded border border-neutral-300 bg-white text-[12.5px] font-medium hover:bg-neutral-50"
+                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-none border border-neutral-300 bg-white text-[12.5px] font-medium hover:bg-neutral-50"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Manual</span>
@@ -1971,7 +1968,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => handlePackAllOrder(selectedOrder)}
-                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded bg-emerald-800 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-none bg-blue-700 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     <Play className="h-3 w-3" />
                     <span>Pack All</span>
@@ -2063,7 +2060,7 @@ export default function ProductsServicesWorkflow({
                           type="checkbox"
                           checked={sortByName}
                           onChange={() => setSortByName((s) => !s)}
-                          className="h-4 w-4 accent-emerald-800"
+                          className="h-4 w-4 accent-blue-700"
                         />
                         <span>Sort by Name (A-Z)</span>
                       </label>
@@ -2099,7 +2096,7 @@ export default function ProductsServicesWorkflow({
                               setRowsPerPage(n);
                               setCurrentPage(1);
                             }}
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>Show {n} rows</span>
                         </label>
@@ -2147,7 +2144,7 @@ export default function ProductsServicesWorkflow({
                                 [col.key]: !prev[col.key],
                               }))
                             }
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>{col.label}</span>
                         </label>
@@ -2176,7 +2173,7 @@ export default function ProductsServicesWorkflow({
                           type="checkbox"
                           checked={inlineEditing}
                           onChange={() => setInlineEditing((v) => !v)}
-                          className="h-4 w-4 accent-emerald-800"
+                          className="h-4 w-4 accent-blue-700"
                         />
                         <span>Enable inline editing</span>
                       </label>
@@ -2185,7 +2182,7 @@ export default function ProductsServicesWorkflow({
                           type="checkbox"
                           checked={groupByCategory}
                           onChange={() => setGroupByCategory((v) => !v)}
-                          className="h-4 w-4 accent-emerald-800"
+                          className="h-4 w-4 accent-blue-700"
                         />
                         <span>Group by category</span>
                       </label>
@@ -2270,7 +2267,7 @@ export default function ProductsServicesWorkflow({
                             onChange={(e) =>
                               setProductDraft((p) => ({ ...p, name: e.target.value }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                         <div>
@@ -2288,7 +2285,7 @@ export default function ProductsServicesWorkflow({
                                   | 'Non-inventory',
                               }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           >
                             <option value="Inventory">Inventory item</option>
                             <option value="Service">Service</option>
@@ -2305,7 +2302,7 @@ export default function ProductsServicesWorkflow({
                             onChange={(e) =>
                               setProductDraft((p) => ({ ...p, sku: e.target.value }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                         <div>
@@ -2317,7 +2314,7 @@ export default function ProductsServicesWorkflow({
                             onChange={(e) =>
                               setProductDraft((p) => ({ ...p, category: e.target.value }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           >
                             <option value="Athletic Clothing">Athletic Clothing</option>
                             {orderedCategories.map(({ cat }) => (
@@ -2385,7 +2382,7 @@ export default function ProductsServicesWorkflow({
                               salesDescription: e.target.value,
                             }))
                           }
-                          className="w-full rounded border border-neutral-300 bg-white p-2.5 text-[13px] focus:border-emerald-700 focus:outline-none"
+                          className="w-full rounded border border-neutral-300 bg-white p-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-3">
@@ -2399,7 +2396,7 @@ export default function ProductsServicesWorkflow({
                             onChange={(e) =>
                               setProductDraft((p) => ({ ...p, price: e.target.value }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                         <div>
@@ -2414,7 +2411,7 @@ export default function ProductsServicesWorkflow({
                                 incomeAccount: e.target.value,
                               }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           >
                             <option>Services</option>
                             <option>Sales of Product Income</option>
@@ -2456,7 +2453,7 @@ export default function ProductsServicesWorkflow({
                               purchaseFromVendor: e.target.checked,
                             }))
                           }
-                          className="h-4 w-4 accent-emerald-800"
+                          className="h-4 w-4 accent-blue-700"
                         />
                         <span>I purchase this product/service from a vendor.</span>
                       </label>
@@ -2637,7 +2634,7 @@ export default function ProductsServicesWorkflow({
                   <button
                     type="button"
                     onClick={() => handleSaveProduct('close')}
-                    className="h-9 rounded-md bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save and close
                   </button>
@@ -2739,7 +2736,7 @@ export default function ProductsServicesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save
                   </button>
@@ -2867,7 +2864,7 @@ export default function ProductsServicesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Add row
                   </button>
@@ -3008,7 +3005,7 @@ export default function ProductsServicesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Create order
                   </button>
@@ -3040,7 +3037,7 @@ export default function ProductsServicesWorkflow({
             >
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-emerald-700" />
+                  <FileText className="h-4 w-4 text-blue-700" />
                   <h3 className="text-[16px] font-semibold">
                     Product &amp; Service Valuation Report
                   </h3>
@@ -3079,7 +3076,7 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => setReportModalOpen(false)}
-                  className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Close
                 </button>
@@ -3130,7 +3127,7 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => setAuditModalOpen(false)}
-                  className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Done
                 </button>
@@ -3200,7 +3197,7 @@ export default function ProductsServicesWorkflow({
                     setOrderPrintModalOpen(false);
                     showToast(`Sent ${selectedOrder.orderNo} to print queue`);
                   }}
-                  className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Print now
                 </button>
@@ -3253,7 +3250,7 @@ export default function ProductsServicesWorkflow({
                 <button
                   type="button"
                   onClick={() => setHelpModalOpen(false)}
-                  className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Got it
                 </button>
@@ -3316,7 +3313,7 @@ export default function ProductsServicesWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Submit
                   </button>

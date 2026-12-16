@@ -282,7 +282,7 @@ export default function VendorsHub({
               <button
                 type="button"
                 onClick={() => setPayDropdownOpen((o) => !o)}
-                className="inline-flex h-9 items-center gap-2 rounded border border-neutral-300 bg-white px-4 text-[13px] font-semibold text-neutral-900 transition-colors hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-2 rounded-none border border-neutral-300 bg-white px-4 text-[13px] font-semibold text-neutral-900 transition-colors hover:bg-neutral-50"
               >
                 <span>Pay vendors</span>
                 <ChevronDown className="h-3.5 w-3.5 text-neutral-600" />
@@ -331,11 +331,11 @@ export default function VendorsHub({
             </div>
 
             {/* New vendor split button */}
-            <div className="relative inline-flex rounded bg-emerald-700 text-white shadow-2xs">
+            <div className="relative inline-flex rounded-none bg-blue-700 text-white shadow-2xs">
               <button
                 type="button"
                 onClick={() => openDrawer(null, 'contact')}
-                className="h-9 rounded-l px-4 text-[13px] font-semibold transition-colors hover:bg-emerald-800"
+                className="h-9 rounded-l px-4 text-[13px] font-semibold transition-colors hover:bg-blue-700"
               >
                 New vendor
               </button>
@@ -343,7 +343,7 @@ export default function VendorsHub({
                 type="button"
                 onClick={() => setNewDropdownOpen((o) => !o)}
                 aria-label="More new vendor options"
-                className="flex h-9 items-center justify-center rounded-r border-l border-emerald-600 px-2.5 transition-colors hover:bg-emerald-800"
+                className="flex h-9 items-center justify-center rounded-r border-l border-blue-600 px-2.5 transition-colors hover:bg-blue-700"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -415,7 +415,7 @@ export default function VendorsHub({
           >
             <div className="flex w-full items-center justify-between text-[12px] font-medium text-neutral-600">
               <span>{summaryTotals.paidCount} PAID LAST 30 DAYS</span>
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-700" />
+              <span className="h-2.5 w-2.5 rounded-full bg-blue-700" />
             </div>
             <div className="text-[22px] font-semibold text-neutral-950 tabular-nums">
               {formatMoney(summaryTotals.paidTotal)}
@@ -426,7 +426,7 @@ export default function VendorsHub({
         {/* Active filter pill row if filtered */}
         {summaryFilter !== 'all' && (
           <div className="flex items-center gap-2 text-[12.5px]">
-            <span className="inline-flex items-center gap-1.5 rounded border border-neutral-300 bg-white px-2.5 py-1 font-medium text-neutral-800">
+            <span className="inline-flex items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-2.5 py-1 font-medium text-neutral-800">
               <Filter className="h-3 w-3 text-neutral-500" />
               <span>
                 Filter: {summaryFilter === 'overdue' ? 'Overdue' : 'Open Bills'}
@@ -454,7 +454,7 @@ export default function VendorsHub({
                 setCurrentPage(1);
               }}
               placeholder="Search vendors..."
-              className="h-9 w-full rounded border border-neutral-300 bg-white pl-9 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-none"
+              className="h-9 w-full rounded border border-neutral-300 bg-white pl-9 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -464,7 +464,7 @@ export default function VendorsHub({
               onClick={() => window.print()}
               title="Print"
               aria-label="Print vendor list"
-              className="inline-flex h-8 w-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
             >
               <Printer className="h-4 w-4" />
             </button>
@@ -473,7 +473,7 @@ export default function VendorsHub({
               onClick={handleExportCsv}
               title="Export to CSV"
               aria-label="Export vendors to CSV"
-              className="inline-flex h-8 w-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
             >
               <Download className="h-4 w-4" />
             </button>
@@ -482,7 +482,7 @@ export default function VendorsHub({
               onClick={() => setCustomizeOpen((o) => !o)}
               title="Settings"
               aria-label="Customize columns"
-              className="inline-flex h-8 w-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
             >
               <Settings className="h-4 w-4" />
             </button>
@@ -515,7 +515,7 @@ export default function VendorsHub({
                               [col.key]: e.target.checked,
                             }))
                           }
-                          className="h-3.5 w-3.5 accent-emerald-700"
+                          className="h-3.5 w-3.5 accent-blue-700"
                         />
                         <span>{col.label}</span>
                       </label>
@@ -529,7 +529,7 @@ export default function VendorsHub({
                         type="checkbox"
                         checked={includeInactive}
                         onChange={(e) => setIncludeInactive(e.target.checked)}
-                        className="h-3.5 w-3.5 accent-emerald-700"
+                        className="h-3.5 w-3.5 accent-blue-700"
                       />
                       <span>Include inactive</span>
                     </label>
@@ -572,7 +572,7 @@ export default function VendorsHub({
                       setSelectedIds(next);
                     }}
                     aria-label="Select all vendors"
-                    className="h-3.5 w-3.5 accent-emerald-700"
+                    className="h-3.5 w-3.5 accent-blue-700"
                   />
                 </th>
                 <th
@@ -624,7 +624,7 @@ export default function VendorsHub({
                             }))
                           }
                           aria-label={`Select ${v.displayName}`}
-                          className="h-3.5 w-3.5 accent-emerald-700"
+                          className="h-3.5 w-3.5 accent-blue-700"
                         />
                       </td>
                       <td className="px-4 py-3">
@@ -658,7 +658,7 @@ export default function VendorsHub({
                             <button
                               type="button"
                               onClick={() => openDrawer(v, 'ach')}
-                              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-emerald-700 hover:underline"
+                              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-blue-700 hover:underline"
                             >
                               <Landmark className="h-3.5 w-3.5" />
                               <span>{maskedAcct}</span>
@@ -779,7 +779,7 @@ export default function VendorsHub({
               type="button"
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="inline-flex h-7 items-center gap-1 rounded border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
+              className="inline-flex h-7 items-center gap-1 rounded-none border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
@@ -791,7 +791,7 @@ export default function VendorsHub({
               type="button"
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex h-7 items-center gap-1 rounded border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
+              className="inline-flex h-7 items-center gap-1 rounded-none border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -849,9 +849,9 @@ export default function VendorsHub({
               <button
                 type="button"
                 onClick={() => importInputRef.current?.click()}
-                className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-8 text-center hover:border-emerald-700"
+                className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-8 text-center hover:border-blue-700"
               >
-                <span className="text-[13px] font-semibold text-emerald-700">
+                <span className="text-[13px] font-semibold text-blue-700">
                   Select CSV file
                 </span>
                 <span className="mt-1 text-[11.5px] text-neutral-500">
@@ -909,7 +909,7 @@ export default function VendorsHub({
                     setPrep1099Open(false);
                     window.print();
                   }}
-                  className="rounded bg-emerald-700 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-emerald-800"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-700"
                 >
                   Print 1099 Summary
                 </button>

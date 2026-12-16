@@ -3,7 +3,6 @@ export interface StandardReportDef {
   title: string;
   section: 'core' | 'payroll';
   hasDocIcon?: boolean;
-  isNew?: boolean;
   highlighted?: boolean;
   subText?: string;
   description: string;
@@ -142,7 +141,6 @@ export const PAYROLL_STANDARD_REPORTS: StandardReportDef[] = [
     id: 'payroll-tax-transactions',
     title: 'Payroll Tax Transactions',
     section: 'payroll',
-    isNew: true,
     description: 'Detailed tax accrual and remittance postings by period.',
   },
   {
@@ -227,7 +225,6 @@ export const PAYROLL_STANDARD_REPORTS: StandardReportDef[] = [
     id: 'performance-review-report',
     title: 'Performance Review Report',
     section: 'payroll',
-    isNew: true,
     description: 'Employee review cycle ratings, dates, and reviewer notes.',
   },
   {
@@ -252,7 +249,6 @@ export const PAYROLL_STANDARD_REPORTS: StandardReportDef[] = [
     id: 'certified-payroll-report',
     title: 'Certified Payroll Report',
     section: 'payroll',
-    isNew: true,
     description: 'Prevailing-wage payroll compliance breakdown by employee.',
   },
   {
@@ -265,7 +261,6 @@ export const PAYROLL_STANDARD_REPORTS: StandardReportDef[] = [
     id: 'consolidated-payroll-reports',
     title: 'Consolidated Payroll Reports',
     section: 'payroll',
-    isNew: true,
     highlighted: true,
     subText: 'Get a consolidated report across payroll runs',
     description: 'Consolidated multi-run payroll totals, taxes, and contractor spend.',

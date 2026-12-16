@@ -275,7 +275,7 @@ export default function RecordPaymentForm({
                               {p.paymentDate} · {p.paymentMethod}
                             </div>
                           </div>
-                          <span className="ml-2 font-semibold text-emerald-700 tabular-nums shrink-0">
+                          <span className="ml-2 font-semibold text-blue-700 tabular-nums shrink-0">
                             {formatMoney(p.amount)}
                           </span>
                         </div>
@@ -357,7 +357,7 @@ export default function RecordPaymentForm({
                   id="payment-customer-select"
                   value={customerId}
                   onChange={(e) => handleCustomerChange(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="">Choose a customer</option>
                   {activeCustomers.map((c) => (
@@ -372,7 +372,7 @@ export default function RecordPaymentForm({
               <button
                 type="button"
                 onClick={() => setFindInvoiceOpen(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-4 text-[12.5px] font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50 whitespace-nowrap shrink-0"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-4 text-[12.5px] font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50 whitespace-nowrap shrink-0"
               >
                 <Search className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Find by invoice no.</span>
@@ -427,13 +427,13 @@ export default function RecordPaymentForm({
             <div className="flex-1 space-y-5 p-5">
               {/* Radio Options */}
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-neutral-200 p-3.5 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-neutral-900 has-[:checked]:bg-neutral-50/50">
+                <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-neutral-200 p-3.5 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-blue-700 has-[:checked]:bg-neutral-50/50">
                   <input
                     type="radio"
                     name="receivePaymentType"
                     checked={paymentType === 'record'}
                     onChange={() => setPaymentType('record')}
-                    className="mt-0.5 h-4 w-4 cursor-pointer accent-emerald-800"
+                    className="mt-0.5 h-4 w-4 cursor-pointer accent-blue-700"
                   />
                   <div>
                     <div className="text-[13.5px] font-medium text-neutral-950">
@@ -445,14 +445,14 @@ export default function RecordPaymentForm({
                   </div>
                 </label>
 
-                <div className="relative flex items-start gap-3 rounded-lg border border-neutral-200 p-3.5 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-neutral-900 has-[:checked]:bg-neutral-50/50">
+                <div className="relative flex items-start gap-3 rounded-lg border border-neutral-200 p-3.5 transition-colors hover:bg-neutral-50/70 has-[:checked]:border-blue-700 has-[:checked]:bg-neutral-50/50">
                   <input
                     type="radio"
                     id="chargeNewPaymentRadio"
                     name="receivePaymentType"
                     checked={paymentType === 'charge'}
                     onChange={() => setPaymentType('charge')}
-                    className="mt-0.5 h-4 w-4 cursor-pointer accent-emerald-800"
+                    className="mt-0.5 h-4 w-4 cursor-pointer accent-blue-700"
                   />
                   <div className="flex-1">
                     <div className="flex items-center gap-1.5">
@@ -509,7 +509,7 @@ export default function RecordPaymentForm({
                     type="date"
                     value={paymentDate}
                     onChange={(e) => setPaymentDate(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
@@ -526,7 +526,7 @@ export default function RecordPaymentForm({
                     value={referenceNo}
                     onChange={(e) => setReferenceNo(e.target.value)}
                     placeholder="Optional check or ref #"
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
@@ -542,7 +542,7 @@ export default function RecordPaymentForm({
                       id="payment-method-select"
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="">Select method</option>
                       {PAYMENT_METHODS.map((m) => (
@@ -566,7 +566,7 @@ export default function RecordPaymentForm({
                       onChange={(e) =>
                         setChargeChannel(e.target.value === 'ach' ? 'ach' : 'card')
                       }
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="card">Credit / Debit Card</option>
                       <option value="ach">ACH Bank Transfer</option>
@@ -585,7 +585,7 @@ export default function RecordPaymentForm({
                     id="deposit-to-select"
                     value={depositTo}
                     onChange={(e) => setDepositTo(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   >
                     {DEPOSIT_ACCOUNTS.map((acct) => (
                       <option key={acct} value={acct}>
@@ -606,7 +606,7 @@ export default function RecordPaymentForm({
                         value={cardholderName}
                         onChange={(e) => setCardholderName(e.target.value)}
                         placeholder={selectedCustomer?.displayName || 'Full name'}
-                        className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -621,7 +621,7 @@ export default function RecordPaymentForm({
                           setAccountLast4(e.target.value.replace(/\D/g, '').slice(0, 4))
                         }
                         placeholder="4242"
-                        className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </>
@@ -661,7 +661,7 @@ export default function RecordPaymentForm({
                       onBlur={() => {
                         setAmountInput(parsedAmount.toFixed(2));
                       }}
-                      className="h-10 w-full rounded-lg border border-neutral-300 bg-white pl-7 pr-3 text-[14px] font-medium text-neutral-950 tabular-nums focus:border-neutral-900 focus:outline-none"
+                      className="h-10 w-full rounded-lg border border-neutral-300 bg-white pl-7 pr-3 text-[14px] font-medium text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -692,7 +692,7 @@ export default function RecordPaymentForm({
                 </div>
                 <div className="flex items-center justify-between text-neutral-600">
                   <span>Payment applying</span>
-                  <span className="tabular-nums font-medium text-emerald-700">
+                  <span className="tabular-nums font-medium text-blue-700">
                     {formatMoney(parsedAmount)}
                   </span>
                 </div>
@@ -720,7 +720,7 @@ export default function RecordPaymentForm({
                 value={memo}
                 onChange={(e) => setMemo(e.target.value)}
                 placeholder="Note"
-                className="h-24 w-full resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                className="h-24 w-full resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -870,7 +870,7 @@ export default function RecordPaymentForm({
             <button
               type="button"
               onClick={() => handleSavePayment('close')}
-              className="h-9 rounded-l-lg bg-emerald-800 px-4 text-[13px] font-medium text-white transition-colors hover:bg-emerald-900 whitespace-nowrap"
+              className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white transition-colors hover:bg-blue-800 whitespace-nowrap"
             >
               Record and close
             </button>
@@ -878,7 +878,7 @@ export default function RecordPaymentForm({
               type="button"
               onClick={() => setSaveMenuOpen((o) => !o)}
               aria-label="More record options"
-              className="flex h-9 w-8 items-center justify-center rounded-r-lg border-l border-emerald-700 bg-emerald-800 text-white transition-colors hover:bg-emerald-900"
+              className="flex h-9 w-8 items-center justify-center rounded-none border-l border-blue-700 bg-blue-700 text-white transition-colors hover:bg-blue-800"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -899,7 +899,7 @@ export default function RecordPaymentForm({
                     className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-100"
                   >
                     <span>Record and close</span>
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
+                    <Check className="h-3.5 w-3.5 text-blue-700" />
                   </button>
                   <button
                     type="button"
@@ -956,7 +956,7 @@ export default function RecordPaymentForm({
                     value={invoiceSearchQuery}
                     onChange={(e) => setInvoiceSearchQuery(e.target.value)}
                     placeholder="Enter invoice no. or customer name..."
-                    className="h-9 w-full rounded-lg border border-neutral-200 pl-8 pr-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 pl-8 pr-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div className="max-h-60 divide-y divide-neutral-100 overflow-y-auto rounded-lg border border-neutral-200">
@@ -1082,7 +1082,7 @@ export default function RecordPaymentForm({
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print</span>
@@ -1134,7 +1134,7 @@ export default function RecordPaymentForm({
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share suggestions for Receive Payment..."
-                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -1146,7 +1146,7 @@ export default function RecordPaymentForm({
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Submit
                   </button>
@@ -1196,7 +1196,7 @@ export default function RecordPaymentForm({
                 <button
                   type="button"
                   onClick={() => setHelpOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Got it
                 </button>
@@ -1224,7 +1224,7 @@ export default function RecordPaymentForm({
               className="relative z-10 w-full max-w-sm rounded-xl border border-neutral-200 bg-white p-5 shadow-xl space-y-3"
             >
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                <ShieldCheck className="h-4 w-4 text-blue-700" />
                 <h3 className="text-[15px] font-semibold text-neutral-950">Privacy &amp; Security</h3>
               </div>
               <p className="text-[12.5px] leading-relaxed text-neutral-600">
@@ -1235,7 +1235,7 @@ export default function RecordPaymentForm({
                 <button
                   type="button"
                   onClick={() => setPrivacyOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Close
                 </button>

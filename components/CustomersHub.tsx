@@ -264,12 +264,9 @@ export default function CustomersHub({
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-950">
+              <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
                 Customers
               </h1>
-              <span className="rounded bg-teal-700 px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-white uppercase">
-                Beta
-              </span>
               <button
                 type="button"
                 onClick={() =>
@@ -284,11 +281,11 @@ export default function CustomersHub({
             </div>
           </div>
 
-          <div className="relative inline-flex rounded-lg bg-emerald-800 text-white shadow-xs shrink-0 self-start sm:self-auto">
+          <div className="relative inline-flex rounded-none bg-blue-700 text-white shadow-xs shrink-0 self-start sm:self-auto">
             <button
               type="button"
               onClick={openNewCustomer}
-              className="inline-flex h-9 items-center gap-1.5 rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-emerald-900 whitespace-nowrap"
+              className="inline-flex h-9 items-center gap-1.5 rounded-none px-4 text-[13px] font-medium transition-colors hover:bg-blue-800 whitespace-nowrap"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>New customer</span>
@@ -297,7 +294,7 @@ export default function CustomersHub({
               type="button"
               onClick={() => setNewCustomerMenuOpen((o) => !o)}
               aria-label="More customer creation options"
-              className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 px-2 transition-colors hover:bg-emerald-900"
+              className="inline-flex h-9 items-center rounded-none border-l border-blue-700 px-2 transition-colors hover:bg-blue-800"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -352,7 +349,7 @@ export default function CustomersHub({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Name, email, phone..."
-                className="h-9 w-full rounded-lg border border-neutral-200 bg-white pl-8 pr-7 text-[13px] focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 bg-white pl-8 pr-7 text-[13px] focus:border-blue-700 focus:outline-none"
               />
               {searchQuery && (
                 <button
@@ -376,7 +373,7 @@ export default function CustomersHub({
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'Active' | 'Inactive' | 'All')
               }
-              className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[13px] focus:border-neutral-900 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
             >
               <option value="Active">Active</option>
               <option value="Inactive">Inactive</option>
@@ -393,7 +390,7 @@ export default function CustomersHub({
               value={companyFilter}
               onChange={(e) => setCompanyFilter(e.target.value)}
               placeholder="Type..."
-              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -406,7 +403,7 @@ export default function CustomersHub({
               value={billingCityFilter}
               onChange={(e) => setBillingCityFilter(e.target.value)}
               placeholder="Type..."
-              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -416,7 +413,7 @@ export default function CustomersHub({
               onClick={() => setFilterOpen((o) => !o)}
               className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[12.5px] font-medium transition-colors ${
                 filterOpen || billingStateFilter || billingZipFilter || shippingStateFilter
-                  ? 'border-neutral-900 bg-neutral-100 text-neutral-950'
+                  ? 'border-blue-700 bg-neutral-100 text-neutral-950'
                   : 'border-transparent text-neutral-700 hover:bg-neutral-100'
               }`}
             >
@@ -465,7 +462,7 @@ export default function CustomersHub({
                       value={billingStateFilter}
                       onChange={(e) => setBillingStateFilter(e.target.value)}
                       placeholder="Type..."
-                      className="h-8 w-full rounded-lg border border-neutral-200 px-2.5 focus:border-neutral-900 focus:outline-none"
+                      className="h-8 w-full rounded-lg border border-neutral-200 px-2.5 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -475,7 +472,7 @@ export default function CustomersHub({
                       value={billingZipFilter}
                       onChange={(e) => setBillingZipFilter(e.target.value)}
                       placeholder="Type..."
-                      className="h-8 w-full rounded-lg border border-neutral-200 px-2.5 focus:border-neutral-900 focus:outline-none"
+                      className="h-8 w-full rounded-lg border border-neutral-200 px-2.5 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -485,7 +482,7 @@ export default function CustomersHub({
                       value={shippingStateFilter}
                       onChange={(e) => setShippingStateFilter(e.target.value)}
                       placeholder="Type..."
-                      className="h-8 w-full rounded-lg border border-neutral-200 px-2.5 focus:border-neutral-900 focus:outline-none"
+                      className="h-8 w-full rounded-lg border border-neutral-200 px-2.5 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -493,7 +490,7 @@ export default function CustomersHub({
                   <button
                     type="button"
                     onClick={() => setFilterOpen(false)}
-                    className="w-full rounded-lg bg-emerald-800 py-2 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="w-full rounded-none bg-blue-700 py-2 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     Apply
                   </button>
@@ -504,7 +501,7 @@ export default function CustomersHub({
                       setBillingZipFilter('');
                       setShippingStateFilter('');
                     }}
-                    className="w-full rounded-lg border border-emerald-800 bg-white py-2 text-[12.5px] font-medium text-emerald-800 hover:bg-neutral-50"
+                    className="w-full rounded-lg border border-blue-700 bg-white py-2 text-[12.5px] font-medium text-blue-700 hover:bg-neutral-50"
                   >
                     Clear All
                   </button>
@@ -531,7 +528,7 @@ export default function CustomersHub({
                         setSelectedIds([]);
                       }
                     }}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                 </th>
                 {activeColumns.map((col) => (
@@ -589,7 +586,7 @@ export default function CustomersHub({
                           }
                         }}
                         aria-label={`Select ${customer.displayName}`}
-                        className="h-4 w-4 rounded accent-neutral-900"
+                        className="h-4 w-4 rounded accent-blue-700"
                       />
                     </td>
                     {activeColumns.map((col) => (
@@ -742,7 +739,7 @@ export default function CustomersHub({
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 aria-label="Previous page"
-                className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 hover:bg-neutral-50 disabled:opacity-40"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 hover:bg-neutral-50 disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -754,7 +751,7 @@ export default function CustomersHub({
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                 aria-label="Next page"
-                className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 hover:bg-neutral-50 disabled:opacity-40"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 hover:bg-neutral-50 disabled:opacity-40"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -880,7 +877,7 @@ export default function CustomersHub({
                       type="checkbox"
                       checked={alternateRows}
                       onChange={(e) => setAlternateRows(e.target.checked)}
-                      className="h-4 w-4 rounded accent-neutral-900"
+                      className="h-4 w-4 rounded accent-blue-700"
                     />
                     <span>Alternate row color</span>
                   </label>
@@ -909,7 +906,7 @@ export default function CustomersHub({
                                 [col.id]: !prev[col.id],
                               }))
                             }
-                            className="h-4 w-4 rounded accent-neutral-900"
+                            className="h-4 w-4 rounded accent-blue-700"
                           />
                           <span>{col.label}</span>
                         </label>
@@ -946,7 +943,7 @@ export default function CustomersHub({
                     setCustomizeOpen(false);
                     showToast('Customer table layout updated');
                   }}
-                  className="rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Done
                 </button>
@@ -985,7 +982,7 @@ export default function CustomersHub({
             >
               <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                  <ShieldCheck className="h-4 w-4 text-blue-700" />
                   <h3 className="text-[15px] font-semibold text-neutral-950">
                     Customer Data Privacy
                   </h3>
@@ -1006,7 +1003,7 @@ export default function CustomersHub({
                 <button
                   type="button"
                   onClick={() => setPrivacyOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Close
                 </button>

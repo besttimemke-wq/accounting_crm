@@ -233,7 +233,7 @@ function CustomerDrawerBody({
                 aria-label={item.label}
                 className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors ${
                   active
-                    ? 'border-neutral-900 bg-neutral-900 text-white'
+                    ? 'border-blue-700 bg-blue-700 text-white'
                     : 'border-transparent text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900'
                 }`}
               >
@@ -245,7 +245,7 @@ function CustomerDrawerBody({
             type="button"
             onClick={onClose}
             aria-label="Close customer drawer"
-            className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950"
+            className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-none text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950"
           >
             <X className="h-4 w-4" />
           </button>
@@ -290,7 +290,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-3">
@@ -307,7 +307,7 @@ function CustomerDrawerBody({
                       setDisplayName([v, lastName].filter(Boolean).join(' '));
                     }
                   }}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -318,7 +318,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={middleName}
                   onChange={(e) => setMiddleName(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-3">
@@ -335,7 +335,7 @@ function CustomerDrawerBody({
                       setDisplayName([firstName, v].filter(Boolean).join(' '));
                     }
                   }}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div className="sm:col-span-2">
@@ -346,7 +346,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={suffix}
                   onChange={(e) => setSuffix(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -360,7 +360,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -378,7 +378,7 @@ function CustomerDrawerBody({
                   className={`h-9 w-full rounded-lg border px-3 text-[13px] focus:outline-none ${
                     validationError
                       ? 'border-red-400 focus:border-red-600'
-                      : 'border-neutral-200 focus:border-neutral-900'
+                      : 'border-neutral-200 focus:border-blue-700'
                   }`}
                 />
               </div>
@@ -393,7 +393,7 @@ function CustomerDrawerBody({
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -404,7 +404,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -416,7 +416,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={cc}
                   onChange={(e) => setCc(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -425,7 +425,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={bcc}
                   onChange={(e) => setBcc(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -439,7 +439,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={mobile}
                   onChange={(e) => setMobile(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -448,7 +448,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={fax}
                   onChange={(e) => setFax(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -462,7 +462,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={other}
                   onChange={(e) => setOther(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -473,7 +473,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={website}
                   onChange={(e) => setWebsite(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -486,7 +486,7 @@ function CustomerDrawerBody({
                 type="text"
                 value={printOnCheckName}
                 onChange={(e) => setPrintOnCheckName(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -495,7 +495,7 @@ function CustomerDrawerBody({
                 type="checkbox"
                 checked={isSubCustomer}
                 onChange={(e) => setIsSubCustomer(e.target.checked)}
-                className="h-4 w-4 rounded accent-neutral-900"
+                className="h-4 w-4 rounded accent-blue-700"
               />
               <span>Is a sub-customer</span>
             </label>
@@ -519,7 +519,7 @@ function CustomerDrawerBody({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter customer email address"
-                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -528,7 +528,7 @@ function CustomerDrawerBody({
                 type="checkbox"
                 checked={marketingOptIn}
                 onChange={(e) => setMarketingOptIn(e.target.checked)}
-                className="h-4 w-4 rounded accent-neutral-900"
+                className="h-4 w-4 rounded accent-blue-700"
               />
               <span>Customer has opted in to receive email marketing communications</span>
             </label>
@@ -567,7 +567,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={billingStreet1}
                   onChange={(e) => setBillingStreet1(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -578,7 +578,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={billingStreet2}
                   onChange={(e) => setBillingStreet2(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -589,7 +589,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={billingCity}
                   onChange={(e) => setBillingCity(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -600,7 +600,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={billingState}
                   onChange={(e) => setBillingState(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -611,7 +611,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={billingZip}
                   onChange={(e) => setBillingZip(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <div>
@@ -622,7 +622,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={billingCountry}
                   onChange={(e) => setBillingCountry(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -660,7 +660,7 @@ function CustomerDrawerBody({
                 type="checkbox"
                 checked={shippingSameAsBilling}
                 onChange={(e) => setShippingSameAsBilling(e.target.checked)}
-                className="h-4 w-4 rounded accent-neutral-900"
+                className="h-4 w-4 rounded accent-blue-700"
               />
               <span>Add your billing address as one of the shipping addresses</span>
             </label>
@@ -675,7 +675,7 @@ function CustomerDrawerBody({
                     type="text"
                     value={shippingStreet1}
                     onChange={(e) => setShippingStreet1(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -686,7 +686,7 @@ function CustomerDrawerBody({
                     type="text"
                     value={shippingCity}
                     onChange={(e) => setShippingCity(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -697,7 +697,7 @@ function CustomerDrawerBody({
                     type="text"
                     value={shippingState}
                     onChange={(e) => setShippingState(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -708,7 +708,7 @@ function CustomerDrawerBody({
                     type="text"
                     value={shippingZip}
                     onChange={(e) => setShippingZip(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
               </div>
@@ -726,7 +726,7 @@ function CustomerDrawerBody({
               <button
                 type="button"
                 onClick={() => setShippingSameAsBilling(false)}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>New address</span>
@@ -752,7 +752,7 @@ function CustomerDrawerBody({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Customer account notes..."
-                className="w-full resize-y rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                className="w-full resize-y rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -829,7 +829,7 @@ function CustomerDrawerBody({
                 <select
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 >
                   <option value="">Select a primary payment method</option>
                   <option value="Cash">Cash</option>
@@ -845,7 +845,7 @@ function CustomerDrawerBody({
                 <select
                   value={terms}
                   onChange={(e) => setTerms(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 >
                   <option value="">Select terms</option>
                   <option value="Due on receipt">Due on receipt</option>
@@ -861,7 +861,7 @@ function CustomerDrawerBody({
                 <select
                   value={deliveryMethod}
                   onChange={(e) => setDeliveryMethod(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 >
                   <option value="None">None</option>
                   <option value="Email">Send later / Email</option>
@@ -875,7 +875,7 @@ function CustomerDrawerBody({
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 >
                   <option value="English">English</option>
                   <option value="Spanish">Spanish</option>
@@ -904,7 +904,7 @@ function CustomerDrawerBody({
                   type="text"
                   value={taxExemption}
                   onChange={(e) => setTaxExemption(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -924,7 +924,7 @@ function CustomerDrawerBody({
                     value={openingBalance}
                     onChange={(e) => setOpeningBalance(e.target.value)}
                     placeholder="0.00"
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] tabular-nums focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -935,7 +935,7 @@ function CustomerDrawerBody({
                     type="date"
                     value={asOfDate}
                     onChange={(e) => setAsOfDate(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] tabular-nums focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
               </div>
@@ -958,14 +958,14 @@ function CustomerDrawerBody({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+          className="inline-flex h-9 items-center rounded-none border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
         >
           Cancel
         </button>
         <button
           type="button"
           onClick={handleSaveClick}
-          className="inline-flex h-9 items-center rounded-lg bg-emerald-800 px-5 text-[13px] font-medium text-white hover:bg-emerald-900"
+          className="inline-flex h-9 items-center rounded-none bg-blue-700 px-5 text-[13px] font-medium text-white hover:bg-blue-800"
         >
           Save
         </button>

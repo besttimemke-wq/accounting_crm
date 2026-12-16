@@ -373,7 +373,7 @@ export default function RecurringSalesReceiptForm() {
                   setTemplateName(e.target.value);
                 }}
                 placeholder="e.g. Monthly Retainer Receipt"
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -392,7 +392,7 @@ export default function RecurringSalesReceiptForm() {
                     e.target.value as 'Scheduled' | 'Reminder' | 'Unscheduled'
                   )
                 }
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               >
                 <option value="Scheduled">Scheduled</option>
                 <option value="Reminder">Reminder</option>
@@ -415,7 +415,7 @@ export default function RecurringSalesReceiptForm() {
                     min="0"
                     value={createDaysInAdvance}
                     onChange={(e) => setCreateDaysInAdvance(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-800 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <span className="pb-2 text-[13px] text-neutral-600">days in advance</span>
@@ -437,7 +437,7 @@ export default function RecurringSalesReceiptForm() {
               id="rec-customer-select"
               value={customerId}
               onChange={(e) => handleCustomerSelect(e.target.value)}
-              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             >
               <option value="">Choose a customer</option>
               {activeCustomers.map((c) => (
@@ -470,7 +470,7 @@ export default function RecurringSalesReceiptForm() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email (Separate emails with a comma)"
-              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             />
             {showCcBcc && (
               <div className="mt-2 grid grid-cols-2 gap-2">
@@ -479,14 +479,14 @@ export default function RecurringSalesReceiptForm() {
                   value={cc}
                   onChange={(e) => setCc(e.target.value)}
                   placeholder="Cc"
-                  className="h-8 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] focus:border-emerald-800 focus:outline-none"
+                  className="h-8 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] focus:border-blue-700 focus:outline-none"
                 />
                 <input
                   type="text"
                   value={bcc}
                   onChange={(e) => setBcc(e.target.value)}
                   placeholder="Bcc"
-                  className="h-8 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] focus:border-emerald-800 focus:outline-none"
+                  className="h-8 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
             )}
@@ -500,7 +500,7 @@ export default function RecurringSalesReceiptForm() {
                   type="checkbox"
                   checked={autoSendEmails}
                   onChange={(e) => setAutoSendEmails(e.target.checked)}
-                  className="h-4 w-4 rounded accent-emerald-800 cursor-pointer"
+                  className="h-4 w-4 rounded accent-blue-700 cursor-pointer"
                 />
                 <span>Automatically send emails</span>
               </label>
@@ -509,7 +509,7 @@ export default function RecurringSalesReceiptForm() {
                   type="checkbox"
                   checked={printLater}
                   onChange={(e) => setPrintLater(e.target.checked)}
-                  className="h-4 w-4 rounded accent-emerald-800 cursor-pointer"
+                  className="h-4 w-4 rounded accent-blue-700 cursor-pointer"
                 />
                 <span>Print later</span>
               </label>
@@ -535,7 +535,7 @@ export default function RecurringSalesReceiptForm() {
                     e.target.value as 'Monthly' | 'Daily' | 'Weekly' | 'Yearly'
                   )
                 }
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               >
                 <option value="Monthly">Monthly</option>
                 <option value="Daily">Daily</option>
@@ -551,7 +551,7 @@ export default function RecurringSalesReceiptForm() {
                     aria-label="Frequency unit"
                     value={frequencyUnit}
                     onChange={(e) => setFrequencyUnit(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   >
                     <option value="day">day</option>
                     <option value="first">first</option>
@@ -567,7 +567,7 @@ export default function RecurringSalesReceiptForm() {
                     aria-label="Day of month"
                     value={ordinalDay}
                     onChange={(e) => setOrdinalDay(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   >
                     {[
                       '1st',
@@ -602,7 +602,7 @@ export default function RecurringSalesReceiptForm() {
                 min="1"
                 value={everyCount}
                 onChange={(e) => setEveryCount(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -620,7 +620,7 @@ export default function RecurringSalesReceiptForm() {
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -637,7 +637,7 @@ export default function RecurringSalesReceiptForm() {
                 onChange={(e) =>
                   setEndType(e.target.value as 'None' | 'After' | 'By')
                 }
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               >
                 <option value="None">None</option>
                 <option value="After">After</option>
@@ -685,7 +685,7 @@ export default function RecurringSalesReceiptForm() {
               value={billingAddress}
               onChange={(e) => setBillingAddress(e.target.value)}
               placeholder="Street, City, State, ZIP"
-              className="h-20 w-full max-w-sm resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+              className="h-20 w-full max-w-sm resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             />
           </section>
         )}
@@ -703,7 +703,7 @@ export default function RecurringSalesReceiptForm() {
               id="rec-payment-method"
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
-              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             >
               <option value="">Choose payment method</option>
               {PAYMENT_METHODS.map((m) => (
@@ -726,7 +726,7 @@ export default function RecurringSalesReceiptForm() {
               type="text"
               value={referenceNo}
               onChange={(e) => setReferenceNo(e.target.value)}
-              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -766,12 +766,12 @@ export default function RecurringSalesReceiptForm() {
                         value={newAccountName}
                         onChange={(e) => setNewAccountName(e.target.value)}
                         placeholder="Account name"
-                        className="h-7 flex-1 rounded border border-neutral-300 px-2 text-[12px] focus:border-emerald-800 focus:outline-none"
+                        className="h-7 flex-1 rounded border border-neutral-300 px-2 text-[12px] focus:border-blue-700 focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={handleAddAccount}
-                        className="rounded bg-emerald-800 px-2 py-1 text-[11px] font-medium text-white"
+                        className="rounded-none bg-blue-700 px-2 py-1 text-[11px] font-medium text-white"
                       >
                         Add
                       </button>
@@ -790,7 +790,7 @@ export default function RecurringSalesReceiptForm() {
                         }}
                         className={`flex w-full items-center justify-between px-3 py-2 text-left text-[12.5px] transition-colors ${
                           isSelected
-                            ? 'bg-emerald-50 font-medium text-emerald-900'
+                            ? 'bg-blue-50 font-medium text-blue-800'
                             : 'text-neutral-900 hover:bg-neutral-50'
                         }`}
                       >
@@ -993,7 +993,7 @@ export default function RecurringSalesReceiptForm() {
                 id="rec-receipt-msg"
                 value={receiptMessage}
                 onChange={(e) => setReceiptMessage(e.target.value)}
-                className="h-20 w-full max-w-sm resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                className="h-20 w-full max-w-sm resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -1009,7 +1009,7 @@ export default function RecurringSalesReceiptForm() {
                   id="rec-statement-msg"
                   value={statementMessage}
                   onChange={(e) => setStatementMessage(e.target.value)}
-                  className="h-20 w-full max-w-sm resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                  className="h-20 w-full max-w-sm resize-y rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 />
               </div>
             )}
@@ -1050,7 +1050,7 @@ export default function RecurringSalesReceiptForm() {
                         className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-[12px] hover:bg-neutral-100"
                       >
                         <span>{rate === 0 ? 'No tax (0%)' : `${rate}%`}</span>
-                        {taxRate === rate && <Check className="h-3.5 w-3.5 text-emerald-700" />}
+                        {taxRate === rate && <Check className="h-3.5 w-3.5 text-blue-700" />}
                       </button>
                     ))}
                   </div>
@@ -1071,11 +1071,11 @@ export default function RecurringSalesReceiptForm() {
                 step="0.01"
                 value={amountReceivedOverride !== null ? amountReceivedOverride : total.toFixed(2)}
                 onChange={(e) => setAmountReceivedOverride(e.target.value)}
-                className="h-7 w-24 rounded border border-neutral-200 bg-white px-2 text-right text-[13px] font-medium tabular-nums focus:border-emerald-800 focus:outline-none"
+                className="h-7 w-24 rounded border border-neutral-200 bg-white px-2 text-right text-[13px] font-medium tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
 
-            <div className="flex items-center justify-between border-t-2 border-neutral-900 pt-2.5 text-[14px] font-semibold text-neutral-950">
+            <div className="flex items-center justify-between border-t-2 border-blue-700 pt-2.5 text-[14px] font-semibold text-neutral-950">
               <span>Balance due</span>
               <span className="tabular-nums">{formatMoney(balanceDue)}</span>
             </div>
@@ -1105,7 +1105,7 @@ export default function RecurringSalesReceiptForm() {
         <button
           type="button"
           onClick={handleSaveTemplate}
-          className="h-9 rounded-lg bg-emerald-900 px-4 text-[13px] font-medium text-white transition-colors hover:bg-emerald-950 whitespace-nowrap"
+          className="h-9 rounded-none bg-blue-800 px-4 text-[13px] font-medium text-white transition-colors hover:bg-blue-900 whitespace-nowrap"
         >
           Save template
         </button>
@@ -1146,7 +1146,7 @@ export default function RecurringSalesReceiptForm() {
                     type="checkbox"
                     checked={showCcBcc}
                     onChange={(e) => setShowCcBcc(e.target.checked)}
-                    className="h-4 w-4 rounded accent-emerald-800"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show Cc / Bcc email fields</span>
                 </label>
@@ -1155,7 +1155,7 @@ export default function RecurringSalesReceiptForm() {
                     type="checkbox"
                     checked={showBillingField}
                     onChange={(e) => setShowBillingField(e.target.checked)}
-                    className="h-4 w-4 rounded accent-emerald-800"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show Billing Address field</span>
                 </label>
@@ -1164,7 +1164,7 @@ export default function RecurringSalesReceiptForm() {
                     type="checkbox"
                     checked={showStatementField}
                     onChange={(e) => setShowStatementField(e.target.checked)}
-                    className="h-4 w-4 rounded accent-emerald-800"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show statement message field</span>
                 </label>
@@ -1173,7 +1173,7 @@ export default function RecurringSalesReceiptForm() {
                 <button
                   type="button"
                   onClick={() => setCustomizeOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[13px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-medium text-white"
                 >
                   Done
                 </button>
@@ -1221,7 +1221,7 @@ export default function RecurringSalesReceiptForm() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Got it
                 </button>

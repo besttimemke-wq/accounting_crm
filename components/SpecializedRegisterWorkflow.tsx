@@ -410,7 +410,7 @@ export default function SpecializedRegisterWorkflow({
                 type="button"
                 onClick={() => setIsFullscreen((v) => !v)}
                 aria-label={isFullscreen ? 'Exit full screen' : 'Expand full screen'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
               >
                 {isFullscreen ? (
                   <Minimize2 className="h-3.5 w-3.5" />
@@ -421,7 +421,7 @@ export default function SpecializedRegisterWorkflow({
               <Link
                 href={`/account-report?account=${encodeURIComponent(selectedAccount)}`}
                 title="Run Account QuickReport"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
               >
                 <MoreVertical className="h-3.5 w-3.5" />
               </Link>
@@ -432,7 +432,7 @@ export default function SpecializedRegisterWorkflow({
             <div className="space-y-2">
               <Link
                 href="/chart-of-accounts"
-                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 <span>Back to Chart of Accounts</span>
@@ -445,14 +445,14 @@ export default function SpecializedRegisterWorkflow({
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={`/account-report?account=${encodeURIComponent(selectedAccount)}`}
-                className="inline-flex h-9 items-center rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 Run report
               </Link>
               {meta.hasReconcile ? (
                 <Link
                   href={`/reconcile?account=${encodeURIComponent(selectedAccount)}`}
-                  className="inline-flex h-9 items-center rounded-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Reconcile
                 </Link>
@@ -460,7 +460,7 @@ export default function SpecializedRegisterWorkflow({
                 <button
                   type="button"
                   onClick={() => setQuickAddOpen(true)}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Plus className="h-4 w-4" />
                   <span>{meta.addPrimaryLabel}</span>
@@ -482,7 +482,7 @@ export default function SpecializedRegisterWorkflow({
                 id="specialized-register-account"
                 value={selectedAccount}
                 onChange={(e) => handleAccountSelect(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] font-medium text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] font-medium text-neutral-950 focus:border-blue-700 focus:outline-none"
               >
                 {matchingAccounts.map((acc) => (
                   <option key={acc.id} value={acc.name}>
@@ -514,7 +514,7 @@ export default function SpecializedRegisterWorkflow({
               <button
                 type="button"
                 onClick={() => setFilterMenuOpen((v) => !v)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <Filter className="h-3.5 w-3.5 text-neutral-500" />
                 <span>{filterType}</span>
@@ -541,7 +541,7 @@ export default function SpecializedRegisterWorkflow({
                       }}
                       className={`block w-full px-3.5 py-1.5 text-left text-[12.5px] hover:bg-neutral-50 ${
                         filterType === t
-                          ? 'font-semibold text-emerald-800'
+                          ? 'font-semibold text-blue-700'
                           : 'text-neutral-800'
                       }`}
                     >
@@ -557,7 +557,7 @@ export default function SpecializedRegisterWorkflow({
                 type="button"
                 onClick={() => window.print()}
                 title="Print register"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
               >
                 <Printer className="h-3.5 w-3.5" />
               </button>
@@ -565,7 +565,7 @@ export default function SpecializedRegisterWorkflow({
                 type="button"
                 onClick={handleExportCsv}
                 title="Export CSV"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
               >
                 <Download className="h-3.5 w-3.5" />
               </button>
@@ -573,7 +573,7 @@ export default function SpecializedRegisterWorkflow({
                 type="button"
                 onClick={() => setSettingsOpen((v) => !v)}
                 title="Register settings"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
               >
                 <Settings className="h-3.5 w-3.5" />
               </button>
@@ -585,7 +585,7 @@ export default function SpecializedRegisterWorkflow({
                       type="checkbox"
                       checked={compactRows}
                       onChange={(e) => setCompactRows(e.target.checked)}
-                      className="h-3.5 w-3.5 rounded border-neutral-300 text-emerald-700"
+                      className="h-3.5 w-3.5 rounded border-neutral-300 text-blue-700"
                     />
                     <span>Compact row height</span>
                   </label>
@@ -739,7 +739,7 @@ export default function SpecializedRegisterWorkflow({
                           {tx.deposit > 0 ? fmtMoney(tx.deposit) : ''}
                         </td>
                         <td className={`px-4 ${cellPad} whitespace-nowrap text-right tabular-nums`}>
-                          <div className="font-medium text-emerald-700">
+                          <div className="font-medium text-blue-700">
                             {tx.payment > 0 ? fmtMoney(tx.payment) : ''}
                           </div>
                           {tx.dueDate && (
@@ -832,13 +832,13 @@ export default function SpecializedRegisterWorkflow({
                             <td className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-neutral-900 tabular-nums`}>
                               {tx.payment > 0 ? fmtMoney(tx.payment) : ''}
                             </td>
-                            <td className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-emerald-700 tabular-nums`}>
+                            <td className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-blue-700 tabular-nums`}>
                               {tx.deposit > 0 ? fmtMoney(tx.deposit) : ''}
                             </td>
                           </>
                         ) : (
                           <>
-                            <td className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-emerald-700 tabular-nums`}>
+                            <td className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-blue-700 tabular-nums`}>
                               {tx.deposit > 0 ? fmtMoney(tx.deposit) : ''}
                             </td>
                             <td className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-neutral-900 tabular-nums`}>
@@ -854,9 +854,9 @@ export default function SpecializedRegisterWorkflow({
                             title="Toggle cleared/reconciled status"
                             className={`inline-flex h-6 w-6 items-center justify-center rounded border text-[11px] font-bold ${
                               tx.reconcileStatus === 'R'
-                                ? 'border-emerald-700 bg-emerald-800 text-white'
+                                ? 'border-blue-700 bg-blue-700 text-white'
                                 : tx.reconcileStatus === 'C'
-                                  ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
+                                  ? 'border-blue-600 bg-blue-50 text-blue-700'
                                   : 'border-neutral-300 bg-white text-neutral-400'
                             }`}
                           >
@@ -882,7 +882,7 @@ export default function SpecializedRegisterWorkflow({
                 <button
                   type="button"
                   onClick={() => setQuickAddOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-900 hover:text-emerald-800"
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-900 hover:text-blue-700"
                 >
                   <span>{meta.footerLabel}</span>
                 </button>
@@ -1111,7 +1111,7 @@ export default function SpecializedRegisterWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded-lg bg-emerald-800 px-5 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-5 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save entry
                   </button>

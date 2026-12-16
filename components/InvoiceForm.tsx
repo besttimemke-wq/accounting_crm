@@ -514,7 +514,7 @@ export default function InvoiceForm() {
               <button
                 type="button"
                 onClick={() => setManageOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
               >
                 <Settings className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Manage</span>
@@ -522,7 +522,7 @@ export default function InvoiceForm() {
               <button
                 type="button"
                 onClick={() => setTourOpen((t) => !t)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
               >
                 <Compass className="h-3.5 w-3.5 text-neutral-500" />
                 <span className="hidden sm:inline">Take tour</span>
@@ -530,7 +530,7 @@ export default function InvoiceForm() {
               <button
                 type="button"
                 onClick={() => setFeedbackOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                 <span className="hidden sm:inline">Feedback</span>
@@ -540,7 +540,7 @@ export default function InvoiceForm() {
                 onClick={() => router.push('/')}
                 title="Close and return to Dashboard"
                 aria-label="Close and return to Dashboard"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -690,7 +690,7 @@ export default function InvoiceForm() {
                     <button
                       type="button"
                       onClick={() => setCustomerMenuOpen((o) => !o)}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white/80 px-3 text-[12px] font-medium text-neutral-900 transition-colors hover:bg-white"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white/80 px-3 text-[12px] font-medium text-neutral-900 transition-colors hover:bg-white"
                     >
                       <span>
                         {selectedCustomer ? selectedCustomer.name : 'Add customer'}
@@ -744,14 +744,14 @@ export default function InvoiceForm() {
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
                         placeholder="Customer email"
-                        className="h-8 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                        className="h-8 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                       />
                       <textarea
                         value={billingAddress}
                         onChange={(e) => setBillingAddress(e.target.value)}
                         rows={2}
                         placeholder="Billing address"
-                        className="rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-[12px] text-neutral-900 focus:border-neutral-900 focus:outline-none sm:col-span-2"
+                        className="rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-[12px] text-neutral-900 focus:border-blue-700 focus:outline-none sm:col-span-2"
                       />
                     </div>
                   )}
@@ -771,7 +771,7 @@ export default function InvoiceForm() {
                       type="text"
                       value={invoiceNo}
                       onChange={(e) => setInvoiceNo(e.target.value)}
-                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -786,7 +786,7 @@ export default function InvoiceForm() {
                       id="inv-terms"
                       value={terms}
                       onChange={(e) => handleTermsChange(e.target.value)}
-                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="Due on receipt">Due on receipt</option>
                       <option value="Net 15">Net 15</option>
@@ -807,7 +807,7 @@ export default function InvoiceForm() {
                       type="date"
                       value={invoiceDate}
                       onChange={(e) => handleInvoiceDateChange(e.target.value)}
-                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-neutral-900 focus:outline-none"
+                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -823,7 +823,7 @@ export default function InvoiceForm() {
                       type="date"
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
-                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-neutral-900 focus:outline-none"
+                      className="h-8 flex-1 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -991,7 +991,7 @@ export default function InvoiceForm() {
                     <button
                       type="button"
                       onClick={() => setProductMenuOpen((o) => !o)}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-900 hover:bg-neutral-50"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-900 hover:bg-neutral-50"
                     >
                       <span>Add product or service</span>
                       <ChevronDown className="h-3.5 w-3.5 text-neutral-500" />
@@ -1035,7 +1035,7 @@ export default function InvoiceForm() {
                   <button
                     type="button"
                     onClick={() => setLines([createBlankLine(1)])}
-                    className="inline-flex h-8 items-center rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
+                    className="inline-flex h-8 items-center rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
                   >
                     Clear all lines
                   </button>
@@ -1057,7 +1057,7 @@ export default function InvoiceForm() {
                       value={paymentInstructions}
                       onChange={(e) => setPaymentInstructions(e.target.value)}
                       placeholder="Tell your customer how you want to get paid."
-                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -1073,7 +1073,7 @@ export default function InvoiceForm() {
                       value={noteToCustomer}
                       onChange={(e) => setNoteToCustomer(e.target.value)}
                       placeholder="Thank you for your business."
-                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -1090,7 +1090,7 @@ export default function InvoiceForm() {
                         value={statementMemo}
                         onChange={(e) => setStatementMemo(e.target.value)}
                         placeholder="This memo will not show up on your invoice, but will appear on the statement."
-                        className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                        className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   )}
@@ -1324,7 +1324,7 @@ export default function InvoiceForm() {
             <button
               type="button"
               onClick={() => router.push('/')}
-              className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="inline-flex h-9 items-center rounded-none border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
             >
               Cancel
             </button>
@@ -1375,7 +1375,7 @@ export default function InvoiceForm() {
 
           {/* Right: Save & Save and send */}
           <div className="relative flex items-center gap-2">
-            <div className="relative inline-flex rounded-lg border border-neutral-200 bg-white">
+            <div className="relative inline-flex rounded-none border border-neutral-200 bg-white">
               <button
                 type="button"
                 onClick={() => handleSaveDraft('stay')}
@@ -1387,7 +1387,7 @@ export default function InvoiceForm() {
                 type="button"
                 onClick={() => setSaveMenuOpen((o) => !o)}
                 aria-label="More save options"
-                className="inline-flex h-9 items-center rounded-r-lg border-l border-neutral-200 px-2 text-neutral-600 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center rounded-none border-l border-neutral-200 px-2 text-neutral-600 hover:bg-neutral-50"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -1424,11 +1424,11 @@ export default function InvoiceForm() {
               )}
             </div>
 
-            <div className="relative inline-flex rounded-lg bg-emerald-800 text-white shadow-xs">
+            <div className="relative inline-flex rounded-none bg-blue-700 text-white shadow-xs">
               <button
                 type="button"
                 onClick={() => handleOpenSendModal('close')}
-                className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-emerald-900 whitespace-nowrap"
+                className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-blue-800 whitespace-nowrap"
               >
                 Save and send
               </button>
@@ -1436,7 +1436,7 @@ export default function InvoiceForm() {
                 type="button"
                 onClick={() => setSendMenuOpen((o) => !o)}
                 aria-label="More send options"
-                className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 px-2 transition-colors hover:bg-emerald-900"
+                className="inline-flex h-9 items-center rounded-none border-l border-blue-700 px-2 transition-colors hover:bg-blue-800"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -1457,7 +1457,7 @@ export default function InvoiceForm() {
                       className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12.5px] font-medium hover:bg-neutral-100"
                     >
                       <span>Save and send</span>
-                      <Check className="h-3.5 w-3.5 text-emerald-700" />
+                      <Check className="h-3.5 w-3.5 text-blue-700" />
                     </button>
                     <button
                       type="button"
@@ -1587,7 +1587,7 @@ export default function InvoiceForm() {
                 <button
                   type="button"
                   onClick={handleDownloadInvoice}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
+                  className="inline-flex items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download</span>
@@ -1595,7 +1595,7 @@ export default function InvoiceForm() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print</span>
@@ -1651,7 +1651,7 @@ export default function InvoiceForm() {
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="customer@example.com"
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1663,7 +1663,7 @@ export default function InvoiceForm() {
                     required
                     value={sendSubject}
                     onChange={(e) => setSendSubject(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1674,7 +1674,7 @@ export default function InvoiceForm() {
                     rows={4}
                     value={sendMessage}
                     onChange={(e) => setSendMessage(e.target.value)}
-                    className="w-full rounded-lg border border-neutral-200 p-2.5 focus:border-neutral-900 focus:outline-none"
+                    className="w-full rounded-lg border border-neutral-200 p-2.5 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
@@ -1687,7 +1687,7 @@ export default function InvoiceForm() {
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-4 py-2 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>Send and save</span>
@@ -1735,7 +1735,7 @@ export default function InvoiceForm() {
                     type="checkbox"
                     checked={showPaymentLogos}
                     onChange={(e) => setShowPaymentLogos(e.target.checked)}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show online payment badges</span>
                 </label>
@@ -1744,7 +1744,7 @@ export default function InvoiceForm() {
                     type="checkbox"
                     checked={showStatementMemoField}
                     onChange={(e) => setShowStatementMemoField(e.target.checked)}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show hidden statement memo</span>
                 </label>
@@ -1753,7 +1753,7 @@ export default function InvoiceForm() {
                 <button
                   type="button"
                   onClick={() => setManageOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[13px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-medium text-white"
                 >
                   Done
                 </button>
@@ -1809,7 +1809,7 @@ export default function InvoiceForm() {
                     setPaymentsModalOpen(false);
                     showToast('Online payments enabled for this invoice');
                   }}
-                  className="rounded-lg bg-emerald-800 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Enable for invoice
                 </button>
@@ -1861,7 +1861,7 @@ export default function InvoiceForm() {
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share suggestions for the Invoice workflow..."
-                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -1873,7 +1873,7 @@ export default function InvoiceForm() {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Submit
                   </button>

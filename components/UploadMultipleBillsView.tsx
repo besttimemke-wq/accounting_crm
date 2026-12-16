@@ -166,11 +166,11 @@ export default function UploadMultipleBillsView({
               Pay bills
             </button>
 
-            <div className="relative inline-flex rounded bg-emerald-700 text-white">
+            <div className="relative inline-flex rounded-none bg-blue-700 text-white">
               <button
                 type="button"
                 onClick={() => setUploadModalOpen(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-l px-4 text-[13px] font-semibold hover:bg-emerald-800"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none px-4 text-[13px] font-semibold hover:bg-blue-700"
               >
                 <Upload className="h-3.5 w-3.5" />
                 <span>Upload multiple bills</span>
@@ -179,7 +179,7 @@ export default function UploadMultipleBillsView({
                 type="button"
                 onClick={() => setAddBillDropdownOpen((o) => !o)}
                 aria-label="More add bill options"
-                className="flex h-9 items-center justify-center rounded-r border-l border-emerald-600 px-2.5 hover:bg-emerald-800"
+                className="flex h-9 items-center justify-center rounded-r border-l border-blue-600 px-2.5 hover:bg-blue-700"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -230,7 +230,7 @@ export default function UploadMultipleBillsView({
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="inline-flex items-center gap-1.5 rounded border border-neutral-300 bg-white px-3 py-1 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+            className="inline-flex items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 py-1 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
           >
             <ClipboardCopy className="h-3.5 w-3.5 text-neutral-500" />
             <span>Copy email</span>
@@ -256,7 +256,7 @@ export default function UploadMultipleBillsView({
                 }}
                 className={`border-b-2 pb-3 text-[13.5px] font-medium transition-colors ${
                   activeTab === tab.id
-                    ? 'border-emerald-700 font-semibold text-emerald-800'
+                    ? 'border-blue-700 font-semibold text-blue-700'
                     : 'border-transparent text-neutral-600 hover:text-neutral-950'
                 }`}
               >
@@ -281,12 +281,12 @@ export default function UploadMultipleBillsView({
             <button
               type="button"
               onClick={() => setFilterPopoverOpen((o) => !o)}
-              className="inline-flex h-8 items-center gap-1.5 rounded border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
             >
               <Filter className="h-3.5 w-3.5 text-neutral-500" />
               <span>Filter</span>
               {vendorFilter !== 'All' && (
-                <span className="ml-1 rounded bg-emerald-100 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-800">
+                <span className="ml-1 rounded bg-blue-100 px-1.5 py-0.5 text-[11px] font-semibold text-blue-700">
                   {vendorFilter}
                 </span>
               )}
@@ -345,7 +345,7 @@ export default function UploadMultipleBillsView({
                     <button
                       type="button"
                       onClick={() => setFilterPopoverOpen(false)}
-                      className="rounded bg-emerald-700 px-3 py-1 text-[12px] font-semibold text-white"
+                      className="rounded-none bg-blue-700 px-3 py-1 text-[12px] font-semibold text-white"
                     >
                       Apply
                     </button>
@@ -359,7 +359,7 @@ export default function UploadMultipleBillsView({
             <button
               type="button"
               onClick={() => setCustomizeOpen((o) => !o)}
-              className="inline-flex h-8 items-center gap-1.5 rounded border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
               <span>Customize</span>
@@ -394,7 +394,7 @@ export default function UploadMultipleBillsView({
                             [col.key]: e.target.checked,
                           }))
                         }
-                        className="h-3.5 w-3.5 accent-emerald-700"
+                        className="h-3.5 w-3.5 accent-blue-700"
                       />
                       <span>{col.label}</span>
                     </label>
@@ -438,7 +438,7 @@ export default function UploadMultipleBillsView({
                       setSelectedIds(next);
                     }}
                     aria-label="Select all bills"
-                    className="h-3.5 w-3.5 accent-emerald-700"
+                    className="h-3.5 w-3.5 accent-blue-700"
                   />
                 </th>
                 <th className="px-4 py-3">VENDOR</th>
@@ -478,7 +478,7 @@ export default function UploadMultipleBillsView({
                       <button
                         type="button"
                         onClick={() => setUploadModalOpen(true)}
-                        className="mt-2 inline-flex items-center gap-1.5 rounded bg-emerald-700 px-4 py-2 text-[13px] font-semibold text-white hover:bg-emerald-800"
+                        className="mt-2 inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-semibold text-white hover:bg-blue-700"
                       >
                         <Upload className="h-3.5 w-3.5" />
                         <span>Upload files</span>
@@ -499,7 +499,7 @@ export default function UploadMultipleBillsView({
                             [b.id]: e.target.checked,
                           }))
                         }
-                        className="h-3.5 w-3.5 accent-emerald-700"
+                        className="h-3.5 w-3.5 accent-blue-700"
                       />
                     </td>
                     <td className="px-4 py-3 font-semibold text-neutral-900">{b.vendor}</td>
@@ -534,7 +534,7 @@ export default function UploadMultipleBillsView({
                           <button
                             type="button"
                             onClick={() => approveReviewBill(b.id)}
-                            className="text-[12.5px] font-semibold text-emerald-700 hover:underline"
+                            className="text-[12.5px] font-semibold text-blue-700 hover:underline"
                           >
                             Approve &amp; Save
                           </button>
@@ -582,7 +582,7 @@ export default function UploadMultipleBillsView({
               type="button"
               disabled={currentPage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="inline-flex h-7 items-center gap-1 rounded border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
+              className="inline-flex h-7 items-center gap-1 rounded-none border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
@@ -594,7 +594,7 @@ export default function UploadMultipleBillsView({
               type="button"
               disabled={currentPage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="inline-flex h-7 items-center gap-1 rounded border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
+              className="inline-flex h-7 items-center gap-1 rounded-none border border-neutral-300 bg-white px-2.5 disabled:opacity-40"
             >
               <span>Next</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -671,11 +671,11 @@ export default function UploadMultipleBillsView({
                 }}
                 className={`flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors ${
                   isDragging
-                    ? 'border-emerald-700 bg-emerald-50/40'
-                    : 'border-neutral-300 bg-white hover:border-emerald-700'
+                    ? 'border-blue-700 bg-blue-50/40'
+                    : 'border-neutral-300 bg-white hover:border-blue-700'
                 }`}
               >
-                <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-emerald-700">
+                <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200 bg-white text-blue-700">
                   <Upload className="h-5 w-5" />
                 </div>
                 <div className="text-[14px] font-semibold text-neutral-900">
@@ -749,7 +749,7 @@ export default function UploadMultipleBillsView({
                     type="email"
                     value={forwardingEmail}
                     onChange={(e) => setForwardingEmail(e.target.value)}
-                    className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                    className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <label className="flex cursor-pointer items-center gap-2.5">
@@ -757,7 +757,7 @@ export default function UploadMultipleBillsView({
                     type="checkbox"
                     checked={autoCreateBill}
                     onChange={(e) => setAutoCreateBill(e.target.checked)}
-                    className="h-4 w-4 accent-emerald-700"
+                    className="h-4 w-4 accent-blue-700"
                   />
                   <span>Automatically extract emailed PDFs into For review</span>
                 </label>
@@ -766,7 +766,7 @@ export default function UploadMultipleBillsView({
                     type="checkbox"
                     checked={notifyExtract}
                     onChange={(e) => setNotifyExtract(e.target.checked)}
-                    className="h-4 w-4 accent-emerald-700"
+                    className="h-4 w-4 accent-blue-700"
                   />
                   <span>Send confirmation when bills finish processing</span>
                 </label>
@@ -786,7 +786,7 @@ export default function UploadMultipleBillsView({
                     setEmailModalOpen(false);
                     showToast('Bill email forwarding settings saved');
                   }}
-                  className="rounded bg-emerald-700 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-emerald-800"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-700"
                 >
                   Save
                 </button>
@@ -815,7 +815,7 @@ export default function UploadMultipleBillsView({
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <HelpCircle className="h-4 w-4 text-emerald-700" />
+                  <HelpCircle className="h-4 w-4 text-blue-700" />
                   <h3 className="text-[16px] font-semibold text-neutral-950">
                     How to manage uploaded bills
                   </h3>
@@ -837,7 +837,7 @@ export default function UploadMultipleBillsView({
                 <button
                   type="button"
                   onClick={() => setHelpModalOpen(false)}
-                  className="rounded bg-emerald-700 px-4 py-1.5 text-[13px] font-semibold text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-semibold text-white"
                 >
                   Got it
                 </button>

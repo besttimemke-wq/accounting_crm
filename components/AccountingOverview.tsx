@@ -84,30 +84,30 @@ export default function AccountingOverview() {
             </nav>
 
             <div className="flex flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1 text-[12.5px]">
-              <span className="rounded-md bg-neutral-900 px-3 py-1 font-medium text-white">
+              <span className="rounded-none bg-blue-700 px-3 py-1 font-medium text-white">
                 Overview
               </span>
               <Link
                 href="/bank-accounts"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Bank transactions
               </Link>
               <Link
                 href="/bank-accounts?view=connect"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Connect account
               </Link>
               <Link
                 href="/rules"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Rules
               </Link>
               <Link
                 href="/receipts"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Receipts
               </Link>
@@ -127,28 +127,28 @@ export default function AccountingOverview() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/bank-accounts?view=connect"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
-                <Landmark className="h-3.5 w-3.5 text-emerald-700" />
+                <Landmark className="h-3.5 w-3.5 text-blue-700" />
                 <span>Connect bank</span>
               </Link>
               <Link
                 href="/add-bank-deposit"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Bank deposit</span>
               </Link>
               <Link
                 href="/journal-entry"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <FileSpreadsheet className="h-3.5 w-3.5 text-neutral-600" />
                 <span>Journal entry</span>
               </Link>
               <Link
                 href="/reconcile"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 <Scale className="h-4 w-4" />
                 <span>Reconcile account</span>
@@ -171,7 +171,7 @@ export default function AccountingOverview() {
             <div className="mt-2">
               <Link
                 href="/bank-register?account=Checking"
-                className="inline-flex items-center gap-1 text-[12px] font-medium text-emerald-700 hover:text-emerald-900"
+                className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-700 hover:text-blue-800"
               >
                 <span>Open Checking register</span>
                 <ArrowRight className="h-3 w-3" />
@@ -215,7 +215,7 @@ export default function AccountingOverview() {
             <div className="mt-2">
               <Link
                 href="/reconcile"
-                className="inline-flex items-center gap-1 text-[12px] font-medium text-emerald-700 hover:text-emerald-900"
+                className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-700 hover:text-blue-800"
               >
                 <span>Start reconciliation</span>
                 <ArrowRight className="h-3 w-3" />
@@ -239,7 +239,7 @@ export default function AccountingOverview() {
               </div>
               <Link
                 href="/chart-of-accounts"
-                className="text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                className="text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
               >
                 View all ({chartAccounts.filter((a) => a.status === 'Active').length})
               </Link>
@@ -297,7 +297,7 @@ export default function AccountingOverview() {
                           <div className="inline-flex items-center gap-2">
                             <Link
                               href={registerHref}
-                              className="text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                              className="text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
                             >
                               {registerLabel}
                             </Link>
@@ -332,10 +332,10 @@ export default function AccountingOverview() {
             <div className="divide-y divide-neutral-200 border-t border-neutral-200">
               <Link
                 href="/bank-accounts"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <Landmark className="h-4 w-4 text-emerald-700" />
+                  <Landmark className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Bank Accounts &amp; Feeds
@@ -350,10 +350,10 @@ export default function AccountingOverview() {
 
               <Link
                 href="/rules"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <SlidersHorizontal className="h-4 w-4 text-emerald-700" />
+                  <SlidersHorizontal className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Bank Rules Engine
@@ -368,10 +368,10 @@ export default function AccountingOverview() {
 
               <Link
                 href="/receipts"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <Receipt className="h-4 w-4 text-emerald-700" />
+                  <Receipt className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Receipts Capture
@@ -386,10 +386,10 @@ export default function AccountingOverview() {
 
               <Link
                 href="/reconcile"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <Scale className="h-4 w-4 text-emerald-700" />
+                  <Scale className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Reconciliation
@@ -404,10 +404,10 @@ export default function AccountingOverview() {
 
               <Link
                 href="/bank-register"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <Layers className="h-4 w-4 text-emerald-700" />
+                  <Layers className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Bank Register
@@ -422,10 +422,10 @@ export default function AccountingOverview() {
 
               <Link
                 href="/chart-of-accounts"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <BookOpen className="h-4 w-4 text-emerald-700" />
+                  <BookOpen className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Chart of Accounts
@@ -440,10 +440,10 @@ export default function AccountingOverview() {
 
               <Link
                 href="/add-bank-deposit"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <Landmark className="h-4 w-4 text-emerald-700" />
+                  <Landmark className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Bank Deposits
@@ -458,10 +458,10 @@ export default function AccountingOverview() {
 
               <Link
                 href="/journal-entry"
-                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded"
+                className="flex items-center justify-between py-3 hover:bg-neutral-50/70 px-1 rounded-none"
               >
                 <div className="flex items-center gap-3">
-                  <FileSpreadsheet className="h-4 w-4 text-emerald-700" />
+                  <FileSpreadsheet className="h-4 w-4 text-blue-700" />
                   <div>
                     <div className="text-[13px] font-medium text-neutral-950">
                       Journal Entry
@@ -490,7 +490,7 @@ export default function AccountingOverview() {
             </div>
             <Link
               href="/bank-register?account=Checking"
-              className="text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+              className="text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
             >
               Open full register
             </Link>
@@ -524,7 +524,7 @@ export default function AccountingOverview() {
                     </td>
                     <td className="px-5 py-3 text-right font-semibold tabular-nums">
                       {tx.deposit > 0 ? (
-                        <span className="text-emerald-700">+{fmtCurrency(tx.deposit)}</span>
+                        <span className="text-blue-700">+{fmtCurrency(tx.deposit)}</span>
                       ) : tx.payment > 0 ? (
                         <span className="text-neutral-950">-{fmtCurrency(tx.payment)}</span>
                       ) : (

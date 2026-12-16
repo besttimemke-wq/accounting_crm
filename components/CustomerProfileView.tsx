@@ -368,7 +368,7 @@ export default function CustomerProfileView({
         .filter(Boolean)
         .join(', ');
 
-  const TABS: { id: ProfileTabId; label: string; isNew?: boolean }[] = [
+  const TABS: { id: ProfileTabId; label: string }[] = [
     { id: 'txn-list', label: 'Transaction List' },
     { id: 'activity-feed', label: 'Activity Feed' },
     { id: 'statements', label: 'Statements' },
@@ -376,7 +376,7 @@ export default function CustomerProfileView({
     { id: 'details', label: 'Customer Details' },
     { id: 'late-fees', label: 'Late Fees' },
     { id: 'notes', label: 'Notes' },
-    { id: 'tasks', label: 'Tasks', isNew: true },
+    { id: 'tasks', label: 'Tasks' },
   ];
 
   return (
@@ -398,7 +398,7 @@ export default function CustomerProfileView({
             onClick={() => openEditDrawer('contact', null)}
             title="New customer"
             aria-label="New customer"
-            className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-100"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -415,7 +415,7 @@ export default function CustomerProfileView({
               value={sidebarSearch}
               onChange={(e) => setSidebarSearch(e.target.value)}
               placeholder="Search"
-              className="h-8 w-full rounded-lg border border-neutral-200 bg-white pl-8 pr-3 text-[12.5px] focus:border-neutral-900 focus:outline-none"
+              className="h-8 w-full rounded-lg border border-neutral-200 bg-white pl-8 pr-3 text-[12.5px] focus:border-blue-700 focus:outline-none"
             />
           </div>
         </div>
@@ -506,7 +506,7 @@ export default function CustomerProfileView({
             <button
               type="button"
               onClick={() => setFeedbackOpen(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
             >
               <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
               <span>Give feedback</span>
@@ -519,7 +519,7 @@ export default function CustomerProfileView({
                   setNewTxnMenuOpen(false);
                   setEditMenuOpen((o) => !o);
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <span>Edit</span>
                 <ChevronDown className="h-3.5 w-3.5 text-neutral-500" />
@@ -563,7 +563,7 @@ export default function CustomerProfileView({
                   setEditMenuOpen(false);
                   setNewTxnMenuOpen((o) => !o);
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
               >
                 <span>New transaction</span>
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -820,11 +820,6 @@ export default function CustomerProfileView({
                 }`}
               >
                 <span>{tab.label}</span>
-                {tab.isNew && (
-                  <span className="rounded bg-pink-600 px-1.5 py-0.5 text-[9px] font-bold text-white uppercase">
-                    New
-                  </span>
-                )}
               </button>
             );
           })}
@@ -861,7 +856,7 @@ export default function CustomerProfileView({
                 <thead>
                   <tr className="border-b border-neutral-200 bg-neutral-50/70 text-[11.5px] font-medium text-neutral-500">
                     <th className="w-10 px-3 py-3">
-                      <input type="checkbox" className="h-4 w-4 rounded accent-neutral-900" />
+                      <input type="checkbox" className="h-4 w-4 rounded-none accent-blue-700" />
                     </th>
                     <th className="px-3 py-3">Date ▼</th>
                     <th className="px-3 py-3">Type</th>
@@ -884,7 +879,7 @@ export default function CustomerProfileView({
                     customerTransactions.map((row) => (
                       <tr key={row.id} className="hover:bg-neutral-50/70">
                         <td className="px-3 py-3">
-                          <input type="checkbox" className="h-4 w-4 rounded accent-neutral-900" />
+                          <input type="checkbox" className="h-4 w-4 rounded-none accent-blue-700" />
                         </td>
                         <td className="px-3 py-3 tabular-nums">{row.date}</td>
                         <td className="px-3 py-3">{row.type}</td>
@@ -964,7 +959,7 @@ export default function CustomerProfileView({
                 <button
                   type="button"
                   onClick={() => setActiveTab('notes')}
-                  className="inline-flex h-9 w-fit items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="inline-flex h-9 w-fit items-center rounded-none border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   Add note
                 </button>
@@ -981,7 +976,7 @@ export default function CustomerProfileView({
                 <button
                   type="button"
                   onClick={openTaskDrawer}
-                  className="inline-flex h-9 w-fit items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="inline-flex h-9 w-fit items-center rounded-none border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   Add task
                 </button>
@@ -1026,14 +1021,14 @@ export default function CustomerProfileView({
         {activeTab === 'statements' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <select className="h-9 rounded-lg border border-neutral-200 bg-white px-3 text-[13px]">
+              <select className="h-9 rounded-none border border-neutral-200 bg-white px-3 text-[13px]">
                 <option>Last 12 months</option>
                 <option>This year</option>
               </select>
               <button
                 type="button"
                 onClick={() => router.push(`/create-statement?customerId=${customer.id}`)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Create statement</span>
@@ -1045,7 +1040,7 @@ export default function CustomerProfileView({
                 <thead>
                   <tr className="border-b border-neutral-200 bg-neutral-50/70 text-[11px] font-medium text-neutral-500 uppercase">
                     <th className="w-10 px-3 py-3">
-                      <input type="checkbox" className="h-4 w-4 rounded accent-neutral-900" />
+                      <input type="checkbox" className="h-4 w-4 rounded-none accent-blue-700" />
                     </th>
                     <th className="px-3 py-3">Date ▼</th>
                     <th className="px-3 py-3">No.</th>
@@ -1075,7 +1070,7 @@ export default function CustomerProfileView({
                     return customerStatements.map((st, idx) => (
                       <tr key={st.id}>
                         <td className="px-3 py-3">
-                          <input type="checkbox" className="h-4 w-4 rounded accent-neutral-900" />
+                          <input type="checkbox" className="h-4 w-4 rounded-none accent-blue-700" />
                         </td>
                         <td className="px-3 py-3 tabular-nums">{st.statementDate}</td>
                         <td className="px-3 py-3 tabular-nums">ST-{101 + idx}</td>
@@ -1112,13 +1107,13 @@ export default function CustomerProfileView({
                   value={recurringSearch}
                   onChange={(e) => setRecurringSearch(e.target.value)}
                   placeholder="Search by template name"
-                  className="h-9 w-full rounded-lg border border-neutral-200 pl-8 pr-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-full rounded-lg border border-neutral-200 pl-8 pr-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => setNewTemplateOpen(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>New template</span>
@@ -1435,7 +1430,7 @@ export default function CustomerProfileView({
               <div className="flex justify-end border-t border-neutral-100 bg-neutral-50/50 px-4 py-2.5">
                 <button
                   type="submit"
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white hover:bg-neutral-800"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Post
                 </button>
@@ -1468,7 +1463,7 @@ export default function CustomerProfileView({
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <div className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 py-1 text-[12.5px] text-neutral-700">
+                <div className="inline-flex items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 py-1 text-[12.5px] text-neutral-700">
                   <Filter className="h-3.5 w-3.5 text-neutral-500" />
                   <select
                     value={taskPriorityFilter}
@@ -1485,7 +1480,7 @@ export default function CustomerProfileView({
                 <button
                   type="button"
                   onClick={openTaskDrawer}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add task</span>
@@ -1508,7 +1503,7 @@ export default function CustomerProfileView({
                   {tasksForCustomer.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-4 py-12 text-center">
-                        <CheckCircle2 className="mx-auto mb-2 h-7 w-7 text-emerald-600" />
+                        <CheckCircle2 className="mx-auto mb-2 h-7 w-7 text-blue-600" />
                         <div className="text-[14px] font-semibold text-neutral-900">
                           You&apos;re caught up!
                         </div>
@@ -1527,7 +1522,7 @@ export default function CustomerProfileView({
                               type="checkbox"
                               checked={t.completed}
                               onChange={() => toggleCustomerTask(t.id)}
-                              className="h-4 w-4 rounded accent-emerald-800"
+                              className="h-4 w-4 rounded accent-blue-700"
                             />
                             <span
                               className={
@@ -1605,7 +1600,7 @@ export default function CustomerProfileView({
                       value={taskName}
                       onChange={(e) => setTaskName(e.target.value)}
                       placeholder="e.g. Send Q4 renewal proposal"
-                      className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-neutral-900 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1616,7 +1611,7 @@ export default function CustomerProfileView({
                       rows={3}
                       value={taskDesc}
                       onChange={(e) => setTaskDesc(e.target.value)}
-                      className="w-full rounded-lg border border-neutral-200 p-2.5 focus:border-neutral-900 focus:outline-none"
+                      className="w-full rounded-lg border border-neutral-200 p-2.5 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1626,7 +1621,7 @@ export default function CustomerProfileView({
                     <select
                       value={taskAssign}
                       onChange={(e) => setTaskAssign(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 focus:border-neutral-900 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="Workspace Admin">Workspace Admin</option>
                       <option value="Accounts Receivable">Accounts Receivable</option>
@@ -1642,7 +1637,7 @@ export default function CustomerProfileView({
                         type="date"
                         value={taskDate}
                         onChange={(e) => setTaskDate(e.target.value)}
-                        className="h-9 w-full rounded-lg border border-neutral-200 px-3 tabular-nums focus:border-neutral-900 focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-neutral-200 px-3 tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1656,7 +1651,7 @@ export default function CustomerProfileView({
                             e.target.value as '-' | 'High' | 'Medium' | 'Low'
                           )
                         }
-                        className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 focus:border-neutral-900 focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 focus:border-blue-700 focus:outline-none"
                       >
                         <option value="-">-</option>
                         <option value="High">High</option>
@@ -1721,7 +1716,7 @@ export default function CustomerProfileView({
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-emerald-800 px-5 py-2 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="rounded-none bg-blue-700 px-5 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save
                   </button>
@@ -1818,7 +1813,7 @@ export default function CustomerProfileView({
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-emerald-800 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Record payment
                   </button>
@@ -1929,7 +1924,7 @@ export default function CustomerProfileView({
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-emerald-800 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Save template
                   </button>
@@ -1993,7 +1988,7 @@ export default function CustomerProfileView({
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Submit
                   </button>

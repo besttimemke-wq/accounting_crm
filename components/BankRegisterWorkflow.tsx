@@ -231,7 +231,7 @@ export default function BankRegisterWorkflow() {
             <div className="space-y-2">
               <Link
                 href="/chart-of-accounts"
-                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                className="inline-flex items-center gap-1 text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 <span>Back to Chart of Accounts</span>
@@ -245,7 +245,7 @@ export default function BankRegisterWorkflow() {
                   value={selectedAccount}
                   onChange={(e) => handleAccountSelect(e.target.value)}
                   aria-label="Select register account"
-                  className="h-9 rounded-lg border border-neutral-300 bg-white px-3 text-[13.5px] font-medium text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                  className="h-9 rounded-lg border border-neutral-300 bg-white px-3 text-[13.5px] font-medium text-neutral-950 focus:border-blue-700 focus:outline-none"
                 >
                   {registerAccounts.map((acc) => (
                     <option key={acc.id} value={acc.name}>
@@ -282,15 +282,15 @@ export default function BankRegisterWorkflow() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href={`/reconcile?account=${encodeURIComponent(selectedAccount)}`}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
-                <Scale className="h-3.5 w-3.5 text-emerald-700" />
+                <Scale className="h-3.5 w-3.5 text-blue-700" />
                 <span>Reconcile</span>
               </Link>
 
               <Link
                 href="/add-bank-deposit"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <Landmark className="h-3.5 w-3.5 text-neutral-600" />
                 <span>Bank Deposit</span>
@@ -317,7 +317,7 @@ export default function BankRegisterWorkflow() {
                 onClick={() => setFilterOpen((v) => !v)}
                 className={`inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium ${
                   txTypeFilter !== 'All' || reconcileFilter !== 'All'
-                    ? 'border-emerald-700 bg-emerald-50/60 text-emerald-900'
+                    ? 'border-blue-700 bg-blue-50/60 text-blue-800'
                     : 'border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50'
                 }`}
               >
@@ -380,7 +380,7 @@ export default function BankRegisterWorkflow() {
                     <button
                       type="button"
                       onClick={() => setFilterOpen(false)}
-                      className="h-7 rounded-lg bg-emerald-800 px-3 text-[12px] font-medium text-white hover:bg-emerald-900"
+                      className="h-7 rounded-none bg-blue-700 px-3 text-[12px] font-medium text-white hover:bg-blue-800"
                     >
                       Apply
                     </button>
@@ -396,7 +396,7 @@ export default function BankRegisterWorkflow() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search payee, ref, account, memo..."
-                className="h-9 w-64 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-none"
+                className="h-9 w-64 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -409,7 +409,7 @@ export default function BankRegisterWorkflow() {
           <div className="flex items-center gap-2">
             <Link
               href="/chart-of-accounts"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span>Chart of accounts</span>
@@ -417,7 +417,7 @@ export default function BankRegisterWorkflow() {
             <button
               type="button"
               onClick={() => setQuickAddOpen(true)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-800"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add entry</span>
@@ -457,7 +457,7 @@ export default function BankRegisterWorkflow() {
                       <button
                         type="button"
                         onClick={() => setQuickAddOpen(true)}
-                        className="font-semibold text-emerald-700 hover:underline"
+                        className="font-semibold text-blue-700 hover:underline"
                       >
                         Add entry
                       </button>{' '}
@@ -513,7 +513,7 @@ export default function BankRegisterWorkflow() {
                         {tx.payment > 0 ? fmtCurrency(tx.payment) : ''}
                       </td>
 
-                      <td className="whitespace-nowrap px-3.5 py-3 text-right font-medium text-emerald-700 tabular-nums">
+                      <td className="whitespace-nowrap px-3.5 py-3 text-right font-medium text-blue-700 tabular-nums">
                         {tx.deposit > 0 ? fmtCurrency(tx.deposit) : ''}
                       </td>
 
@@ -524,9 +524,9 @@ export default function BankRegisterWorkflow() {
                           title="Click to cycle status: Cleared (C) / Reconciled (R)"
                           className={`inline-flex h-6 w-6 items-center justify-center rounded border text-[11px] font-bold transition-colors ${
                             tx.reconcileStatus === 'R'
-                              ? 'border-emerald-700 bg-emerald-800 text-white'
+                              ? 'border-blue-700 bg-blue-700 text-white'
                               : tx.reconcileStatus === 'C'
-                                ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
+                                ? 'border-blue-600 bg-blue-50 text-blue-700'
                                 : 'border-neutral-300 bg-white text-neutral-400 hover:border-neutral-400'
                           }`}
                         >
@@ -567,7 +567,7 @@ export default function BankRegisterWorkflow() {
                 setNewTxType('Expense');
                 setQuickAddOpen(true);
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-l-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+              className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
             >
               <Plus className="h-4 w-4" />
               <span>Add expense</span>
@@ -576,7 +576,7 @@ export default function BankRegisterWorkflow() {
               type="button"
               onClick={() => setAddMenuOpen((v) => !v)}
               aria-label="More register transaction options"
-              className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 bg-emerald-800 px-2.5 text-white hover:bg-emerald-900"
+              className="inline-flex h-9 items-center rounded-none border-l border-blue-700 bg-blue-700 px-2.5 text-white hover:bg-blue-800"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -637,7 +637,7 @@ export default function BankRegisterWorkflow() {
             </span>
             <Link
               href={`/reconcile?account=${encodeURIComponent(selectedAccount)}`}
-              className="font-semibold text-emerald-700 hover:text-emerald-900"
+              className="font-semibold text-blue-700 hover:text-blue-800"
             >
               Reconcile {selectedAccount}
             </Link>
@@ -812,7 +812,7 @@ export default function BankRegisterWorkflow() {
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded-lg bg-emerald-800 px-5 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-5 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save entry
                   </button>

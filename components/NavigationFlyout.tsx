@@ -8,11 +8,8 @@ import {
   Megaphone,
   ShoppingBag,
   PenTool,
-  Package,
   DollarSign,
   Users,
-  MessageSquare,
-  Link2,
   PlusSquare,
   Layers,
   Image as ImageIcon,
@@ -20,6 +17,11 @@ import {
   ChevronRight,
   Zap,
   PanelLeftOpen,
+  CheckSquare,
+  Headphones,
+  Truck,
+  BarChart2,
+  Settings,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -27,16 +29,16 @@ import {
   FLYOUT_MODULES,
   FLYOUT_QUICK_LAUNCH,
   getRouteForActionId,
+  type CanonicalSectionId,
   type FlyoutModuleCard,
   type FlyoutQuickLaunchItem,
-  type RailSectionId,
 } from '@/lib/dashboard-data';
 
 interface NavigationFlyoutProps {
   open: boolean;
   onClose: () => void;
   onNavigateRoute: (route: string) => void;
-  onSelectSection: (section: RailSectionId) => void;
+  onSelectSection: (section: CanonicalSectionId) => void;
   onTriggerAction: (label: string, actionId: string) => void;
   onOpenMobileSidebar?: () => void;
 }
@@ -46,14 +48,15 @@ const MODULE_ICON_MAP: Record<
   React.ComponentType<{ className?: string }>
 > = {
   LayoutGrid,
-  Megaphone,
-  ShoppingBag,
-  PenTool,
-  Package,
+  CheckSquare,
   DollarSign,
   Users,
-  MessageSquare,
-  Link2,
+  PenTool,
+  Headphones,
+  Megaphone,
+  Truck,
+  BarChart2,
+  Settings,
 };
 
 const QUICK_LAUNCH_ICON_MAP: Record<
@@ -65,20 +68,6 @@ const QUICK_LAUNCH_ICON_MAP: Record<
   Layers,
   Image: ImageIcon,
   MessageCircle,
-};
-
-const MODULE_ICON_TONE: Record<FlyoutModuleCard['badgeTone'], string> = {
-  emerald: 'bg-emerald-50 text-emerald-800 border-emerald-200/70',
-  amber: 'bg-amber-50 text-amber-800 border-amber-200/70',
-  blue: 'bg-blue-50 text-blue-800 border-blue-200/70',
-  purple: 'bg-purple-50 text-purple-800 border-purple-200/70',
-};
-
-const BADGE_TEXT_TONE: Record<FlyoutModuleCard['badgeTone'], string> = {
-  emerald: 'text-emerald-800',
-  amber: 'text-amber-800',
-  blue: 'text-blue-700',
-  purple: 'text-purple-700',
 };
 
 export default function NavigationFlyout({
@@ -180,22 +169,22 @@ export default function NavigationFlyout({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.985, y: 8 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 flex h-[92vh] w-full max-w-[1380px] flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl"
+            className="relative z-10 flex h-[92vh] w-full max-w-[1380px] flex-col overflow-hidden rounded-none border border-slate-200 bg-white shadow-2xl"
           >
             {/* Flyout Top Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 py-3.5 sm:px-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6">
               <div className="flex items-center gap-3 shrink-0">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-900 text-white">
+                <span className="flex h-9 w-9 items-center justify-center rounded-none bg-blue-700 text-white">
                   <LayoutGrid className="h-4.5 w-4.5" />
                 </span>
-                <h2 className="text-[17px] font-semibold tracking-tight text-neutral-950">
+                <h2 className="text-[17px] font-semibold tracking-tight text-slate-900">
                   Navigation
                 </h2>
               </div>
 
               <div className="order-3 w-full md:order-2 md:max-w-lg md:flex-1">
-                <div className="relative flex items-center rounded-lg border border-neutral-200 bg-neutral-100/75 px-3 py-1.5 transition-colors focus-within:border-neutral-400 focus-within:bg-white">
-                  <Search className="mr-2 h-4 w-4 shrink-0 text-neutral-500" />
+                <div className="relative flex items-center rounded-none border border-slate-200 bg-slate-50 px-3 py-1.5 transition-colors focus-within:border-blue-700 focus-within:bg-white">
+                  <Search className="mr-2 h-4 w-4 shrink-0 text-slate-500" />
                   <input
                     ref={inputRef}
                     type="text"
@@ -203,23 +192,23 @@ export default function NavigationFlyout({
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Jump to module, tool, ledger, or queue... (Cmd+K)"
                     aria-label="Search navigation modules and routes"
-                    className="w-full bg-transparent text-[13px] text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
+                    className="w-full bg-transparent text-[13px] text-slate-900 placeholder:text-slate-500 focus:outline-none"
                   />
                   {query && (
                     <button
                       type="button"
                       onClick={() => setQuery('')}
                       aria-label="Clear search"
-                      className="mr-1.5 text-neutral-400 hover:text-neutral-700"
+                      className="mr-1.5 text-slate-400 hover:text-slate-700"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
                   )}
                   <div className="hidden sm:flex items-center gap-1 shrink-0">
-                    <kbd className="rounded border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-500">
+                    <kbd className="rounded-none border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
                       ⌘K
                     </kbd>
-                    <kbd className="rounded border border-neutral-300 bg-white px-1.5 py-0.5 font-mono text-[10px] text-neutral-500">
+                    <kbd className="rounded-none border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">
                       ESC
                     </kbd>
                   </div>
@@ -234,7 +223,7 @@ export default function NavigationFlyout({
                       onClose();
                       onOpenMobileSidebar();
                     }}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50 lg:hidden"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-none border border-slate-200 bg-white px-2.5 text-[12px] font-medium text-slate-700 hover:bg-slate-50 lg:hidden"
                   >
                     <PanelLeftOpen className="h-3.5 w-3.5" />
                     <span>Sections</span>
@@ -244,7 +233,7 @@ export default function NavigationFlyout({
                   type="button"
                   onClick={onClose}
                   aria-label="Close navigation flyout"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
                 >
                   <X className="h-4.5 w-4.5" />
                 </button>
@@ -255,7 +244,7 @@ export default function NavigationFlyout({
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 py-2.5 sm:px-6">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
                 <span className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-wider text-neutral-500 uppercase">
-                  <Zap className="h-3 w-3 text-amber-600" />
+                  <Zap className="h-3 w-3 text-neutral-700" />
                   <span>Quick Launch</span>
                 </span>
 
@@ -266,7 +255,7 @@ export default function NavigationFlyout({
                       key={item.id}
                       type="button"
                       onClick={() => handleQuickLaunch(item)}
-                      className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-800 transition-colors hover:text-blue-700 whitespace-nowrap"
+                      className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-800 transition-colors hover:text-neutral-950 whitespace-nowrap"
                     >
                       <Icon className="h-3.5 w-3.5 text-neutral-500" />
                       <span>{item.label}</span>
@@ -284,7 +273,6 @@ export default function NavigationFlyout({
 
             {/* Grid Content */}
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
-              {/* Direct Route / Action Search Matches */}
               {matchingQuickActions.length > 0 && (
                 <div className="rounded-xl border border-neutral-200 bg-white p-3.5">
                   <div className="mb-2 text-[11px] font-semibold tracking-wider text-neutral-500 uppercase">
@@ -324,44 +312,40 @@ export default function NavigationFlyout({
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="mt-2 text-[12.5px] font-medium text-blue-700 hover:underline"
+                    className="mt-2 text-[12.5px] font-medium text-neutral-800 hover:underline"
                   >
                     Reset search filter
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                   {filteredModules.map((mod) => {
                     const Icon = MODULE_ICON_MAP[mod.iconName];
                     return (
                       <section
                         key={mod.id}
                         aria-label={mod.title}
-                        className="flex h-full flex-col rounded-xl border border-neutral-200 bg-white transition-colors hover:border-neutral-300"
+                        className="flex h-full flex-col rounded-none border border-slate-200 bg-white transition-colors hover:border-blue-300"
                       >
-                        <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-2.5">
+                        <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <span
-                              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border ${MODULE_ICON_TONE[mod.badgeTone]}`}
-                            >
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-none border border-blue-200 bg-blue-50 text-blue-700">
                               <Icon className="h-4 w-4" />
                             </span>
-                            <h3 className="truncate text-[14px] font-semibold text-neutral-950">
+                            <h3 className="truncate text-[13.5px] font-semibold text-slate-900">
                               {mod.title}
                             </h3>
                           </div>
-                          <span
-                            className={`shrink-0 pt-0.5 text-[11px] font-semibold tracking-wide uppercase ${BADGE_TEXT_TONE[mod.badgeTone]}`}
-                          >
+                          <span className="shrink-0 pt-0.5 text-[10.5px] font-semibold tracking-wide uppercase text-slate-500">
                             {mod.badge}
                           </span>
                         </div>
 
-                        <p className="min-h-[48px] px-5 pb-3 text-[12px] leading-relaxed text-neutral-500">
+                        <p className="min-h-[42px] px-4 pb-3 text-[12px] leading-relaxed text-slate-500">
                           {mod.description}
                         </p>
 
-                        <div className="flex-1 space-y-0.5 px-5 pb-3">
+                        <div className="flex-1 space-y-0.5 px-4 pb-3">
                           {mod.links.map((link) => (
                             <button
                               key={link.id}
@@ -374,27 +358,27 @@ export default function NavigationFlyout({
                                   onSelectSection(link.section);
                                 }
                               }}
-                              className="group flex w-full items-center justify-between rounded-md py-1.5 text-left text-[12.5px] text-neutral-800 transition-colors hover:text-blue-700"
+                              className="group flex w-full items-center justify-between rounded-none py-1.5 text-left text-[12.5px] text-slate-800 transition-colors hover:text-blue-700"
                             >
                               <span className="flex items-center gap-2 truncate">
-                                <ChevronRight className="h-3.5 w-3.5 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-700" />
+                                <ChevronRight className="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-blue-700" />
                                 <span className="truncate">{link.label}</span>
                               </span>
-                              <span className="ml-2 shrink-0 text-[12px] text-neutral-500 tabular-nums">
+                              <span className="ml-2 shrink-0 text-[11.5px] text-slate-500 tabular-nums">
                                 {link.count}
                               </span>
                             </button>
                           ))}
                         </div>
 
-                        <div className="mt-auto flex items-center justify-between border-t border-neutral-100 px-5 py-3 text-[11.5px] text-neutral-500">
+                        <div className="mt-auto flex items-center justify-between border-t border-slate-100 px-4 py-2.5 text-[11.5px] text-slate-500">
                           <span className="tabular-nums">{mod.footerSummary}</span>
                           <button
                             type="button"
                             onClick={() => handleModuleExplore(mod)}
                             className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline"
                           >
-                            <span>Explore</span>
+                            <span>Open</span>
                             <ChevronRight className="h-3.5 w-3.5" />
                           </button>
                         </div>

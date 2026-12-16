@@ -231,7 +231,7 @@ export default function DashboardOverview({
             <button
               type="button"
               onClick={onRefresh}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap shrink-0"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap shrink-0"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 text-neutral-600 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -242,7 +242,7 @@ export default function DashboardOverview({
             <button
               type="button"
               onClick={onOpenActionsPanel}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap shrink-0"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap shrink-0"
             >
               <Plus className="h-3.5 w-3.5 text-neutral-600" />
               <span>Create actions</span>
@@ -251,7 +251,7 @@ export default function DashboardOverview({
             <button
               type="button"
               onClick={onOpenCustomize}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-900 bg-neutral-900 px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-neutral-800 whitespace-nowrap shrink-0"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-blue-700 bg-blue-700 px-3 text-[12.5px] font-medium text-white transition-colors hover:bg-blue-800 whitespace-nowrap shrink-0"
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
               <span>Customize</span>
@@ -310,7 +310,7 @@ export default function DashboardOverview({
                   key={act.id}
                   type="button"
                   onClick={() => onTriggerAction(act.label, act.id)}
-                  className="inline-flex h-8 items-center rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-50 whitespace-nowrap shrink-0"
+                  className="inline-flex h-8 items-center rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:border-neutral-300 hover:bg-neutral-50 whitespace-nowrap shrink-0"
                 >
                   {act.label}
                 </button>
@@ -369,7 +369,7 @@ export default function DashboardOverview({
                     <button
                       type="button"
                       onClick={() => onOpenDetail('payments')}
-                      className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-emerald-700 hover:text-emerald-800 hover:underline"
+                      className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-blue-700 hover:text-blue-700 hover:underline"
                     >
                       <Zap className="h-3.5 w-3.5" />
                       <span>Activate payments</span>
@@ -379,7 +379,7 @@ export default function DashboardOverview({
                   <button
                     type="button"
                     onClick={() => onTriggerAction('Get paid online', 'get-paid-online')}
-                    className="mt-4 inline-flex h-8 w-full items-center justify-between rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+                    className="mt-4 inline-flex h-8 w-full items-center justify-between rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap"
                   >
                     <span>Request payment</span>
                     <ChevronDown className="h-3.5 w-3.5 text-neutral-400" />
@@ -387,7 +387,7 @@ export default function DashboardOverview({
                 </div>
 
                 {/* Not Paid */}
-                <div className="flex flex-col justify-between rounded-lg border border-neutral-200 border-t-2 border-t-emerald-600 bg-white p-4">
+                <div className="flex flex-col justify-between rounded-lg border border-neutral-200 border-t-2 border-t-blue-600 bg-white p-4">
                   <div className="text-[11.5px] font-medium text-neutral-500">Not Paid</div>
                   <div className="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 tabular-nums">
                     {formatCurrency(metrics.notPaid * periodFactor)}
@@ -398,7 +398,7 @@ export default function DashboardOverview({
                 </div>
 
                 {/* Paid */}
-                <div className="flex flex-col justify-between rounded-lg border border-neutral-200 border-t-2 border-t-emerald-600 bg-white p-4">
+                <div className="flex flex-col justify-between rounded-lg border border-neutral-200 border-t-2 border-t-blue-600 bg-white p-4">
                   <div className="text-[11.5px] font-medium text-neutral-500">Paid</div>
                   <div className="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 tabular-nums">
                     {formatCurrency(metrics.paid * periodFactor)}
@@ -409,7 +409,7 @@ export default function DashboardOverview({
                 </div>
 
                 {/* Deposited */}
-                <div className="flex flex-col justify-between rounded-lg border border-neutral-200 border-t-2 border-t-emerald-600 bg-white p-4">
+                <div className="flex flex-col justify-between rounded-lg border border-neutral-200 border-t-2 border-t-blue-600 bg-white p-4">
                   <div className="text-[11.5px] font-medium text-neutral-500">Deposited</div>
                   <div className="mt-2 text-2xl font-semibold tracking-tight text-neutral-950 tabular-nums">
                     {formatCurrency(metrics.deposited * periodFactor)}
@@ -537,7 +537,7 @@ export default function DashboardOverview({
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-100">
                       <div
-                        className="h-full rounded-full bg-emerald-600 transition-all duration-300"
+                        className="h-full rounded-full bg-blue-600 transition-all duration-300"
                         style={{ width: `${(displayIncome / maxBar) * 100}%` }}
                       />
                     </div>
@@ -552,7 +552,7 @@ export default function DashboardOverview({
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-neutral-100">
                       <div
-                        className="h-full rounded-full bg-teal-700 transition-all duration-300"
+                        className="h-full rounded-full bg-blue-700 transition-all duration-300"
                         style={{ width: `${(displayExpenses / maxBar) * 100}%` }}
                       />
                     </div>

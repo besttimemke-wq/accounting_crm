@@ -345,7 +345,7 @@ export default function VendorCreditWorkflow() {
                   <select
                     value={line.category}
                     onChange={(e) => updateLine(line.id, { category: e.target.value })}
-                    className="h-8 w-full rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                    className="h-8 w-full rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   >
                     <option value="">Choose category</option>
                     {CREDIT_CATEGORIES.map((c) => (
@@ -361,7 +361,7 @@ export default function VendorCreditWorkflow() {
                     value={line.description}
                     onChange={(e) => updateLine(line.id, { description: e.target.value })}
                     placeholder="Description"
-                    className="h-8 w-full rounded border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                    className="h-8 w-full rounded border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   />
                 </td>
                 {enableTags && (
@@ -371,7 +371,7 @@ export default function VendorCreditWorkflow() {
                       value={line.tag}
                       onChange={(e) => updateLine(line.id, { tag: e.target.value })}
                       placeholder="Tag"
-                      className="h-8 w-full rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                      className="h-8 w-full rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     />
                   </td>
                 )}
@@ -383,7 +383,7 @@ export default function VendorCreditWorkflow() {
                     value={line.amount}
                     onChange={(e) => updateLine(line.id, { amount: e.target.value })}
                     placeholder="0.00"
-                    className="h-8 w-full rounded border border-neutral-300 bg-white px-2.5 text-right text-[12.5px] text-neutral-900 tabular-nums focus:border-emerald-700 focus:outline-none"
+                    className="h-8 w-full rounded border border-neutral-300 bg-white px-2.5 text-right text-[12.5px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </td>
                 <td className="px-2 py-1.5">
@@ -417,7 +417,7 @@ export default function VendorCreditWorkflow() {
           <button
             type="button"
             onClick={handleAddLines}
-            className="h-8 rounded border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+            className="h-8 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
           >
             Add lines
           </button>
@@ -448,7 +448,7 @@ export default function VendorCreditWorkflow() {
           value={memo}
           onChange={(e) => setMemo(e.target.value)}
           placeholder="Notes or reference details for this vendor credit..."
-          className="min-h-[100px] rounded-lg border border-neutral-300 bg-white p-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+          className="min-h-[100px] rounded-lg border border-neutral-300 bg-white p-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
         />
       </div>
 
@@ -475,7 +475,7 @@ export default function VendorCreditWorkflow() {
         <button
           type="button"
           onClick={() => attachmentInputRef.current?.click()}
-          className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-6 text-center hover:border-emerald-700"
+          className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-6 text-center hover:border-blue-700"
         >
           <Paperclip className="mb-1 h-4 w-4 text-neutral-500" />
           <span className="text-[13px] font-medium text-neutral-800">Add attachment</span>
@@ -565,7 +565,7 @@ export default function VendorCreditWorkflow() {
             onClick={() => setSparklesOpen((s) => !s)}
             title="Smart suggestions"
             aria-label="Smart suggestions"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-emerald-700 hover:bg-neutral-100"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-blue-700 hover:bg-neutral-100"
           >
             <Sparkles className="h-4 w-4" />
           </button>
@@ -586,7 +586,7 @@ export default function VendorCreditWorkflow() {
       {sparklesOpen && (
         <div className="border-b border-neutral-200 bg-white px-4 py-2.5 text-[12.5px] text-neutral-700 sm:px-8 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
+            <Sparkles className="h-3.5 w-3.5 text-blue-700" />
             <span>
               Tip: Credits recorded here automatically reduce the vendor&apos;s open balance on the
               Vendors hub and Pay Bills screen.
@@ -614,7 +614,7 @@ export default function VendorCreditWorkflow() {
                 type="text"
                 value={templateName}
                 onChange={(e) => setTemplateName(e.target.value)}
-                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -627,7 +627,7 @@ export default function VendorCreditWorkflow() {
                     e.target.value as 'Scheduled' | 'Reminder' | 'Unscheduled'
                   )
                 }
-                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
               >
                 <option value="Scheduled">Scheduled</option>
                 <option value="Reminder">Reminder</option>
@@ -644,7 +644,7 @@ export default function VendorCreditWorkflow() {
                 min="0"
                 value={daysInAdvance}
                 onChange={(e) => setDaysInAdvance(e.target.value)}
-                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
           </div>
@@ -743,7 +743,7 @@ export default function VendorCreditWorkflow() {
                   setVendorMenuOpen(true);
                 }}
                 placeholder="Choose a vendor"
-                className="h-9 w-full rounded border border-neutral-300 bg-white pl-3 pr-8 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                className="h-9 w-full rounded border border-neutral-300 bg-white pl-3 pr-8 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               />
               <button
                 type="button"
@@ -768,7 +768,7 @@ export default function VendorCreditWorkflow() {
                       setVendorMenuOpen(false);
                       setAddVendorModalOpen(true);
                     }}
-                    className="flex w-full items-center gap-1.5 border-b border-neutral-100 px-3 py-2 text-left text-[13px] font-semibold text-emerald-700 hover:bg-neutral-50"
+                    className="flex w-full items-center gap-1.5 border-b border-neutral-100 px-3 py-2 text-left text-[13px] font-semibold text-blue-700 hover:bg-neutral-50"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add new</span>
@@ -809,7 +809,7 @@ export default function VendorCreditWorkflow() {
               value={mailingAddress}
               onChange={(e) => setMailingAddress(e.target.value)}
               rows={3}
-              className="rounded border border-neutral-300 bg-white p-2.5 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+              className="rounded border border-neutral-300 bg-white p-2.5 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -821,7 +821,7 @@ export default function VendorCreditWorkflow() {
               type="text"
               value={paymentDate}
               onChange={(e) => setPaymentDate(e.target.value)}
-              className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+              className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -832,7 +832,7 @@ export default function VendorCreditWorkflow() {
               value={refNo}
               onChange={(e) => setRefNo(e.target.value)}
               placeholder="Optional reference"
-              className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+              className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -844,7 +844,7 @@ export default function VendorCreditWorkflow() {
                 value={tagsField}
                 onChange={(e) => setTagsField(e.target.value)}
                 placeholder="Start typing to add a tag"
-                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
               />
             </div>
           )}
@@ -899,7 +899,7 @@ export default function VendorCreditWorkflow() {
           <button
             type="button"
             onClick={handleSaveRecurringTemplate}
-            className="h-9 rounded bg-emerald-700 px-4 text-[13px] font-semibold text-white hover:bg-emerald-800"
+            className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-semibold text-white hover:bg-blue-700"
           >
             Save template
           </button>
@@ -913,11 +913,11 @@ export default function VendorCreditWorkflow() {
               Save
             </button>
 
-            <div className="relative inline-flex rounded bg-emerald-700 text-white">
+            <div className="relative inline-flex rounded-none bg-blue-700 text-white">
               <button
                 type="button"
                 onClick={() => handleSaveCredit('close')}
-                className="h-9 rounded-l px-4 text-[13px] font-semibold hover:bg-emerald-800"
+                className="h-9 rounded-l px-4 text-[13px] font-semibold hover:bg-blue-700"
               >
                 Save and close
               </button>
@@ -925,7 +925,7 @@ export default function VendorCreditWorkflow() {
                 type="button"
                 onClick={() => setSaveMenuOpen((o) => !o)}
                 aria-label="More save options"
-                className="flex h-9 items-center justify-center rounded-r border-l border-emerald-600 px-2.5 hover:bg-emerald-800"
+                className="flex h-9 items-center justify-center rounded-r border-l border-blue-600 px-2.5 hover:bg-blue-700"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -1010,7 +1010,7 @@ export default function VendorCreditWorkflow() {
                     type="checkbox"
                     checked={enableTags}
                     onChange={(e) => setEnableTags(e.target.checked)}
-                    className="h-4 w-4 accent-emerald-700"
+                    className="h-4 w-4 accent-blue-700"
                   />
                 </label>
               </div>
@@ -1018,7 +1018,7 @@ export default function VendorCreditWorkflow() {
                 <button
                   type="button"
                   onClick={() => setChooseWhatYouUseOpen(false)}
-                  className="rounded bg-emerald-700 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-emerald-800"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-semibold text-white hover:bg-blue-700"
                 >
                   Done
                 </button>
@@ -1090,7 +1090,7 @@ export default function VendorCreditWorkflow() {
                   </button>
                   <button
                     type="submit"
-                    className="rounded bg-emerald-700 px-4 py-1.5 text-[13px] font-semibold text-white"
+                    className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-semibold text-white"
                   >
                     Save
                   </button>
@@ -1150,7 +1150,7 @@ export default function VendorCreditWorkflow() {
                   </button>
                   <button
                     type="submit"
-                    className="rounded bg-emerald-700 px-4 py-1.5 text-[12.5px] font-semibold text-white"
+                    className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-semibold text-white"
                   >
                     Submit
                   </button>
@@ -1193,7 +1193,7 @@ export default function VendorCreditWorkflow() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(false)}
-                  className="rounded bg-emerald-700 px-4 py-1.5 text-[12.5px] font-semibold text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-semibold text-white"
                 >
                   Got it
                 </button>

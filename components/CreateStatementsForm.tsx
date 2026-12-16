@@ -241,7 +241,7 @@ export default function CreateStatementsForm({
                 type="date"
                 value={statementDate}
                 onChange={(e) => setStatementDate(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -258,7 +258,7 @@ export default function CreateStatementsForm({
                 onChange={(e) =>
                   setStatementType(e.target.value as StatementTypeOption)
                 }
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               >
                 <option value="Balance Forward">Balance Forward</option>
                 <option value="Open Item (Last 365 days)">Open Item (Last 365 days)</option>
@@ -279,7 +279,7 @@ export default function CreateStatementsForm({
                 onChange={(e) =>
                   setBalanceStatus(e.target.value as BalanceStatusOption)
                 }
-                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               >
                 <option value="Open">Open</option>
                 <option value="All">All</option>
@@ -301,7 +301,7 @@ export default function CreateStatementsForm({
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-800 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
@@ -317,7 +317,7 @@ export default function CreateStatementsForm({
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-800 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
               </>
@@ -347,7 +347,7 @@ export default function CreateStatementsForm({
                       aria-label="Select all recipients"
                       checked={allSelected}
                       onChange={toggleSelectAll}
-                      className="h-4 w-4 rounded accent-emerald-800 cursor-pointer"
+                      className="h-4 w-4 rounded-none accent-blue-700 cursor-pointer"
                     />
                   </th>
                   <th className="px-4 py-3">Recipients</th>
@@ -379,7 +379,7 @@ export default function CreateStatementsForm({
                       <tr
                         key={cust.id}
                         className={`transition-colors hover:bg-neutral-50/70 ${
-                          checked ? 'bg-emerald-50/20' : ''
+                          checked ? 'bg-blue-50/20' : ''
                         }`}
                       >
                         <td className="px-4 py-3 text-center">
@@ -388,7 +388,7 @@ export default function CreateStatementsForm({
                             aria-label={`Select ${cust.displayName}`}
                             checked={checked}
                             onChange={() => toggleRow(cust.id)}
-                            className="h-4 w-4 rounded accent-emerald-800 cursor-pointer"
+                            className="h-4 w-4 rounded accent-blue-700 cursor-pointer"
                           />
                         </td>
                         <td className="px-4 py-3 font-medium text-neutral-900">
@@ -412,7 +412,7 @@ export default function CreateStatementsForm({
                               }));
                             }}
                             placeholder="Enter email address"
-                            className="h-8 w-full max-w-sm rounded-lg border border-neutral-300 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                            className="h-8 w-full max-w-sm rounded-lg border border-neutral-300 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                           />
                         </td>
                         <td className="px-4 py-3 text-right font-medium text-neutral-950 tabular-nums">
@@ -475,7 +475,7 @@ export default function CreateStatementsForm({
             <button
               type="button"
               onClick={() => handleSave('sent', 'close')}
-              className="h-9 rounded-l-lg bg-emerald-900 px-4 text-[13px] font-medium text-white transition-colors hover:bg-emerald-950 whitespace-nowrap"
+              className="h-9 rounded-l-lg bg-blue-800 px-4 text-[13px] font-medium text-white transition-colors hover:bg-blue-900 whitespace-nowrap"
             >
               Save and send
             </button>
@@ -483,7 +483,7 @@ export default function CreateStatementsForm({
               type="button"
               aria-label="More save options"
               onClick={() => setSendMenuOpen((v) => !v)}
-              className="flex h-9 items-center justify-center rounded-r-lg border-l border-emerald-800 bg-emerald-900 px-2.5 text-white transition-colors hover:bg-emerald-950"
+              className="flex h-9 items-center justify-center rounded-r-lg border-l border-blue-700 bg-blue-800 px-2.5 text-white transition-colors hover:bg-blue-900"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -504,7 +504,7 @@ export default function CreateStatementsForm({
                     className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-[12.5px] text-neutral-800 hover:bg-neutral-100"
                   >
                     <span>Save and send</span>
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
+                    <Check className="h-3.5 w-3.5 text-blue-700" />
                   </button>
                   <button
                     type="button"
@@ -563,7 +563,7 @@ export default function CreateStatementsForm({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-neutral-900 px-3 text-[12.5px] font-medium text-white hover:bg-neutral-800"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-none bg-blue-700 px-3 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     <Printer className="h-3.5 w-3.5" />
                     <span>Print</span>
@@ -649,7 +649,7 @@ export default function CreateStatementsForm({
                 value={feedbackText}
                 onChange={(e) => setFeedbackText(e.target.value)}
                 placeholder="Share notes on Create Statements..."
-                className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-2.5 text-[13px] focus:border-neutral-900 focus:outline-none"
+                className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
               />
               <div className="flex justify-end gap-2">
                 <button
@@ -666,7 +666,7 @@ export default function CreateStatementsForm({
                     setFeedbackOpen(false);
                     showToast('Thanks for your feedback');
                   }}
-                  className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Submit
                 </button>
@@ -714,7 +714,7 @@ export default function CreateStatementsForm({
                 <button
                   type="button"
                   onClick={() => setHelpOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Got it
                 </button>

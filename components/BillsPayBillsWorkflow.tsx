@@ -719,16 +719,16 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => setViewMode('pay')}
-                className="inline-flex h-9 items-center rounded-lg border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center rounded-none border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
               >
                 Pay bills
               </button>
 
-              <div className="relative inline-flex rounded-lg bg-emerald-900 text-white">
+              <div className="relative inline-flex rounded-lg bg-blue-800 text-white">
                 <button
                   type="button"
                   onClick={() => openCreateBillView()}
-                  className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium hover:bg-emerald-950"
+                  className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium hover:bg-blue-900"
                 >
                   Add bill
                 </button>
@@ -736,7 +736,7 @@ export default function BillsPayBillsWorkflow({
                   type="button"
                   onClick={() => setAddBillDropdownOpen((o) => !o)}
                   aria-label="More add bill options"
-                  className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-800 px-2.5 hover:bg-emerald-950"
+                  className="inline-flex h-9 items-center rounded-none border-l border-blue-700 px-2.5 hover:bg-blue-900"
                 >
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
@@ -789,7 +789,7 @@ export default function BillsPayBillsWorkflow({
               }}
               title="Copy email address"
               aria-label="Copy forwarding email"
-              className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-white px-2.5 py-1 text-[12px] font-medium text-blue-800 hover:bg-blue-50"
+              className="inline-flex items-center gap-1 rounded-none border border-blue-200 bg-white px-2.5 py-1 text-[12px] font-medium text-blue-800 hover:bg-blue-50"
             >
               <ClipboardCopy className="h-3.5 w-3.5" />
               <span>Copy</span>
@@ -881,7 +881,7 @@ export default function BillsPayBillsWorkflow({
                     setFilterVendor(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="h-9 min-w-[140px] rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                  className="h-9 min-w-[140px] rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="All">All</option>
                   {availableVendors.map((v) => (
@@ -902,7 +902,7 @@ export default function BillsPayBillsWorkflow({
                     setFilterDateRange(e.target.value);
                     setDateChipVisible(e.target.value !== 'All Dates');
                   }}
-                  className="h-9 min-w-[140px] rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-800 focus:outline-none"
+                  className="h-9 min-w-[140px] rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="This Year">This Year</option>
                   <option value="Last 30 days">Last 30 days</option>
@@ -913,7 +913,7 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => setFilterPopoverOpen((o) => !o)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <Filter className="h-3.5 w-3.5" />
                 <span>Filters</span>
@@ -926,14 +926,14 @@ export default function BillsPayBillsWorkflow({
                 onClick={handleExportBillsCsv}
                 title="Export bills CSV"
                 aria-label="Export bills CSV"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <Download className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setSettingsDrawerOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <Settings className="h-3.5 w-3.5" />
                 <span>Customize</span>
@@ -1007,7 +1007,7 @@ export default function BillsPayBillsWorkflow({
                     <button
                       type="button"
                       onClick={() => setFilterPopoverOpen(false)}
-                      className="rounded-lg bg-emerald-900 px-3 py-1.5 text-[12px] font-medium text-white"
+                      className="rounded-lg bg-blue-800 px-3 py-1.5 text-[12px] font-medium text-white"
                     >
                       Apply
                     </button>
@@ -1019,7 +1019,7 @@ export default function BillsPayBillsWorkflow({
 
           {dateChipVisible && (
             <div className="flex flex-wrap gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 text-[12px] text-neutral-800">
+              <span className="inline-flex items-center gap-2 rounded-none border border-neutral-200 bg-white px-3 py-1 text-[12px] text-neutral-800">
                 <span>Bill Date: 01/01/2026-12/31/2026</span>
                 <button
                   type="button"
@@ -1115,7 +1115,7 @@ export default function BillsPayBillsWorkflow({
                             <button
                               type="button"
                               onClick={() => approveReviewBill(bill.id)}
-                              className="text-[12.5px] font-medium text-emerald-800 hover:underline"
+                              className="text-[12.5px] font-medium text-blue-700 hover:underline"
                             >
                               Approve
                             </button>
@@ -1451,7 +1451,7 @@ export default function BillsPayBillsWorkflow({
                                     </span>
                                     <span>
                                       <span className="text-neutral-500">Payment status: </span>
-                                      <span className="font-medium text-emerald-800">
+                                      <span className="font-medium text-blue-700">
                                         {matchedPayment?.status || 'Paid'}
                                       </span>
                                     </span>
@@ -1509,7 +1509,7 @@ export default function BillsPayBillsWorkflow({
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                className="inline-flex h-6 w-6 items-center justify-center rounded border border-neutral-300 bg-white disabled:opacity-40"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-none border border-neutral-300 bg-white disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -1522,7 +1522,7 @@ export default function BillsPayBillsWorkflow({
                 type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex h-6 w-6 items-center justify-center rounded border border-neutral-300 bg-white disabled:opacity-40"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-none border border-neutral-300 bg-white disabled:opacity-40"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -1559,7 +1559,7 @@ export default function BillsPayBillsWorkflow({
                   setBillNo(String(101 + bills.length));
                   showToast('Copied bill into new draft');
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 hover:bg-neutral-50"
               >
                 <Copy className="h-3.5 w-3.5" />
                 <span>Copy</span>
@@ -1567,7 +1567,7 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => setFeedbackOpen(true)}
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 hover:bg-neutral-50"
+                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 hover:bg-neutral-50"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>Give feedback</span>
@@ -1608,13 +1608,13 @@ export default function BillsPayBillsWorkflow({
                         setBillVendor(e.target.value);
                         setVendorDropdownOpen(true);
                       }}
-                      className="h-9 flex-1 rounded-l-lg border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-800 focus:outline-none"
+                      className="h-9 flex-1 rounded-l-lg border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => setVendorDropdownOpen((o) => !o)}
                       aria-label="Toggle vendor list"
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-r-lg border border-l-0 border-neutral-300 bg-white text-neutral-600 hover:bg-neutral-50"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-l-0 border-neutral-300 bg-white text-neutral-600 hover:bg-neutral-50"
                     >
                       <ChevronDown className="h-3.5 w-3.5" />
                     </button>
@@ -1657,7 +1657,7 @@ export default function BillsPayBillsWorkflow({
                                 setAddingVendor(false);
                                 setVendorDropdownOpen(false);
                               }}
-                              className="rounded bg-emerald-900 px-2.5 text-[11px] font-medium text-white"
+                              className="rounded bg-blue-800 px-2.5 text-[11px] font-medium text-white"
                             >
                               Add
                             </button>
@@ -1689,7 +1689,7 @@ export default function BillsPayBillsWorkflow({
                   <div className="text-neutral-600">Bill Pay ACH info</div>
                   <div className="text-neutral-600">
                     {vendorAchConfigured ? (
-                      <span className="font-medium text-emerald-800">
+                      <span className="font-medium text-blue-700">
                         Verified ACH ending in {achAccount.slice(-4) || '8420'}
                       </span>
                     ) : (
@@ -1788,7 +1788,7 @@ export default function BillsPayBillsWorkflow({
                     <button
                       type="button"
                       onClick={() => handleSaveCreateBill('schedule')}
-                      className="h-9 rounded-lg bg-emerald-900 px-3.5 text-[12.5px] font-medium text-white hover:bg-emerald-950"
+                      className="h-9 rounded-lg bg-blue-800 px-3.5 text-[12.5px] font-medium text-white hover:bg-blue-900"
                     >
                       Schedule online payment
                     </button>
@@ -1840,7 +1840,7 @@ export default function BillsPayBillsWorkflow({
                                 )
                               )
                             }
-                            className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-emerald-800 focus:bg-white focus:outline-none"
+                            className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-blue-700 focus:bg-white focus:outline-none"
                           />
                           {openCategoryRowId === line.id && (
                             <>
@@ -1874,7 +1874,7 @@ export default function BillsPayBillsWorkflow({
                                       setNewCategoryName('');
                                       setOpenCategoryRowId(null);
                                     }}
-                                    className="rounded bg-emerald-900 px-2 text-[11px] text-white"
+                                    className="rounded bg-blue-800 px-2 text-[11px] text-white"
                                   >
                                     Add
                                   </button>
@@ -1913,7 +1913,7 @@ export default function BillsPayBillsWorkflow({
                                 )
                               )
                             }
-                            className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-emerald-800 focus:bg-white focus:outline-none"
+                            className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-blue-700 focus:bg-white focus:outline-none"
                           />
                         </td>
                         <td className="px-3 py-2 text-right">
@@ -1930,7 +1930,7 @@ export default function BillsPayBillsWorkflow({
                                 )
                               )
                             }
-                            className="h-8 w-full rounded border border-transparent px-1.5 text-right text-[13px] tabular-nums focus:border-emerald-800 focus:bg-white focus:outline-none"
+                            className="h-8 w-full rounded border border-transparent px-1.5 text-right text-[13px] tabular-nums focus:border-blue-700 focus:bg-white focus:outline-none"
                           />
                         </td>
                         <td className="px-2 py-2 text-right">
@@ -2198,11 +2198,11 @@ export default function BillsPayBillsWorkflow({
               >
                 Save bill
               </button>
-              <div className="relative inline-flex rounded-lg bg-emerald-900 text-white">
+              <div className="relative inline-flex rounded-lg bg-blue-800 text-white">
                 <button
                   type="button"
                   onClick={() => handleSaveCreateBill('schedule')}
-                  className="h-9 rounded-l-lg px-4 text-[13px] font-medium hover:bg-emerald-950"
+                  className="h-9 rounded-l-lg px-4 text-[13px] font-medium hover:bg-blue-900"
                 >
                   Save and schedule payment
                 </button>
@@ -2210,7 +2210,7 @@ export default function BillsPayBillsWorkflow({
                   type="button"
                   onClick={() => setSaveBillMenuOpen((o) => !o)}
                   aria-label="More save actions"
-                  className="h-9 rounded-r-lg border-l border-emerald-800 px-2.5 hover:bg-emerald-950"
+                  className="h-9 rounded-r-lg border-l border-blue-700 px-2.5 hover:bg-blue-900"
                 >
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
@@ -2504,7 +2504,7 @@ export default function BillsPayBillsWorkflow({
                               )
                             )
                           }
-                          className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-emerald-800 focus:outline-none"
+                          className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-blue-700 focus:outline-none"
                         />
                       </td>
                       <td className="px-3 py-2">
@@ -2519,7 +2519,7 @@ export default function BillsPayBillsWorkflow({
                               )
                             )
                           }
-                          className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-emerald-800 focus:outline-none"
+                          className="h-8 w-full rounded border border-transparent px-1.5 text-[13px] focus:border-blue-700 focus:outline-none"
                         />
                       </td>
                       <td className="px-3 py-2 text-right">
@@ -2535,7 +2535,7 @@ export default function BillsPayBillsWorkflow({
                               )
                             )
                           }
-                          className="h-8 w-full rounded border border-transparent px-1.5 text-right text-[13px] tabular-nums focus:border-emerald-800 focus:outline-none"
+                          className="h-8 w-full rounded border border-transparent px-1.5 text-right text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                         />
                       </td>
                       <td className="px-2 py-2 text-center">
@@ -2628,7 +2628,7 @@ export default function BillsPayBillsWorkflow({
             <button
               type="button"
               onClick={handleSaveRecurringBillTemplate}
-              className="h-9 rounded-lg bg-emerald-900 px-4 text-[13px] font-medium text-white hover:bg-emerald-950"
+              className="h-9 rounded-none bg-blue-800 px-4 text-[13px] font-medium text-white hover:bg-blue-900"
             >
               Save template
             </button>
@@ -2660,7 +2660,7 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => setFeedbackOpen(true)}
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium"
+                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>Give feedback</span>
@@ -2743,7 +2743,7 @@ export default function BillsPayBillsWorkflow({
                                 setAddingPayAccount(false);
                                 setPayAccountDropdownOpen(false);
                               }}
-                              className="rounded bg-emerald-900 px-2 text-[11px] text-white"
+                              className="rounded bg-blue-800 px-2 text-[11px] text-white"
                             >
                               Add
                             </button>
@@ -2797,7 +2797,7 @@ export default function BillsPayBillsWorkflow({
                     type="checkbox"
                     checked={payPrintLater}
                     onChange={(e) => setPayPrintLater(e.target.checked)}
-                    className="h-4 w-4 rounded accent-emerald-800"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Print later</span>
                 </label>
@@ -2834,7 +2834,7 @@ export default function BillsPayBillsWorkflow({
                   </select>
                 </div>
                 {payDueChipVisible && (
-                  <span className="inline-flex h-9 items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 text-[12px]">
+                  <span className="inline-flex h-9 items-center gap-2 rounded-none border border-neutral-200 bg-white px-3 text-[12px]">
                     <span>Due Date: 11/22/2025-11/22/2026</span>
                     <button
                       type="button"
@@ -2853,21 +2853,21 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => setSettingsDrawerOpen(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-medium"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[13px] font-medium"
               >
                 <Settings className="h-3.5 w-3.5" />
                 <span>Customize</span>
               </button>
             </div>
 
-            {/* Multi-select floating bar */}
+            {/* Multi-select action bar */}
             {paySelectedCount > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-neutral-900 px-5 py-3 text-white shadow-lg">
+              <div className="flex flex-wrap items-center justify-between gap-4 rounded-none border border-blue-200 bg-blue-50 px-5 py-3 text-slate-900 shadow-xs">
                 <div>
-                  <div className="text-[13px] font-semibold">
+                  <div className="text-[13px] font-semibold text-slate-900">
                     {paySelectedCount} item{paySelectedCount === 1 ? '' : 's'} selected
                   </div>
-                  <div className="text-[11.5px] text-neutral-400">
+                  <div className="text-[11.5px] text-slate-600">
                     You can schedule up to 20 bills at a time.
                   </div>
                 </div>
@@ -2881,28 +2881,28 @@ export default function BillsPayBillsWorkflow({
                       const first = unpaidBillsForPay.find((b) => b.id === firstId);
                       openBillPaymentDetail(undefined, first?.vendor);
                     }}
-                    className="rounded-lg border border-neutral-600 px-3 py-1.5 text-[12px] font-medium hover:bg-neutral-800"
+                    className="rounded-none border border-slate-300 bg-white px-3 py-1.5 text-[12px] font-medium text-slate-800 hover:bg-slate-50"
                   >
                     Schedule payment
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSubmitPayBills('close')}
-                    className="rounded-lg border border-neutral-600 px-3 py-1.5 text-[12px] font-medium hover:bg-neutral-800"
+                    className="rounded-lg border border-neutral-600 px-3 py-1.5 text-[12px] font-medium hover:bg-blue-800"
                   >
                     Save and close
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSubmitPayBills('save')}
-                    className="rounded-lg border border-neutral-600 px-3 py-1.5 text-[12px] font-medium hover:bg-neutral-800"
+                    className="rounded-lg border border-neutral-600 px-3 py-1.5 text-[12px] font-medium hover:bg-blue-800"
                   >
                     Save
                   </button>
                   <button
                     type="button"
                     onClick={() => handleSubmitPayBills('print')}
-                    className="rounded-lg bg-emerald-800 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-emerald-700"
+                    className="rounded-none bg-blue-700 px-3 py-1.5 text-[12px] font-medium text-white hover:bg-blue-700"
                   >
                     Save and print
                   </button>
@@ -2975,7 +2975,7 @@ export default function BillsPayBillsWorkflow({
                             key={bill.id}
                             onClick={() => handleTogglePayRow(bill)}
                             className={`cursor-pointer ${
-                              isSelected ? 'bg-emerald-50/60' : 'bg-white hover:bg-neutral-50'
+                              isSelected ? 'bg-blue-50/60' : 'bg-white hover:bg-neutral-50'
                             }`}
                           >
                             <td
@@ -3036,7 +3036,7 @@ export default function BillsPayBillsWorkflow({
                                 }
                                 className={`h-8 w-24 rounded-md border bg-white px-2 text-right text-[13px] tabular-nums focus:outline-none ${
                                   numericPay > 0
-                                    ? 'border-emerald-800'
+                                    ? 'border-blue-700'
                                     : 'border-neutral-300'
                                 }`}
                               />
@@ -3174,7 +3174,7 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => handleSubmitPayBills('close')}
-                className="h-9 rounded-lg bg-emerald-900 px-4 text-[13px] font-medium text-white hover:bg-emerald-950"
+                className="h-9 rounded-lg bg-blue-800 px-4 text-[13px] font-medium text-white hover:bg-blue-900"
               >
                 Save and close
               </button>
@@ -3206,7 +3206,7 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => setFeedbackOpen(true)}
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium"
+                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>Give feedback</span>
@@ -3249,7 +3249,7 @@ export default function BillsPayBillsWorkflow({
                       <button
                         type="button"
                         onClick={() => setDetailPayeeOpen((o) => !o)}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-r-lg border border-l-0 border-neutral-300 bg-white"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-l-0 border-neutral-300 bg-white"
                       >
                         <ChevronDown className="h-3.5 w-3.5" />
                       </button>
@@ -3359,7 +3359,7 @@ export default function BillsPayBillsWorkflow({
                     type="text"
                     readOnly
                     value={formatMoney(detailTotalPaid)}
-                    className="h-9 w-32 rounded-lg border border-neutral-300 bg-white px-3 text-right text-[13px] font-medium tabular-nums"
+                    className="h-9 w-32 rounded-none border border-neutral-300 bg-white px-3 text-right text-[13px] font-medium tabular-nums"
                   />
                 </div>
               </div>
@@ -3373,7 +3373,7 @@ export default function BillsPayBillsWorkflow({
                     placeholder="Find Bill No."
                     className="h-8 w-44 rounded-lg border border-neutral-300 bg-white px-3 text-[13px]"
                   />
-                  <span className="inline-flex h-8 items-center rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700">
+                  <span className="inline-flex h-8 items-center rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700">
                     All
                   </span>
                 </div>
@@ -3456,7 +3456,7 @@ export default function BillsPayBillsWorkflow({
                                 [bill.id]: parseFloat(v) > 0,
                               }));
                             }}
-                            className="h-8 w-28 rounded-lg border border-neutral-300 bg-white px-2 text-right text-[13px] tabular-nums focus:border-emerald-800 focus:outline-none"
+                            className="h-8 w-28 rounded-lg border border-neutral-300 bg-white px-2 text-right text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                           />
                         </td>
                       </tr>
@@ -3528,7 +3528,7 @@ export default function BillsPayBillsWorkflow({
               )}
             </div>
 
-            <div className="relative inline-flex rounded-lg bg-emerald-900 text-white">
+            <div className="relative inline-flex rounded-lg bg-blue-800 text-white">
               <button
                 type="button"
                 onClick={() => {
@@ -3566,7 +3566,7 @@ export default function BillsPayBillsWorkflow({
                   setActiveTab('tab-paid');
                   setViewMode('landing');
                 }}
-                className="h-9 rounded-l-lg px-4 text-[13px] font-medium hover:bg-emerald-950"
+                className="h-9 rounded-l-lg px-4 text-[13px] font-medium hover:bg-blue-900"
               >
                 Save and close
               </button>
@@ -3574,7 +3574,7 @@ export default function BillsPayBillsWorkflow({
                 type="button"
                 onClick={() => setDetailSaveMenuOpen((o) => !o)}
                 aria-label="More save options"
-                className="h-9 rounded-r-lg border-l border-emerald-800 px-2.5 hover:bg-emerald-950"
+                className="h-9 rounded-r-lg border-l border-blue-700 px-2.5 hover:bg-blue-900"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -3700,7 +3700,7 @@ export default function BillsPayBillsWorkflow({
                       type="checkbox"
                       checked={alternateRows}
                       onChange={(e) => setAlternateRows(e.target.checked)}
-                      className="h-4 w-4 rounded accent-emerald-800"
+                      className="h-4 w-4 rounded accent-blue-700"
                     />
                     <span>Alternate row color</span>
                   </label>
@@ -3725,7 +3725,7 @@ export default function BillsPayBillsWorkflow({
                                 )
                               )
                             }
-                            className="h-4 w-4 rounded accent-emerald-800"
+                            className="h-4 w-4 rounded accent-blue-700"
                           />
                           <span>{col.label}</span>
                         </label>
@@ -3811,7 +3811,7 @@ export default function BillsPayBillsWorkflow({
                 <button
                   type="button"
                   onClick={() => fileUploadRef.current?.click()}
-                  className="mt-1 rounded-lg bg-emerald-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-emerald-950"
+                  className="mt-1 rounded-lg bg-blue-800 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-900"
                 >
                   Upload from this device
                 </button>
@@ -3856,7 +3856,7 @@ export default function BillsPayBillsWorkflow({
                   setEmailSettingsOpen(false);
                   showToast('Email intake settings saved');
                 }}
-                className="rounded-lg bg-emerald-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                className="rounded-lg bg-blue-800 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
               >
                 Save
               </button>
@@ -3912,7 +3912,7 @@ export default function BillsPayBillsWorkflow({
                   setAchModalOpen(false);
                   showToast('Saved vendor ACH payment info');
                 }}
-                className="rounded-lg bg-emerald-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                className="rounded-lg bg-blue-800 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
               >
                 Save ACH
               </button>
@@ -3956,7 +3956,7 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
               >
                 <Printer className="h-3.5 w-3.5" />
                 <span>Print</span>
@@ -3997,7 +3997,7 @@ export default function BillsPayBillsWorkflow({
                   setFeedbackOpen(false);
                   showToast('Feedback submitted');
                 }}
-                className="rounded-lg bg-emerald-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                className="rounded-lg bg-blue-800 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
               >
                 Submit
               </button>
@@ -4024,7 +4024,7 @@ export default function BillsPayBillsWorkflow({
               <button
                 type="button"
                 onClick={() => setHelpOpen(false)}
-                className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
               >
                 Got it
               </button>

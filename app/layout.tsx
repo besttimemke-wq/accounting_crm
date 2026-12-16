@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body
-        className="min-h-screen bg-white text-neutral-900 antialiased selection:bg-neutral-900 selection:text-white"
+        className="min-h-screen bg-white text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900"
         suppressHydrationWarning
       >
         <WorkspaceProvider>{children}</WorkspaceProvider>

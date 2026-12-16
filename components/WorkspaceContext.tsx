@@ -683,6 +683,104 @@ export interface CustomReportRecord {
   createdAt: string;
 }
 
+export type RoleCategory = 'Members' | 'Team' | 'Employees' | 'Contractors';
+
+export interface RolePermissionRow {
+  id: string;
+  label: string;
+  access: boolean;
+  view?: boolean;
+  create?: boolean;
+  edit?: boolean;
+  del?: boolean;
+  pay?: boolean;
+  approve?: boolean;
+  submit?: boolean;
+  note?: string;
+}
+
+export interface AccessRoleRecord {
+  id: string;
+  name: string;
+  description: string;
+  category: RoleCategory;
+  sections: Record<string, RolePermissionRow[]>;
+  updatedAt: string;
+}
+
+export type ShopAutomationMode =
+  | 'Manual'
+  | 'Automatically (1hr)'
+  | 'Automatically (24hr)'
+  | 'Automatically — Set time';
+
+export interface TimeEntryRecord {
+  id: string;
+  date: string;
+  person: string;
+  customerOrProject: string;
+  hours: string;
+  billable: boolean;
+  notes: string;
+}
+
+export interface WorkspaceSettingsState {
+  profile: {
+    name: string;
+    dateOfBirth: string;
+    occupation: string;
+    address: string;
+    email: string;
+    phone: string;
+    userId: string;
+    twoFactorEnabled: boolean;
+    passkeyEnabled: boolean;
+  };
+  businessInfo: {
+    businessName: string;
+    businessEmail: string;
+    businessAddress: string;
+  };
+  shop: {
+    defaultMarkupPct: string;
+    defaultProfitMarginPct: string;
+    shipFromAddress: string;
+    returnPolicyDays: string;
+    orderSubmissionMode: ShopAutomationMode;
+    orderSubmissionScheduledTime: string;
+    personalizedOrderMode: ShopAutomationMode;
+    personalizedScheduledTime: string;
+    packageInsertsEnabled: boolean;
+    giftMessagesEnabled: boolean;
+    brandingEnabled: boolean;
+  };
+  marketingSocial: {
+    appearance: 'Light monochrome' | 'Compact feed';
+    timeZone: string;
+    timeFormat: '12-hour' | '24-hour';
+  };
+  support: {
+    defaultPriority: 'Low' | 'Normal' | 'High' | 'Urgent';
+    defaultTicketType: 'Question' | 'Incident' | 'Order Issue' | 'Billing';
+    emailCustomerOnOpen: boolean;
+    autoAssign: boolean;
+    trackServiceLevels: boolean;
+    allowResetSla: boolean;
+    autocloseDays: string;
+    helpCenterPublic: boolean;
+    helpCenterGreeting: string;
+    helpCenterSubtitle: string;
+  };
+  notifications: {
+    teamActivity: boolean;
+    ordersProducts: boolean;
+    accountSecurity: boolean;
+    social: boolean;
+    support: boolean;
+  };
+  timeEntries: TimeEntryRecord[];
+}
+
 interface WorkspaceStateSnapshot {
   metrics: DashboardMetrics;
   entries: RegisterEntry[];
@@ -721,6 +819,8 @@ interface WorkspaceStateSnapshot {
   receiptForwardingEmail: string;
   favoriteReportIds: string[];
   customReports: CustomReportRecord[];
+  accessRoles: AccessRoleRecord[];
+  workspaceSettings: WorkspaceSettingsState;
   formLayoutConfig: FormLayoutConfig;
 }
 
@@ -1764,6 +1864,191 @@ const INITIAL_CUSTOM_REPORTS: CustomReportRecord[] = [
   },
 ];
 
+export const DEFAULT_ROLE_SECTIONS: Record<string, RolePermissionRow[]> = {
+  Sales: [
+    { id: 'sales-all', label: 'All access', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-invoices', label: 'Invoices', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-estimates', label: 'Estimates', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-receipt', label: 'Sales receipt', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-payments', label: 'Receive payments', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-credit-memo', label: 'Credit memo', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-refund', label: 'Refund receipt', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-delayed-credit', label: 'Delayed credit', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'sales-delayed-charge', label: 'Delayed charge', access: true, view: true, create: true, edit: true, del: true },
+  ],
+  Expenses: [
+    { id: 'exp-all', label: 'All access', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'exp-bills', label: 'Bills', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'exp-bill-pay', label: 'Bill Payments', access: true, view: true, create: true, edit: true, del: true, pay: false },
+    { id: 'exp-vendor-credit', label: 'Vendor credit', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'exp-cc-credit', label: 'Credit card credit', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'exp-expenses', label: 'Expenses', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'exp-checks', label: 'Checks', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'exp-print-checks', label: 'Print checks', access: false, note: 'No access' },
+    { id: 'exp-po', label: 'Purchase order', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'exp-claims', label: 'Expense claims', access: true, view: true, create: true, edit: true, del: true, submit: true },
+  ],
+  Inventory: [
+    { id: 'inv-items', label: 'Products & services', access: true, view: true, create: true, edit: true, del: true },
+    { id: 'inv-adjust', label: 'Inventory adjustments', access: true, view: true, create: true, edit: true, del: false },
+  ],
+  Lists: [
+    { id: 'list-customers', label: 'Customers & leads', access: true, view: true, create: true, edit: true, del: false },
+    { id: 'list-vendors', label: 'Vendors & suppliers', access: true, view: true, create: true, edit: true, del: false },
+    { id: 'list-coa', label: 'Chart of accounts', access: true, view: true, create: true, edit: true, del: false },
+  ],
+  Bookkeeping: [
+    { id: 'bk-register', label: 'Bank & ledger registers', access: true, view: true, create: true, edit: true, del: false },
+    { id: 'bk-reconcile', label: 'Reconcile accounts', access: true, view: true, create: true, edit: true, del: false },
+    { id: 'bk-journal', label: 'Journal entries', access: true, view: true, create: true, edit: true, del: false },
+    { id: 'bk-rules', label: 'Bank rules & feeds', access: true, view: true, create: true, edit: true, del: true },
+  ],
+  Budgets: [
+    { id: 'bud-manage', label: 'Operating budgets', access: true, view: true, create: true, edit: true, del: false },
+  ],
+  Reports: [
+    { id: 'rep-fin', label: 'Financial statements', access: true, view: true },
+    { id: 'rep-mgmt', label: 'Management & COA reports', access: true, view: true, create: true, edit: true },
+  ],
+  'Account management': [
+    { id: 'acc-company', label: 'Business info & profile', access: true, view: true, edit: false },
+    { id: 'acc-billing', label: 'Billing & connectors', access: false, view: false, edit: false },
+  ],
+  Social: [
+    { id: 'soc-create', label: 'Create social posts', access: true, view: true, create: true, edit: true, del: false },
+    { id: 'soc-publish', label: 'Publish & channel schedule', access: false, view: true, approve: false },
+  ],
+  Support: [
+    { id: 'sup-inbox', label: 'Inbox & tickets', access: true, view: true, create: true, edit: true, del: false },
+    { id: 'sup-sla', label: 'SLA & automations', access: false, view: true, edit: false },
+  ],
+  Security: [
+    { id: 'sec-roles', label: 'Roles & permissions', access: false, view: true, create: false, edit: false, del: false },
+    { id: 'sec-2fa', label: 'Login methods & 2FA', access: false, view: true, edit: false },
+  ],
+  'Data & privacy': [
+    { id: 'dp-export', label: 'Data exports & retention', access: true, view: true, create: true },
+  ],
+  'Audit log': [
+    { id: 'aud-view', label: 'Workspace activity history', access: true, view: true },
+  ],
+};
+
+const INITIAL_ACCESS_ROLES: AccessRoleRecord[] = [
+  {
+    id: 'role-junior-accountant',
+    name: 'Junior Accountant',
+    description: 'Bookkeeping, no money out',
+    category: 'Employees',
+    sections: DEFAULT_ROLE_SECTIONS,
+    updatedAt: '2026-12-14T10:00:00.000Z',
+  },
+  {
+    id: 'role-workspace-admin',
+    name: 'Workspace Admin',
+    description: 'Full financial, operations, and settings control',
+    category: 'Members',
+    sections: Object.fromEntries(
+      Object.entries(DEFAULT_ROLE_SECTIONS).map(([sec, rows]) => [
+        sec,
+        rows.map((r) => ({
+          ...r,
+          access: true,
+          view: true,
+          create: true,
+          edit: true,
+          del: true,
+          note: undefined,
+        })),
+      ])
+    ),
+    updatedAt: '2026-12-10T10:00:00.000Z',
+  },
+  {
+    id: 'role-operations-team',
+    name: 'Operations Lead',
+    description: 'Fulfillment, POD, and vendor bill entry',
+    category: 'Team',
+    sections: DEFAULT_ROLE_SECTIONS,
+    updatedAt: '2026-12-12T10:00:00.000Z',
+  },
+  {
+    id: 'role-bookkeeper-contractor',
+    name: 'External Bookkeeper',
+    description: 'Reconciliation, journal entries, and tax preparation',
+    category: 'Contractors',
+    sections: DEFAULT_ROLE_SECTIONS,
+    updatedAt: '2026-12-13T10:00:00.000Z',
+  },
+];
+
+const DEFAULT_WORKSPACE_SETTINGS: WorkspaceSettingsState = {
+  profile: {
+    name: 'Darin M.',
+    dateOfBirth: '1988-05-14',
+    occupation: 'Managing Partner',
+    address: '2150 Market St, Suite 400, San Francisco, CA 94114',
+    email: 'admin@managekube.com',
+    phone: '+1 (415) 555-0192',
+    userId: 'darin.managekube',
+    twoFactorEnabled: true,
+    passkeyEnabled: false,
+  },
+  businessInfo: {
+    businessName: 'ManageKube LLC',
+    businessEmail: 'finance@managekube.com',
+    businessAddress: '2150 Market St, Suite 400, San Francisco, CA 94114',
+  },
+  shop: {
+    defaultMarkupPct: '45',
+    defaultProfitMarginPct: '32',
+    shipFromAddress: '2150 Market St, Dock B, San Francisco, CA 94114',
+    returnPolicyDays: '30',
+    orderSubmissionMode: 'Manual',
+    orderSubmissionScheduledTime: '17:00',
+    personalizedOrderMode: 'Manual',
+    personalizedScheduledTime: '17:00',
+    packageInsertsEnabled: true,
+    giftMessagesEnabled: true,
+    brandingEnabled: true,
+  },
+  marketingSocial: {
+    appearance: 'Light monochrome',
+    timeZone: 'America/Los_Angeles (PST)',
+    timeFormat: '12-hour',
+  },
+  support: {
+    defaultPriority: 'Normal',
+    defaultTicketType: 'Question',
+    emailCustomerOnOpen: true,
+    autoAssign: true,
+    trackServiceLevels: true,
+    allowResetSla: false,
+    autocloseDays: '7',
+    helpCenterPublic: true,
+    helpCenterGreeting: 'How can ManageKube help?',
+    helpCenterSubtitle: 'Search documentation or open a support ticket.',
+  },
+  notifications: {
+    teamActivity: true,
+    ordersProducts: true,
+    accountSecurity: true,
+    social: false,
+    support: true,
+  },
+  timeEntries: [
+    {
+      id: 'te-1',
+      date: '2026-12-14',
+      person: 'Darin M.',
+      customerOrProject: 'Sample Customer — Q4 Audit',
+      hours: '2.50',
+      billable: true,
+      notes: 'Reviewed account reconciliations and chart of accounts.',
+    },
+  ],
+};
+
 const DEFAULT_LEDGER_STATE: WorkspaceStateSnapshot = {
   metrics: {
     notPaid: 5.0,
@@ -1810,6 +2095,8 @@ const DEFAULT_LEDGER_STATE: WorkspaceStateSnapshot = {
   receiptForwardingEmail: DEFAULT_RECEIPT_FORWARDING_EMAIL,
   favoriteReportIds: DEFAULT_FAVORITE_REPORT_IDS,
   customReports: INITIAL_CUSTOM_REPORTS,
+  accessRoles: INITIAL_ACCESS_ROLES,
+  workspaceSettings: DEFAULT_WORKSPACE_SETTINGS,
   formLayoutConfig: DEFAULT_FORM_LAYOUT_CONFIG,
 };
 const DEFAULT_LEDGER_JSON = JSON.stringify(DEFAULT_LEDGER_STATE);
@@ -1887,6 +2174,8 @@ interface WorkspaceContextValue {
   receiptForwardingEmail: string;
   favoriteReportIds: string[];
   customReports: CustomReportRecord[];
+  accessRoles: AccessRoleRecord[];
+  workspaceSettings: WorkspaceSettingsState;
   formLayoutConfig: FormLayoutConfig;
   saveWidgets: (next: Record<string, boolean>) => void;
   saveFavorites: (ids: string[]) => void;
@@ -2025,6 +2314,10 @@ interface WorkspaceContextValue {
     dateRange?: CustomReportRecord['dateRange'];
   }) => CustomReportRecord;
   deleteCustomReport: (reportId: string) => void;
+  saveAccessRole: (role: Omit<AccessRoleRecord, 'id' | 'updatedAt'> & { id?: string }) => AccessRoleRecord;
+  deleteAccessRole: (roleId: string) => void;
+  saveWorkspaceSettings: (patch: Partial<WorkspaceSettingsState>) => void;
+  addTimeEntry: (entry: Omit<TimeEntryRecord, 'id'>) => void;
   exportSummaryCsv: () => void;
   showToast: (msg: string) => void;
 }
@@ -2178,6 +2471,41 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         customReports: Array.isArray(parsed.customReports)
           ? parsed.customReports
           : INITIAL_CUSTOM_REPORTS,
+        accessRoles:
+          Array.isArray(parsed.accessRoles) && parsed.accessRoles.length > 0
+            ? parsed.accessRoles
+            : INITIAL_ACCESS_ROLES,
+        workspaceSettings: {
+          ...DEFAULT_WORKSPACE_SETTINGS,
+          ...(parsed.workspaceSettings || {}),
+          profile: {
+            ...DEFAULT_WORKSPACE_SETTINGS.profile,
+            ...(parsed.workspaceSettings?.profile || {}),
+          },
+          businessInfo: {
+            ...DEFAULT_WORKSPACE_SETTINGS.businessInfo,
+            ...(parsed.workspaceSettings?.businessInfo || {}),
+          },
+          shop: {
+            ...DEFAULT_WORKSPACE_SETTINGS.shop,
+            ...(parsed.workspaceSettings?.shop || {}),
+          },
+          marketingSocial: {
+            ...DEFAULT_WORKSPACE_SETTINGS.marketingSocial,
+            ...(parsed.workspaceSettings?.marketingSocial || {}),
+          },
+          support: {
+            ...DEFAULT_WORKSPACE_SETTINGS.support,
+            ...(parsed.workspaceSettings?.support || {}),
+          },
+          notifications: {
+            ...DEFAULT_WORKSPACE_SETTINGS.notifications,
+            ...(parsed.workspaceSettings?.notifications || {}),
+          },
+          timeEntries: Array.isArray(parsed.workspaceSettings?.timeEntries)
+            ? parsed.workspaceSettings.timeEntries
+            : DEFAULT_WORKSPACE_SETTINGS.timeEntries,
+        },
         formLayoutConfig: {
           ...DEFAULT_FORM_LAYOUT_CONFIG,
           ...(parsed.formLayoutConfig || {}),
@@ -4161,6 +4489,61 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
     showToast('Deleted custom report');
   };
 
+  const saveAccessRole = (
+    payload: Omit<AccessRoleRecord, 'id' | 'updatedAt'> & { id?: string }
+  ): AccessRoleRecord => {
+    const id = payload.id || `role-${Date.now()}`;
+    const record: AccessRoleRecord = {
+      ...payload,
+      id,
+      updatedAt: new Date().toISOString(),
+    };
+    const exists = ledgerState.accessRoles.some((r) => r.id === id);
+    const nextRoles = exists
+      ? ledgerState.accessRoles.map((r) => (r.id === id ? record : r))
+      : [record, ...ledgerState.accessRoles];
+    persistLedger({
+      ...ledgerState,
+      accessRoles: nextRoles,
+    });
+    showToast(`Saved role "${record.name}"`);
+    return record;
+  };
+
+  const deleteAccessRole = (roleId: string) => {
+    persistLedger({
+      ...ledgerState,
+      accessRoles: ledgerState.accessRoles.filter((r) => r.id !== roleId),
+    });
+    showToast('Deleted access role');
+  };
+
+  const saveWorkspaceSettings = (patch: Partial<WorkspaceSettingsState>) => {
+    persistLedger({
+      ...ledgerState,
+      workspaceSettings: {
+        ...ledgerState.workspaceSettings,
+        ...patch,
+      },
+    });
+    showToast('Settings saved');
+  };
+
+  const addTimeEntry = (entry: Omit<TimeEntryRecord, 'id'>) => {
+    const created: TimeEntryRecord = {
+      ...entry,
+      id: `te-${Date.now()}`,
+    };
+    persistLedger({
+      ...ledgerState,
+      workspaceSettings: {
+        ...ledgerState.workspaceSettings,
+        timeEntries: [created, ...ledgerState.workspaceSettings.timeEntries],
+      },
+    });
+    showToast('Time entry recorded');
+  };
+
   const exportSummaryCsv = () => {
     const { metrics } = ledgerState;
     const csvRows = [
@@ -4228,6 +4611,8 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         receiptForwardingEmail: ledgerState.receiptForwardingEmail,
         favoriteReportIds: ledgerState.favoriteReportIds,
         customReports: ledgerState.customReports,
+        accessRoles: ledgerState.accessRoles,
+        workspaceSettings: ledgerState.workspaceSettings,
         formLayoutConfig: ledgerState.formLayoutConfig,
         saveWidgets,
         saveFavorites,
@@ -4298,6 +4683,10 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
         toggleFavoriteReport,
         saveCustomReport,
         deleteCustomReport,
+        saveAccessRole,
+        deleteAccessRole,
+        saveWorkspaceSettings,
+        addTimeEntry,
         exportSummaryCsv,
         showToast,
       }}
@@ -4307,9 +4696,9 @@ export function WorkspaceProvider({ children }: { children: React.ReactNode }) {
       {toastMessage && (
         <div
           role="status"
-          className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg border border-neutral-200 bg-neutral-900 px-3.5 py-2 text-[12.5px] font-medium text-white shadow-lg"
+          className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-none border border-slate-300 bg-white px-4 py-2.5 text-[12.5px] font-medium text-slate-900 shadow-lg"
         >
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+          <CheckCircle2 className="h-4 w-4 text-blue-700" />
           <span>{toastMessage}</span>
         </div>
       )}

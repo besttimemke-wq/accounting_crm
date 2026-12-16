@@ -346,7 +346,7 @@ export default function ReconcileWorkflow() {
               <button
                 type="button"
                 onClick={() => setLearnMoreOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
               >
                 <HelpCircle className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Learn more</span>
@@ -356,7 +356,7 @@ export default function ReconcileWorkflow() {
                 type="button"
                 onClick={() => setReportModalOpen(true)}
                 title="Reconciliation report preview"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
               >
                 <BarChart3 className="h-4 w-4" />
               </button>
@@ -365,7 +365,7 @@ export default function ReconcileWorkflow() {
                 type="button"
                 onClick={() => setIsFullscreen((v) => !v)}
                 title={isFullscreen ? 'Exit full screen' : 'Expand full screen'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900"
               >
                 {isFullscreen ? (
                   <Minimize2 className="h-4 w-4" />
@@ -378,7 +378,7 @@ export default function ReconcileWorkflow() {
 
               <Link
                 href="/chart-of-accounts"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-emerald-700 hover:bg-emerald-50/50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-blue-700 hover:bg-blue-50/50"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>Chart of accounts</span>
@@ -386,19 +386,19 @@ export default function ReconcileWorkflow() {
 
               <Link
                 href={`/bank-register?account=${encodeURIComponent(selectedAccount)}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-emerald-700 hover:bg-emerald-50/50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-blue-700 hover:bg-blue-50/50"
               >
                 <span>Register</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
 
-              <div className="inline-flex rounded-lg border border-neutral-200 bg-white p-0.5">
+              <div className="inline-flex rounded-none border border-neutral-200 bg-white p-0.5">
                 <button
                   type="button"
                   onClick={() => setViewMode('reconcile')}
                   className={`rounded-md px-3 py-1 text-[12.5px] font-medium transition-colors ${
                     viewMode === 'reconcile'
-                      ? 'bg-neutral-900 text-white'
+                      ? 'bg-blue-700 text-white'
                       : 'text-neutral-600 hover:text-neutral-950'
                   }`}
                 >
@@ -409,7 +409,7 @@ export default function ReconcileWorkflow() {
                   onClick={() => setViewMode('summary')}
                   className={`rounded-md px-3 py-1 text-[12.5px] font-medium transition-colors ${
                     viewMode === 'summary'
-                      ? 'bg-neutral-900 text-white'
+                      ? 'bg-blue-700 text-white'
                       : 'text-neutral-600 hover:text-neutral-950'
                   }`}
                 >
@@ -420,7 +420,7 @@ export default function ReconcileWorkflow() {
                   onClick={() => setViewMode('history')}
                   className={`rounded-md px-3 py-1 text-[12.5px] font-medium transition-colors ${
                     viewMode === 'history'
-                      ? 'bg-neutral-900 text-white'
+                      ? 'bg-blue-700 text-white'
                       : 'text-neutral-600 hover:text-neutral-950'
                   }`}
                 >
@@ -452,7 +452,7 @@ export default function ReconcileWorkflow() {
                       id="reconcile-account-select"
                       value={selectedAccount}
                       onChange={(e) => handleAccountChange(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     >
                       {reconcilableAccounts.map((acc) => (
                         <option key={acc.id} value={acc.name}>
@@ -524,7 +524,7 @@ export default function ReconcileWorkflow() {
                       value={endingBalanceInput}
                       onChange={(e) => setEndingBalanceInput(e.target.value)}
                       placeholder="0.00"
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13.5px] font-medium text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13.5px] font-medium text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -541,7 +541,7 @@ export default function ReconcileWorkflow() {
                       required
                       value={endingDateInput}
                       onChange={(e) => setEndingDateInput(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -569,7 +569,7 @@ export default function ReconcileWorkflow() {
                       type="date"
                       value={serviceChargeDate}
                       onChange={(e) => setServiceChargeDate(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -583,7 +583,7 @@ export default function ReconcileWorkflow() {
                       value={serviceChargeInput}
                       onChange={(e) => setServiceChargeInput(e.target.value)}
                       placeholder="0.00"
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -593,7 +593,7 @@ export default function ReconcileWorkflow() {
                     <select
                       value={serviceChargeAccount}
                       onChange={(e) => setServiceChargeAccount(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     >
                       {expenseAccounts.map((acc) => (
                         <option key={acc.id} value={acc.name}>
@@ -613,7 +613,7 @@ export default function ReconcileWorkflow() {
                       type="date"
                       value={interestDate}
                       onChange={(e) => setInterestDate(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -627,7 +627,7 @@ export default function ReconcileWorkflow() {
                       value={interestInput}
                       onChange={(e) => setInterestInput(e.target.value)}
                       placeholder="0.00"
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -637,7 +637,7 @@ export default function ReconcileWorkflow() {
                     <select
                       value={interestAccount}
                       onChange={(e) => setInterestAccount(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     >
                       {incomeAccounts.map((acc) => (
                         <option key={acc.id} value={acc.name}>
@@ -659,13 +659,13 @@ export default function ReconcileWorkflow() {
                 <div className="flex items-center gap-3">
                   <Link
                     href={`/bank-register?account=${encodeURIComponent(selectedAccount)}`}
-                    className="inline-flex h-9 items-center rounded-lg border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                    className="inline-flex h-9 items-center rounded-none border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
                   >
                     Open Bank Register
                   </Link>
                   <button
                     type="submit"
-                    className="inline-flex h-9 items-center gap-2 rounded-lg bg-emerald-800 px-5 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex h-9 items-center gap-2 rounded-none bg-blue-700 px-5 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     <span>Start reconciling</span>
                     <ArrowRight className="h-4 w-4" />
@@ -686,7 +686,7 @@ export default function ReconcileWorkflow() {
                   <button
                     type="button"
                     onClick={() => setWorksheetActive(false)}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
+                    className="inline-flex h-8 items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     <span>Edit info</span>
@@ -705,14 +705,14 @@ export default function ReconcileWorkflow() {
                   <button
                     type="button"
                     onClick={() => showToast('Reconciliation progress saved for later')}
-                    className="inline-flex h-9 items-center rounded-lg border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                    className="inline-flex h-9 items-center rounded-none border border-neutral-300 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
                   >
                     Save for later
                   </button>
                   <button
                     type="button"
                     onClick={handleFinishReconciliation}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-5 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-5 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     <CheckCircle2 className="h-4 w-4" />
                     <span>Finish now</span>
@@ -769,7 +769,7 @@ export default function ReconcileWorkflow() {
                 <div
                   className={`rounded-lg border p-3 ${
                     Math.abs(clearedSummary.difference) < 0.01
-                      ? 'border-emerald-300 bg-emerald-50/60'
+                      ? 'border-blue-300 bg-blue-50/60'
                       : 'border-amber-300 bg-amber-50/50'
                   }`}
                 >
@@ -779,7 +779,7 @@ export default function ReconcileWorkflow() {
                   <div
                     className={`mt-1 text-[16px] font-bold tabular-nums ${
                       Math.abs(clearedSummary.difference) < 0.01
-                        ? 'text-emerald-800'
+                        ? 'text-blue-700'
                         : 'text-amber-800'
                     }`}
                   >
@@ -793,7 +793,7 @@ export default function ReconcileWorkflow() {
             <div className="rounded-xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
               <div className="flex flex-col gap-3 border-b border-neutral-200 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap items-center gap-2">
-                  <div className="inline-flex rounded-lg border border-neutral-200 bg-white p-0.5">
+                  <div className="inline-flex rounded-none border border-neutral-200 bg-white p-0.5">
                     {(['all', 'payments', 'deposits'] as const).map((t) => (
                       <button
                         key={t}
@@ -801,7 +801,7 @@ export default function ReconcileWorkflow() {
                         onClick={() => setTxTypeFilter(t)}
                         className={`rounded-md px-3 py-1 text-[12px] font-medium capitalize ${
                           txTypeFilter === t
-                            ? 'bg-neutral-900 text-white'
+                            ? 'bg-blue-700 text-white'
                             : 'text-neutral-600 hover:text-neutral-900'
                         }`}
                       >
@@ -817,7 +817,7 @@ export default function ReconcileWorkflow() {
                       value={txSearch}
                       onChange={(e) => setTxSearch(e.target.value)}
                       placeholder="Filter payee, account, memo..."
-                      className="h-8 w-56 rounded-lg border border-neutral-200 bg-white pl-8 pr-3 text-[12.5px] text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-none"
+                      className="h-8 w-56 rounded-lg border border-neutral-200 bg-white pl-8 pr-3 text-[12.5px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -873,7 +873,7 @@ export default function ReconcileWorkflow() {
                             key={tx.id}
                             onClick={() => toggleTxCleared(tx.id)}
                             className={`cursor-pointer transition-colors ${
-                              isChecked ? 'bg-emerald-50/40' : 'bg-white hover:bg-neutral-50/70'
+                              isChecked ? 'bg-blue-50/40' : 'bg-white hover:bg-neutral-50/70'
                             }`}
                           >
                             <td className="px-4 py-3 text-center">
@@ -883,7 +883,7 @@ export default function ReconcileWorkflow() {
                                 onChange={() => toggleTxCleared(tx.id)}
                                 onClick={(e) => e.stopPropagation()}
                                 aria-label={`Clear ${tx.payee || tx.txType}`}
-                                className="h-4 w-4 rounded border-neutral-300 text-emerald-700 focus:ring-emerald-600"
+                                className="h-4 w-4 rounded border-neutral-300 text-blue-700 focus:ring-blue-600"
                               />
                             </td>
                             <td className="whitespace-nowrap px-4 py-3 text-neutral-700 tabular-nums">
@@ -907,7 +907,7 @@ export default function ReconcileWorkflow() {
                             <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-neutral-900 tabular-nums">
                               {tx.payment > 0 ? fmtCurrency(tx.payment) : '—'}
                             </td>
-                            <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-emerald-700 tabular-nums">
+                            <td className="whitespace-nowrap px-4 py-3 text-right font-medium text-blue-700 tabular-nums">
                               {tx.deposit > 0 ? fmtCurrency(tx.deposit) : '—'}
                             </td>
                           </tr>
@@ -935,7 +935,7 @@ export default function ReconcileWorkflow() {
               </div>
               <Link
                 href="/chart-of-accounts"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>Manage Chart of Accounts</span>
@@ -991,7 +991,7 @@ export default function ReconcileWorkflow() {
                               handleAccountChange(account.name);
                               setViewMode('reconcile');
                             }}
-                            className="text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                            className="text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
                           >
                             Reconcile
                           </button>
@@ -1026,7 +1026,7 @@ export default function ReconcileWorkflow() {
                 <select
                   value={historyAccountFilter}
                   onChange={(e) => setHistoryAccountFilter(e.target.value)}
-                  className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="All">All accounts</option>
                   {reconcilableAccounts.map((acc) => (
@@ -1081,13 +1081,13 @@ export default function ReconcileWorkflow() {
                         <td className="px-5 py-3 text-right text-neutral-600 tabular-nums">
                           {rec.serviceCharge > 0 ? fmtCurrency(rec.serviceCharge) : '$0.00'}
                         </td>
-                        <td className="px-5 py-3 text-right text-emerald-700 tabular-nums">
+                        <td className="px-5 py-3 text-right text-blue-700 tabular-nums">
                           {rec.interestEarned > 0 ? fmtCurrency(rec.interestEarned) : '$0.00'}
                         </td>
                         <td className="px-5 py-3 text-right">
                           <Link
                             href={`/bank-register?account=${encodeURIComponent(rec.accountName)}`}
-                            className="text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                            className="text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
                           >
                             View register
                           </Link>
@@ -1121,7 +1121,7 @@ export default function ReconcileWorkflow() {
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-2">
-                  <Scale className="h-5 w-5 text-emerald-700" />
+                  <Scale className="h-5 w-5 text-blue-700" />
                   <h3 className="text-[16px] font-semibold text-neutral-950">
                     How Account Reconciliation Works
                   </h3>
@@ -1146,7 +1146,7 @@ export default function ReconcileWorkflow() {
                 </li>
                 <li>
                   Check off matching cleared payments and deposits until the difference equals{' '}
-                  <span className="font-semibold text-emerald-800">$0.00</span>, then select{' '}
+                  <span className="font-semibold text-blue-700">$0.00</span>, then select{' '}
                   <span className="font-semibold">Finish now</span>.
                 </li>
               </ol>
@@ -1154,7 +1154,7 @@ export default function ReconcileWorkflow() {
                 <button
                   type="button"
                   onClick={() => setLearnMoreOpen(false)}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Got it
                 </button>
@@ -1224,7 +1224,7 @@ export default function ReconcileWorkflow() {
 
               <div className="rounded-lg border border-neutral-200 p-3 text-[12.5px] text-neutral-600 flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5">
-                  <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
+                  <Sparkles className="h-3.5 w-3.5 text-blue-700" />
                   Uncleared register entries remaining
                 </span>
                 <span className="font-semibold text-neutral-950 tabular-nums">
@@ -1235,14 +1235,14 @@ export default function ReconcileWorkflow() {
               <div className="flex justify-end gap-2 pt-2">
                 <Link
                   href={`/bank-register?account=${encodeURIComponent(selectedAccount)}`}
-                  className="inline-flex h-8 items-center rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="inline-flex h-8 items-center rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   Open Register
                 </Link>
                 <button
                   type="button"
                   onClick={() => setReportModalOpen(false)}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-8 items-center gap-1 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   <Check className="h-3.5 w-3.5" />
                   <span>Done</span>

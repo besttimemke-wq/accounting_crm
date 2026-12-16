@@ -182,29 +182,29 @@ export default function ReceiptsWorkflow() {
             <div className="flex flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1 text-[12.5px]">
               <Link
                 href="/accounting"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Overview
               </Link>
               <Link
                 href="/bank-accounts"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Bank transactions
               </Link>
               <Link
                 href="/bank-accounts?view=connect"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Connect account
               </Link>
               <Link
                 href="/rules"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Rules
               </Link>
-              <span className="rounded-md bg-neutral-900 px-3 py-1 font-medium text-white">
+              <span className="rounded-none bg-blue-700 px-3 py-1 font-medium text-white">
                 Receipts
               </span>
             </div>
@@ -239,7 +239,7 @@ export default function ReceiptsWorkflow() {
                 type="button"
                 onClick={handleCopyForwardingEmail}
                 title="Copy forwarding email address"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50"
               >
                 <Copy className="h-3.5 w-3.5" />
               </button>
@@ -248,7 +248,7 @@ export default function ReceiptsWorkflow() {
                 type="button"
                 onClick={() => setIsFullscreen((v) => !v)}
                 title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50"
               >
                 {isFullscreen ? (
                   <Minimize2 className="h-3.5 w-3.5" />
@@ -263,7 +263,7 @@ export default function ReceiptsWorkflow() {
                   setEmailDraft(receiptForwardingEmail);
                   setEmailModalOpen(true);
                 }}
-                className="inline-flex h-9 items-center rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 Manage email settings
               </button>
@@ -272,7 +272,7 @@ export default function ReceiptsWorkflow() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-l-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   <span>Upload receipts</span>
@@ -281,7 +281,7 @@ export default function ReceiptsWorkflow() {
                   type="button"
                   onClick={() => setUploadMenuOpen((v) => !v)}
                   aria-label="More upload options"
-                  className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 bg-emerald-800 px-2 text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center rounded-none border-l border-blue-700 bg-blue-700 px-2 text-white hover:bg-blue-800"
                 >
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
@@ -321,7 +321,7 @@ export default function ReceiptsWorkflow() {
         {/* Info Banner */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-300 bg-white px-4 py-3 text-[13.5px] text-neutral-900">
           <div className="flex items-center gap-2.5">
-            <Sparkles className="h-4 w-4 shrink-0 text-emerald-700" />
+            <Sparkles className="h-4 w-4 shrink-0 text-blue-700" />
             <span>
               Anyone can autofill multiple receipts or create bills and expenses by sending files to:{' '}
               <strong className="font-semibold text-neutral-950">
@@ -333,7 +333,7 @@ export default function ReceiptsWorkflow() {
             type="button"
             onClick={handleCopyForwardingEmail}
             aria-label="Copy forwarding email"
-            className="inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
+            className="inline-flex items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 py-1 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
           >
             <Copy className="h-3 w-3" />
             <span>Copy</span>
@@ -367,7 +367,7 @@ export default function ReceiptsWorkflow() {
           }}
           className={`flex flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed px-6 py-12 text-center transition-colors ${
             isDragging
-              ? 'border-emerald-700 bg-emerald-50/40'
+              ? 'border-blue-700 bg-blue-50/40'
               : 'border-neutral-400 bg-white'
           }`}
         >
@@ -380,7 +380,7 @@ export default function ReceiptsWorkflow() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="mt-1 inline-flex h-9 items-center gap-2 rounded-lg bg-neutral-950 px-4 text-[13px] font-medium text-white hover:bg-neutral-800"
+            className="mt-1 inline-flex h-9 items-center gap-2 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>Upload from this device</span>
@@ -427,7 +427,7 @@ export default function ReceiptsWorkflow() {
             <button
               type="button"
               onClick={() => setFilterOpen((v) => !v)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
             >
               <Filter className="h-3.5 w-3.5 text-neutral-500" />
               <span>Filter</span>
@@ -453,7 +453,7 @@ export default function ReceiptsWorkflow() {
                     }}
                     className={`block w-full px-3.5 py-1.5 text-left text-[12.5px] hover:bg-neutral-50 ${
                       filterMode === opt.id
-                        ? 'font-semibold text-emerald-800'
+                        ? 'font-semibold text-blue-700'
                         : 'text-neutral-800'
                     }`}
                   >
@@ -470,7 +470,7 @@ export default function ReceiptsWorkflow() {
                   deleteReceiptDocs(selectedIds);
                   setSelectedIds([]);
                 }}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 text-[12.5px] font-medium text-rose-700 hover:bg-rose-100"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-rose-200 bg-rose-50 px-3 text-[12.5px] font-medium text-rose-700 hover:bg-rose-100"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Delete selected ({selectedIds.length})</span>
@@ -482,7 +482,7 @@ export default function ReceiptsWorkflow() {
             <button
               type="button"
               onClick={() => setCustomizeOpen((v) => !v)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-500" />
               <span>Customize</span>
@@ -495,7 +495,7 @@ export default function ReceiptsWorkflow() {
                     type="checkbox"
                     checked={showPaymentAccountCol}
                     onChange={(e) => setShowPaymentAccountCol(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-neutral-300 text-emerald-700"
+                    className="h-3.5 w-3.5 rounded border-neutral-300 text-blue-700"
                   />
                   <span>Show Payment account</span>
                 </label>
@@ -504,7 +504,7 @@ export default function ReceiptsWorkflow() {
                     type="checkbox"
                     checked={showTaxLine}
                     onChange={(e) => setShowTaxLine(e.target.checked)}
-                    className="h-3.5 w-3.5 rounded border-neutral-300 text-emerald-700"
+                    className="h-3.5 w-3.5 rounded border-neutral-300 text-blue-700"
                   />
                   <span>Show Tax line</span>
                 </label>
@@ -517,7 +517,7 @@ export default function ReceiptsWorkflow() {
         <div className="border-t border-neutral-200 bg-white">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[13px]">
-              <thead className="border-b border-neutral-900 bg-white text-[11px] font-semibold uppercase tracking-wide text-neutral-900">
+              <thead className="border-b border-blue-700 bg-white text-[11px] font-semibold uppercase tracking-wide text-neutral-900">
                 <tr>
                   <th className="w-10 px-3 py-3 text-center">
                     <input
@@ -526,7 +526,7 @@ export default function ReceiptsWorkflow() {
                       disabled={paginatedDocs.length === 0}
                       onChange={toggleSelectAll}
                       aria-label="Select all receipts"
-                      className="h-4 w-4 rounded border-neutral-400 text-emerald-700"
+                      className="h-4 w-4 rounded-none border-neutral-400 text-blue-700"
                     />
                   </th>
                   <th className="px-3 py-3">Receipt</th>
@@ -534,7 +534,7 @@ export default function ReceiptsWorkflow() {
                     <button
                       type="button"
                       onClick={() => setSortAsc((v) => !v)}
-                      className="inline-flex items-center gap-1 uppercase hover:text-emerald-800"
+                      className="inline-flex items-center gap-1 uppercase hover:text-blue-700"
                     >
                       <span>Date</span>
                       {sortAsc ? (
@@ -562,7 +562,7 @@ export default function ReceiptsWorkflow() {
                         key={doc.id}
                         className={
                           isSelected
-                            ? 'bg-emerald-50/40'
+                            ? 'bg-blue-50/40'
                             : 'bg-white hover:bg-neutral-50/70'
                         }
                       >
@@ -578,7 +578,7 @@ export default function ReceiptsWorkflow() {
                               )
                             }
                             aria-label={`Select ${doc.fileName}`}
-                            className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                            className="h-4 w-4 rounded border-neutral-300 text-blue-700"
                           />
                         </td>
                         <td className="px-3 py-3">
@@ -631,13 +631,13 @@ export default function ReceiptsWorkflow() {
                               <button
                                 type="button"
                                 onClick={() => approveReceiptToExpense(doc.id)}
-                                className="h-7 rounded bg-emerald-800 px-2.5 text-[12px] font-medium text-white hover:bg-emerald-900"
+                                className="h-7 rounded-none bg-blue-700 px-2.5 text-[12px] font-medium text-white hover:bg-blue-800"
                               >
                                 Add
                               </button>
                             </div>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-emerald-700">
+                            <span className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-700">
                               <Check className="h-3.5 w-3.5" />
                               <span>Reviewed</span>
                             </span>
@@ -652,7 +652,7 @@ export default function ReceiptsWorkflow() {
 
           {/* Empty State */}
           {paginatedDocs.length === 0 && (
-            <div className="flex flex-col items-center justify-center border-b border-neutral-900 py-16 text-center">
+            <div className="flex flex-col items-center justify-center border-b border-blue-700 py-16 text-center">
               <h3 className="text-[16px] font-semibold text-neutral-950">
                 {activeTab === 'for-review'
                   ? 'Add new receipts to get started'
@@ -698,7 +698,7 @@ export default function ReceiptsWorkflow() {
               </button>
 
               <span>Page</span>
-              <span className="inline-flex h-7 min-w-8 items-center justify-center rounded border border-neutral-900 px-2 text-[12.5px] font-medium">
+              <span className="inline-flex h-7 min-w-8 items-center justify-center rounded-none border border-blue-700 px-2 text-[12.5px] font-medium">
                 {safePage}
               </span>
               <span>of {totalPages}</span>
@@ -917,7 +917,7 @@ export default function ReceiptsWorkflow() {
                       approveReceiptToExpense(reviewingDoc.id);
                       setReviewingDoc(null);
                     }}
-                    className="h-9 rounded-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Create expense
                   </button>
@@ -1014,7 +1014,7 @@ export default function ReceiptsWorkflow() {
                     setHelpOpen(false);
                     setFeedbackOpen(false);
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   {emailModalOpen ? 'Save address' : helpOpen ? 'Got it' : 'Submit'}
                 </button>

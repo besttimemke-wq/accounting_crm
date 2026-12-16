@@ -629,14 +629,14 @@ export default function CreateCheckWorkflow({
           <button
             type="button"
             onClick={handleAddLine}
-            className="rounded border border-neutral-300 bg-white px-3 py-1.5 text-[12px] font-medium text-neutral-900 hover:border-neutral-500"
+            className="rounded-none border border-neutral-300 bg-white px-3 py-1.5 text-[12px] font-medium text-neutral-900 hover:border-neutral-500"
           >
             Add lines
           </button>
           <button
             type="button"
             onClick={handleClearLines}
-            className="rounded border border-neutral-300 bg-white px-3 py-1.5 text-[12px] font-medium text-neutral-900 hover:border-neutral-500"
+            className="rounded-none border border-neutral-300 bg-white px-3 py-1.5 text-[12px] font-medium text-neutral-900 hover:border-neutral-500"
           >
             Clear all lines
           </button>
@@ -701,7 +701,7 @@ export default function CreateCheckWorkflow({
               {attachments.map((file, i) => (
                 <span
                   key={`${file}-${i}`}
-                  className="inline-flex items-center gap-1 rounded border border-neutral-200 bg-white px-2 py-0.5 text-[11px] text-neutral-700"
+                  className="inline-flex items-center gap-1 rounded-none border border-neutral-200 bg-white px-2 py-0.5 text-[11px] text-neutral-700"
                 >
                   {file}
                   <button
@@ -748,7 +748,7 @@ export default function CreateCheckWorkflow({
           type="button"
           onClick={() => setPayeeDropdownOpen((o) => !o)}
           aria-label="Toggle payee list"
-          className="inline-flex h-9 w-10 items-center justify-center rounded-r border border-neutral-300 bg-white text-neutral-600 hover:bg-neutral-50"
+          className="inline-flex h-9 w-10 items-center justify-center rounded-none border border-neutral-300 bg-white text-neutral-600 hover:bg-neutral-50"
         >
           <ChevronDown className="h-4 w-4" />
         </button>
@@ -779,7 +779,7 @@ export default function CreateCheckWorkflow({
                 onClick={() => handleSelectPayee(item)}
                 className={`flex items-center justify-between px-3 py-2 text-left text-[13px] hover:bg-neutral-50 ${
                   payeeName === item.name
-                    ? 'bg-emerald-50/70 font-medium text-[#0d472b]'
+                    ? 'bg-blue-50/70 font-medium text-[#0d472b]'
                     : 'text-neutral-900'
                 }`}
               >
@@ -833,7 +833,7 @@ export default function CreateCheckWorkflow({
               <button
                 type="button"
                 onClick={() => setFeedbackModalOpen(true)}
-                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
+                className="hidden sm:inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Give feedback</span>
@@ -843,7 +843,7 @@ export default function CreateCheckWorkflow({
                 onClick={() => setColumnsPopoverOpen((o) => !o)}
                 title="Check form columns"
                 aria-label="Check form settings"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white hover:bg-neutral-50"
               >
                 <Settings className="h-3.5 w-3.5" />
               </button>
@@ -852,7 +852,7 @@ export default function CreateCheckWorkflow({
                 onClick={() => setHelpModalOpen(true)}
                 title="Check writing guide"
                 aria-label="Help"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white hover:bg-neutral-50"
               >
                 <HelpCircle className="h-3.5 w-3.5" />
               </button>
@@ -861,7 +861,7 @@ export default function CreateCheckWorkflow({
                 onClick={() => setView('more')}
                 title="Check options & journal"
                 aria-label="More options"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-[#0056b3] hover:bg-neutral-50"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-[#0056b3] hover:bg-neutral-50"
               >
                 <Sparkles className="h-3.5 w-3.5" />
               </button>
@@ -878,7 +878,7 @@ export default function CreateCheckWorkflow({
             }}
             title={view !== 'check' ? 'Back to check' : 'Return to dashboard'}
             aria-label="Close"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white hover:bg-neutral-50"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -1292,7 +1292,7 @@ export default function CreateCheckWorkflow({
             <button
               type="button"
               onClick={handleSaveRecurringTemplate}
-              className="rounded border border-[#0d472b] bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
+              className="rounded-none border border-[#0d472b] bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
             >
               Save template
             </button>
@@ -1443,7 +1443,7 @@ export default function CreateCheckWorkflow({
             <button
               type="button"
               onClick={handlePrintSelected}
-              className="inline-flex items-center gap-2 rounded border border-[#0d472b] bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
+              className="inline-flex items-center gap-2 rounded-none border border-[#0d472b] bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
             >
               <Printer className="h-4 w-4" />
               <span>Print</span>
@@ -1546,7 +1546,7 @@ export default function CreateCheckWorkflow({
             </button>
             <button
               type="submit"
-              className="rounded border border-[#0d472b] bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
+              className="rounded-none border border-[#0d472b] bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
             >
               Order
             </button>
@@ -1893,7 +1893,7 @@ export default function CreateCheckWorkflow({
                   </button>
                   <button
                     type="submit"
-                    className="rounded bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
+                    className="rounded-none bg-[#0d472b] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#082d1b]"
                   >
                     Save payee
                   </button>

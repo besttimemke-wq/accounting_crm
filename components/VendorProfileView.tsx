@@ -315,7 +315,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
               value={sidebarSearch}
               onChange={(e) => setSidebarSearch(e.target.value)}
               placeholder="Search"
-              className="h-8 w-full rounded border border-neutral-300 bg-white pl-8 pr-2 text-[12.5px] focus:border-emerald-700 focus:outline-none"
+              className="h-8 w-full rounded border border-neutral-300 bg-white pl-8 pr-2 text-[12.5px] focus:border-blue-700 focus:outline-none"
             />
           </div>
           <button
@@ -326,7 +326,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
             }}
             title="New vendor"
             aria-label="New vendor"
-            className="inline-flex h-8 w-8 items-center justify-center rounded border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50"
           >
             <Plus className="h-3.5 w-3.5" />
           </button>
@@ -351,7 +351,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                 onClick={() => router.push(`/vendors/${sv.id}`)}
                 className={`flex w-full items-center justify-between px-3.5 py-2.5 text-left text-[13px] transition-colors ${
                   active
-                    ? 'border-l-2 border-emerald-700 bg-emerald-50/40 font-semibold text-neutral-950'
+                    ? 'border-l-2 border-blue-700 bg-blue-50/40 font-semibold text-neutral-950'
                     : 'text-neutral-700 hover:bg-neutral-50'
                 }`}
               >
@@ -395,11 +395,11 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
               Edit
             </button>
 
-            <div className="relative inline-flex rounded bg-emerald-700 text-white">
+            <div className="relative inline-flex rounded-none bg-blue-700 text-white">
               <button
                 type="button"
                 onClick={() => router.push('/create-bill')}
-                className="h-9 rounded-l px-4 text-[13px] font-semibold hover:bg-emerald-800"
+                className="h-9 rounded-l px-4 text-[13px] font-semibold hover:bg-blue-700"
               >
                 New transaction
               </button>
@@ -407,7 +407,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                 type="button"
                 onClick={() => setNewTxMenuOpen((o) => !o)}
                 aria-label="Choose transaction type"
-                className="flex h-9 items-center justify-center rounded-r border-l border-emerald-600 px-2.5 hover:bg-emerald-800"
+                className="flex h-9 items-center justify-center rounded-r border-l border-blue-600 px-2.5 hover:bg-blue-700"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -514,7 +514,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                     setDrawerTab('ach');
                     setDrawerOpen(true);
                   }}
-                  className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-emerald-700 hover:underline"
+                  className="mt-1 inline-flex items-center gap-1.5 text-[13px] font-medium text-blue-700 hover:underline"
                 >
                   <Landmark className="h-3.5 w-3.5" />
                   <span>ACH ••{vendor.bankAccountNo.slice(-4)}</span>
@@ -590,7 +590,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`border-b-2 pb-3 text-[13.5px] font-medium transition-colors ${
                   activeTab === tab.id
-                    ? 'border-emerald-700 font-semibold text-emerald-800'
+                    ? 'border-blue-700 font-semibold text-blue-700'
                     : 'border-transparent text-neutral-600 hover:text-neutral-950'
                 }`}
               >
@@ -608,7 +608,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                 <select
                   value={txTypeFilter}
                   onChange={(e) => setTxTypeFilter(e.target.value)}
-                  className="h-8 rounded border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-800 focus:border-emerald-700 focus:outline-none"
+                  className="h-8 rounded border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-800 focus:border-blue-700 focus:outline-none"
                 >
                   <option value="All">All transactions</option>
                   <option value="Bill">Bill</option>
@@ -625,12 +625,12 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                     value={txSearch}
                     onChange={(e) => setTxSearch(e.target.value)}
                     placeholder="Filter transactions..."
-                    className="h-8 rounded border border-neutral-300 bg-white pl-8 pr-2.5 text-[12.5px] focus:border-emerald-700 focus:outline-none"
+                    className="h-8 rounded border border-neutral-300 bg-white pl-8 pr-2.5 text-[12.5px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
                 {txDateChip && (
-                  <span className="inline-flex items-center gap-1.5 rounded border border-neutral-300 bg-white px-2.5 py-1 text-[12px] text-neutral-700">
+                  <span className="inline-flex items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-2.5 py-1 text-[12px] text-neutral-700">
                     <Filter className="h-3 w-3 text-neutral-500" />
                     <span>Last 12 months</span>
                     <button
@@ -649,7 +649,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                   type="button"
                   onClick={handleExportTransactionsCsv}
                   title="Export CSV"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
                 >
                   <Download className="h-4 w-4" />
                 </button>
@@ -657,7 +657,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                   type="button"
                   onClick={() => window.print()}
                   title="Print"
-                  className="inline-flex h-8 w-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
                 >
                   <Printer className="h-4 w-4" />
                 </button>
@@ -794,7 +794,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                 <button
                   type="button"
                   onClick={() => attachmentInputRef.current?.click()}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-5 text-[13px] font-medium text-neutral-700 hover:border-emerald-700"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-5 text-[13px] font-medium text-neutral-700 hover:border-blue-700"
                 >
                   <Paperclip className="h-4 w-4 text-neutral-500" />
                   <span>Add attachment</span>
@@ -830,7 +830,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
               <button
                 type="button"
                 onClick={() => setNoteComposerOpen((o) => !o)}
-                className="h-8 rounded bg-emerald-700 px-3.5 text-[12.5px] font-semibold text-white hover:bg-emerald-800"
+                className="h-8 rounded-none bg-blue-700 px-3.5 text-[12.5px] font-semibold text-white hover:bg-blue-700"
               >
                 + Add note
               </button>
@@ -846,14 +846,14 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                   value={noteTitle}
                   onChange={(e) => setNoteTitle(e.target.value)}
                   placeholder="Note title (optional)"
-                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                  className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <textarea
                   required
                   value={noteBody}
                   onChange={(e) => setNoteBody(e.target.value)}
                   placeholder="Write a note about this vendor..."
-                  className="min-h-[90px] w-full rounded border border-neutral-300 bg-white p-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                  className="min-h-[90px] w-full rounded border border-neutral-300 bg-white p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -865,7 +865,7 @@ export default function VendorProfileView({ vendorId }: { vendorId: string }) {
                   </button>
                   <button
                     type="submit"
-                    className="rounded bg-emerald-700 px-4 py-1.5 text-[12.5px] font-semibold text-white hover:bg-emerald-800"
+                    className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-semibold text-white hover:bg-blue-700"
                   >
                     Save note
                   </button>

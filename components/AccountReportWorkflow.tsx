@@ -483,19 +483,19 @@ export default function AccountReportWorkflow() {
               <span className="font-medium text-neutral-900">Account QuickReport</span>
             </nav>
 
-            <div className="flex flex-wrap items-center gap-4 text-[12.5px] font-medium text-sky-700">
+            <div className="flex flex-wrap items-center gap-4 text-[12.5px] font-medium text-slate-700">
               <button
                 type="button"
                 onClick={() => setInfoModal('updates')}
-                className="inline-flex items-center gap-1.5 hover:underline"
+                className="inline-flex items-center gap-1.5 hover:text-blue-700 hover:underline"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>New updates</span>
+                <span>Reporting updates</span>
               </button>
               <button
                 type="button"
                 onClick={() => setInfoModal('learn')}
-                className="inline-flex items-center gap-1.5 hover:underline"
+                className="inline-flex items-center gap-1.5 hover:text-blue-700 hover:underline"
               >
                 <BookOpen className="h-3.5 w-3.5" />
                 <span>Learn more</span>
@@ -503,7 +503,7 @@ export default function AccountReportWorkflow() {
               <button
                 type="button"
                 onClick={() => setInfoModal('feedback')}
-                className="inline-flex items-center gap-1.5 hover:underline"
+                className="inline-flex items-center gap-1.5 hover:text-blue-700 hover:underline"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>Give feedback</span>
@@ -516,14 +516,14 @@ export default function AccountReportWorkflow() {
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/chart-of-accounts"
-                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-neutral-700 hover:text-neutral-950"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   <span>Back to chart of accounts</span>
                 </Link>
                 <Link
                   href="/reports"
-                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-sky-700 hover:underline"
+                  className="inline-flex items-center gap-1 text-[12.5px] font-medium text-neutral-800 hover:underline"
                 >
                   <span>All Reports</span>
                 </Link>
@@ -537,9 +537,9 @@ export default function AccountReportWorkflow() {
               <button
                 type="button"
                 onClick={() => setCustomizeOpen(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-slate-300 bg-white px-3.5 text-[13px] font-medium text-slate-800 hover:bg-slate-50"
               >
-                <SlidersHorizontal className="h-3.5 w-3.5 text-neutral-600" />
+                <SlidersHorizontal className="h-3.5 w-3.5 text-slate-600" />
                 <span>Customize</span>
               </button>
               <button
@@ -550,7 +550,7 @@ export default function AccountReportWorkflow() {
                   );
                   setSaveAsOpen(true);
                 }}
-                className="inline-flex h-9 items-center rounded-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 Save As
               </button>
@@ -559,7 +559,7 @@ export default function AccountReportWorkflow() {
         </div>
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-end gap-4 rounded-xl border border-neutral-200 bg-white px-5 py-4">
+        <div className="flex flex-wrap items-end gap-4 rounded-none border border-slate-200 bg-white px-5 py-4">
           <div className="min-w-[230px] flex-1 max-w-xs">
             <label
               htmlFor="report-account-select"
@@ -571,7 +571,7 @@ export default function AccountReportWorkflow() {
               id="report-account-select"
               value={selectedAccount?.id || ''}
               onChange={(e) => handleAccountSelect(e.target.value)}
-              className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] font-medium text-neutral-950 focus:border-emerald-700 focus:outline-none"
+              className="h-9 w-full rounded-none border border-slate-300 bg-white px-3 text-[13px] font-medium text-neutral-950 focus:border-blue-700 focus:outline-none"
             >
               {activeAccounts.map((acc) => (
                 <option key={acc.id} value={acc.id}>
@@ -602,7 +602,7 @@ export default function AccountReportWorkflow() {
                     | 'all'
                 )
               }
-              className="h-9 min-w-[160px] rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+              className="h-9 min-w-[160px] rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
             >
               <option value="since_90_days">Since 90 days ago</option>
               <option value="this_month">This month</option>
@@ -624,7 +624,7 @@ export default function AccountReportWorkflow() {
               type="text"
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
-              className="h-9 w-36 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+              className="h-9 w-36 rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -640,13 +640,13 @@ export default function AccountReportWorkflow() {
               type="text"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
-              className="h-9 w-36 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+              className="h-9 w-36 rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
             />
           </div>
         </div>
 
         {/* Pure White Report Sheet */}
-        <div className="mx-auto w-full max-w-[1200px] rounded-xl border border-neutral-200 bg-white shadow-xs overflow-hidden">
+        <div className="mx-auto w-full max-w-[1200px] rounded-none border border-slate-200 bg-white shadow-xs overflow-hidden">
           {/* Report Toolbar */}
           <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3 text-[12px] text-neutral-600">
             <div className="relative">
@@ -682,7 +682,7 @@ export default function AccountReportWorkflow() {
                 type="button"
                 onClick={() => showToast('Report refreshed')}
                 title="Refresh report"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <RefreshCw className="h-4 w-4" />
               </button>
@@ -690,7 +690,7 @@ export default function AccountReportWorkflow() {
                 type="button"
                 onClick={() => setEmailOpen(true)}
                 title="Email report"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <Mail className="h-4 w-4" />
               </button>
@@ -698,7 +698,7 @@ export default function AccountReportWorkflow() {
                 type="button"
                 onClick={() => window.print()}
                 title="Print report"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <Printer className="h-4 w-4" />
               </button>
@@ -706,7 +706,7 @@ export default function AccountReportWorkflow() {
                 type="button"
                 onClick={handleExportCsv}
                 title="Export CSV"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <Download className="h-4 w-4" />
               </button>
@@ -714,7 +714,7 @@ export default function AccountReportWorkflow() {
                 type="button"
                 onClick={() => setCustomizeOpen(true)}
                 title="More report options"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-slate-600 hover:bg-slate-100 hover:text-slate-950"
               >
                 <MoreVertical className="h-4 w-4" />
               </button>
@@ -737,8 +737,8 @@ export default function AccountReportWorkflow() {
 
           {/* Info Banner when empty */}
           {sortedRowsWithBalance.length === 0 && (
-            <div className="mx-6 mt-5 flex items-center gap-3 rounded-lg border border-sky-200 bg-sky-50/70 px-4 py-3 text-[12.5px] font-medium text-sky-900">
-              <Info className="h-4 w-4 shrink-0 text-sky-600" />
+            <div className="mx-6 mt-5 flex items-center gap-3 rounded border border-neutral-200 bg-neutral-50 px-4 py-3 text-[12.5px] font-medium text-neutral-700">
+              <Info className="h-4 w-4 shrink-0 text-neutral-500" />
               <span>
                 Your selection doesn&apos;t have any info. Change your selection or start a new search.
               </span>
@@ -931,7 +931,7 @@ export default function AccountReportWorkflow() {
                   value={reportNote}
                   onChange={(e) => setReportNote(e.target.value)}
                   placeholder="Enter a note to attach to this report..."
-                  className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[12.5px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="w-full rounded-none border border-slate-300 bg-white px-3 py-2 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -949,7 +949,7 @@ export default function AccountReportWorkflow() {
               <button
                 type="button"
                 onClick={() => setNoteOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 font-medium text-sky-700 hover:underline"
+                className="inline-flex items-center gap-1.5 font-medium text-neutral-800 hover:underline"
               >
                 <MessageSquare className="h-3.5 w-3.5" />
                 <span>{reportNote ? 'Edit note' : 'Add note'}</span>
@@ -983,7 +983,7 @@ export default function AccountReportWorkflow() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 shadow-xl space-y-4"
+              className="w-full max-w-md rounded-none border border-slate-200 bg-white p-6 shadow-xl space-y-4"
             >
               <div className="flex items-start justify-between border-b border-neutral-200 pb-3">
                 <h3 className="text-[16px] font-semibold text-neutral-950">
@@ -1004,7 +1004,7 @@ export default function AccountReportWorkflow() {
                     type="checkbox"
                     checked={showZeroAmounts}
                     onChange={(e) => setShowZeroAmounts(e.target.checked)}
-                    className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                    className="h-4 w-4 rounded border-neutral-300 text-neutral-900 accent-blue-700"
                   />
                   <span>Include $0.00 transactions</span>
                 </label>
@@ -1038,7 +1038,7 @@ export default function AccountReportWorkflow() {
                               [key]: e.target.checked,
                             }))
                           }
-                          className="h-3.5 w-3.5 rounded border-neutral-300 text-emerald-700"
+                          className="h-3.5 w-3.5 rounded border-neutral-300 text-neutral-900 accent-blue-700"
                         />
                         <span>{label}</span>
                       </label>
@@ -1051,7 +1051,7 @@ export default function AccountReportWorkflow() {
                 <button
                   type="button"
                   onClick={() => setCustomizeOpen(false)}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Run report
                 </button>
@@ -1076,7 +1076,7 @@ export default function AccountReportWorkflow() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 shadow-xl space-y-4"
+              className="w-full max-w-md rounded-none border border-slate-200 bg-white p-6 shadow-xl space-y-4"
             >
               <div className="flex items-start justify-between">
                 <h3 className="text-[16px] font-semibold text-neutral-950">
@@ -1098,14 +1098,14 @@ export default function AccountReportWorkflow() {
                   type="text"
                   value={savedReportName}
                   onChange={(e) => setSavedReportName(e.target.value)}
-                  className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950"
+                  className="h-9 w-full rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSaveAsOpen(false)}
-                  className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
+                  className="h-8 rounded-none border border-slate-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
                 >
                   Cancel
                 </button>
@@ -1129,7 +1129,7 @@ export default function AccountReportWorkflow() {
                     });
                     setSaveAsOpen(false);
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Save
                 </button>
@@ -1154,7 +1154,7 @@ export default function AccountReportWorkflow() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 shadow-xl space-y-4"
+              className="w-full max-w-md rounded-none border border-slate-200 bg-white p-6 shadow-xl space-y-4"
             >
               <div className="flex items-start justify-between">
                 <h3 className="text-[16px] font-semibold text-neutral-950">
@@ -1177,14 +1177,14 @@ export default function AccountReportWorkflow() {
                   value={emailTo}
                   onChange={(e) => setEmailTo(e.target.value)}
                   placeholder="finance@managekube.com"
-                  className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950"
+                  className="h-9 w-full rounded-none border border-slate-300 bg-white px-3 text-[13px] text-neutral-950"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setEmailOpen(false)}
-                  className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
+                  className="h-8 rounded-none border border-slate-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800"
                 >
                   Cancel
                 </button>
@@ -1194,7 +1194,7 @@ export default function AccountReportWorkflow() {
                     setEmailOpen(false);
                     showToast(`Sent report to ${emailTo || 'recipient'}`);
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Send report
                 </button>
@@ -1219,7 +1219,7 @@ export default function AccountReportWorkflow() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md rounded-xl border border-neutral-200 bg-white p-6 shadow-xl space-y-4"
+              className="w-full max-w-md rounded-none border border-slate-200 bg-white p-6 shadow-xl space-y-4"
             >
               <div className="flex items-start justify-between">
                 <h3 className="text-[16px] font-semibold text-neutral-950">
@@ -1244,13 +1244,13 @@ export default function AccountReportWorkflow() {
                     value={feedbackText}
                     onChange={(e) => setFeedbackText(e.target.value)}
                     placeholder="Tell us how we can improve Account QuickReports..."
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px]"
+                    className="w-full rounded-none border border-slate-300 bg-white px-3 py-2 text-[13px]"
                   />
                   <div className="flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setInfoModal(null)}
-                      className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px]"
+                      className="h-8 rounded-none border border-slate-300 bg-white px-3 text-[12.5px]"
                     >
                       Cancel
                     </button>
@@ -1261,7 +1261,7 @@ export default function AccountReportWorkflow() {
                         setFeedbackText('');
                         showToast('Thank you for your feedback');
                       }}
-                      className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                      className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                     >
                       Submit
                     </button>
@@ -1278,7 +1278,7 @@ export default function AccountReportWorkflow() {
                     <button
                       type="button"
                       onClick={() => setInfoModal(null)}
-                      className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                      className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                     >
                       Got it
                     </button>

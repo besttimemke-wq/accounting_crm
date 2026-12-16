@@ -235,7 +235,7 @@ export default function BankDepositForm() {
                 onClick={resetForm}
                 title="Reset deposit form"
                 aria-label="Reset deposit form"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <Clock className="h-4 w-4" />
               </button>
@@ -248,7 +248,7 @@ export default function BankDepositForm() {
               <button
                 type="button"
                 onClick={() => setFeedbackOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 whitespace-nowrap"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                 <span className="hidden sm:inline">Feedback</span>
@@ -258,7 +258,7 @@ export default function BankDepositForm() {
                 onClick={() => setHelpOpen((h) => !h)}
                 title="Help"
                 aria-label="Help"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <HelpCircle className="h-3.5 w-3.5" />
               </button>
@@ -267,7 +267,7 @@ export default function BankDepositForm() {
                 onClick={() => router.push('/')}
                 title="Close and return to Dashboard"
                 aria-label="Close and return to Dashboard"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -312,7 +312,7 @@ export default function BankDepositForm() {
                     id="dep-account"
                     value={account}
                     onChange={(e) => setAccount(e.target.value)}
-                    className="h-9 w-56 sm:w-64 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-56 sm:w-64 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                   >
                     {DEPOSIT_ACCOUNTS.map((acc) => (
                       <option key={acc.name} value={acc.name}>
@@ -338,7 +338,7 @@ export default function BankDepositForm() {
                   type="date"
                   value={depositDate}
                   onChange={(e) => setDepositDate(e.target.value)}
-                  className="h-9 w-44 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                  className="h-9 w-44 rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                 />
               </div>
             </div>
@@ -528,7 +528,7 @@ export default function BankDepositForm() {
                       onClick={() =>
                         setLines((prev) => [...prev, createBlankLine(prev.length + 1)])
                       }
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-800 transition-colors hover:bg-neutral-50"
                     >
                       <Plus className="h-3.5 w-3.5 text-neutral-500" />
                       <span>Add lines</span>
@@ -536,7 +536,7 @@ export default function BankDepositForm() {
                     <button
                       type="button"
                       onClick={() => setLines([createBlankLine(1)])}
-                      className="inline-flex h-8 items-center rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
+                      className="inline-flex h-8 items-center rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
                     >
                       Clear all lines
                     </button>
@@ -561,7 +561,7 @@ export default function BankDepositForm() {
                     value={memo}
                     onChange={(e) => setMemo(e.target.value)}
                     placeholder="Add internal deposit notes or settlement reference..."
-                    className="min-h-[110px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                    className="min-h-[110px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
@@ -681,7 +681,7 @@ export default function BankDepositForm() {
                       id="dep-cb-account"
                       value={cashBackAccount}
                       onChange={(e) => setCashBackAccount(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="Cash">Cash</option>
                       <option value="Petty Cash">Petty Cash</option>
@@ -702,7 +702,7 @@ export default function BankDepositForm() {
                       value={cashBackMemo}
                       onChange={(e) => setCashBackMemo(e.target.value)}
                       placeholder="Optional"
-                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -721,7 +721,7 @@ export default function BankDepositForm() {
                       value={cashBackAmount}
                       onChange={(e) => setCashBackAmount(e.target.value)}
                       placeholder="0.00"
-                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-right text-[12.5px] text-neutral-900 tabular-nums placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-right text-[12.5px] text-neutral-900 tabular-nums placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -752,7 +752,7 @@ export default function BankDepositForm() {
           <button
             type="button"
             onClick={() => router.push('/')}
-            className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+            className="inline-flex h-9 items-center rounded-none border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
           >
             Cancel
           </button>
@@ -784,11 +784,11 @@ export default function BankDepositForm() {
             </button>
           </div>
 
-          <div className="relative inline-flex rounded-lg bg-emerald-800 text-white shadow-xs">
+          <div className="relative inline-flex rounded-none bg-blue-700 text-white shadow-xs">
             <button
               type="button"
               onClick={() => handleSaveDeposit('new')}
-              className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-emerald-900 whitespace-nowrap"
+              className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-blue-800 whitespace-nowrap"
             >
               Save and new
             </button>
@@ -796,7 +796,7 @@ export default function BankDepositForm() {
               type="button"
               onClick={() => setSaveMenuOpen((o) => !o)}
               aria-label="More save options"
-              className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 px-2 transition-colors hover:bg-emerald-900"
+              className="inline-flex h-9 items-center rounded-none border-l border-blue-700 px-2 transition-colors hover:bg-blue-800"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -817,7 +817,7 @@ export default function BankDepositForm() {
                     className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12.5px] font-medium hover:bg-neutral-100"
                   >
                     <span>Save and new</span>
-                    <Check className="h-3.5 w-3.5 text-emerald-700" />
+                    <Check className="h-3.5 w-3.5 text-blue-700" />
                   </button>
                   <button
                     type="button"
@@ -934,7 +934,7 @@ export default function BankDepositForm() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print</span>
@@ -1010,7 +1010,7 @@ export default function BankDepositForm() {
                     setRecurringOpen(false);
                     showToast(`${recurringCadence} recurring deposit scheduled`);
                   }}
-                  className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Save schedule
                 </button>
@@ -1040,7 +1040,7 @@ export default function BankDepositForm() {
             >
               <div className="flex items-center justify-between pb-3">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                  <ShieldCheck className="h-4 w-4 text-blue-700" />
                   <h3 className="text-[15px] font-semibold text-neutral-950">
                     Ledger Privacy &amp; Retention
                   </h3>
@@ -1061,7 +1061,7 @@ export default function BankDepositForm() {
                 <button
                   type="button"
                   onClick={() => setPrivacyOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Close
                 </button>
@@ -1113,7 +1113,7 @@ export default function BankDepositForm() {
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share suggestions for the Bank Deposit workflow..."
-                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -1125,7 +1125,7 @@ export default function BankDepositForm() {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Submit
                   </button>

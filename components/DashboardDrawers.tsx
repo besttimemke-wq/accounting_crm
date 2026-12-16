@@ -70,7 +70,7 @@ function CustomizePanelBody({
           type="button"
           onClick={onClose}
           aria-label="Close customize panel"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-none text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
         >
           <X className="h-4 w-4" />
         </button>
@@ -89,7 +89,7 @@ function CustomizePanelBody({
                   type="checkbox"
                   checked={!!draft[item.id]}
                   onChange={() => toggleItem(item.id)}
-                  className="h-4 w-4 rounded border-neutral-300 accent-neutral-900 cursor-pointer"
+                  className="h-4 w-4 rounded border-neutral-300 accent-blue-700 cursor-pointer"
                 />
                 <span>{item.label}</span>
               </label>
@@ -109,7 +109,7 @@ function CustomizePanelBody({
                   type="checkbox"
                   checked={!!draft[item.id]}
                   onChange={() => toggleItem(item.id)}
-                  className="h-4 w-4 rounded border-neutral-300 accent-neutral-900 cursor-pointer"
+                  className="h-4 w-4 rounded border-neutral-300 accent-blue-700 cursor-pointer"
                 />
                 <span>{item.label}</span>
               </label>
@@ -122,7 +122,7 @@ function CustomizePanelBody({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
+          className="rounded-none border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
         >
           Cancel
         </button>
@@ -132,7 +132,7 @@ function CustomizePanelBody({
             onSave(draft);
             onClose();
           }}
-          className="rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-neutral-800"
+          className="rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-blue-800"
         >
           Save
         </button>
@@ -220,7 +220,7 @@ function CreateActionsPanelBody({
           type="button"
           onClick={onClose}
           aria-label="Close actions panel"
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-none text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
         >
           <X className="h-4 w-4" />
         </button>
@@ -321,7 +321,7 @@ function CreateActionsPanelBody({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
+          className="rounded-none border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 transition-colors hover:bg-neutral-50"
         >
           Cancel
         </button>
@@ -331,7 +331,7 @@ function CreateActionsPanelBody({
             onSaveFavorites(draftFavorites);
             onClose();
           }}
-          className="rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-neutral-800"
+          className="rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white transition-colors hover:bg-blue-800"
         >
           Save
         </button>
@@ -443,7 +443,7 @@ function QuickActionModalBody({
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
+          className="rounded-none p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
         >
           <X className="h-4 w-4" />
         </button>
@@ -451,7 +451,7 @@ function QuickActionModalBody({
 
       {submitted ? (
         <div className="flex flex-col items-center justify-center py-6 text-center">
-          <CheckCircle2 className="mb-2 h-8 w-8 text-emerald-600" />
+          <CheckCircle2 className="mb-2 h-8 w-8 text-blue-600" />
           <p className="text-sm font-medium text-neutral-900">Recorded to ledger</p>
           <p className="mt-1 text-xs text-neutral-500">
             Dashboard widgets updated automatically.
@@ -468,7 +468,7 @@ function QuickActionModalBody({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -483,7 +483,7 @@ function QuickActionModalBody({
                 required
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
             <div>
@@ -493,7 +493,7 @@ function QuickActionModalBody({
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-2.5 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               >
                 <option value="Customer invoice">Customer invoice</option>
                 <option value="Sales revenue">Sales revenue</option>
@@ -507,13 +507,13 @@ function QuickActionModalBody({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="rounded-none border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+              className="rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
             >
               Save entry
             </button>
@@ -700,7 +700,7 @@ function PaymentLinkModalBody({
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
+          className="rounded-none p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
         >
           <X className="h-4 w-4" />
         </button>
@@ -709,7 +709,7 @@ function PaymentLinkModalBody({
       {submittedRecord ? (
         <div className="py-5 space-y-4">
           <div className="flex flex-col items-center text-center">
-            <CheckCircle2 className="mb-2 h-9 w-9 text-emerald-600" />
+            <CheckCircle2 className="mb-2 h-9 w-9 text-blue-600" />
             <h4 className="text-[15px] font-semibold text-neutral-950">
               {submittedRecord.status === 'Scheduled'
                 ? 'Payment link scheduled'
@@ -729,9 +729,9 @@ function PaymentLinkModalBody({
             <button
               type="button"
               onClick={() => handleCopy(submittedRecord.url)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-100"
+              className="inline-flex shrink-0 items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 py-1 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-100"
             >
-              {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? <Check className="h-3.5 w-3.5 text-blue-600" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
@@ -740,7 +740,7 @@ function PaymentLinkModalBody({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+              className="rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
             >
               Done
             </button>
@@ -763,7 +763,7 @@ function PaymentLinkModalBody({
             <select
               value={selectedCustomerId}
               onChange={(e) => handleCustomerPick(e.target.value)}
-              className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-200 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             >
               <option value="">Select existing customer or enter manually</option>
               {customers
@@ -792,7 +792,7 @@ function PaymentLinkModalBody({
                   setGeneratedLink(null);
                 }}
                 placeholder="e.g. Retainer Deposit"
-                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               />
             </div>
             <div>
@@ -809,7 +809,7 @@ function PaymentLinkModalBody({
                   setAmount(e.target.value);
                   setGeneratedLink(null);
                 }}
-                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
           </div>
@@ -829,7 +829,7 @@ function PaymentLinkModalBody({
                   setRecipientEmail(e.target.value);
                 }}
                 placeholder="client@company.com"
-                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               />
             </div>
             <div>
@@ -845,7 +845,7 @@ function PaymentLinkModalBody({
                   setRecipientPhone(e.target.value);
                 }}
                 placeholder="+1 (555) 012-3456"
-                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[13px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
           </div>
@@ -861,7 +861,7 @@ function PaymentLinkModalBody({
                 type="button"
                 disabled={isGenerating}
                 onClick={requestStripeLink}
-                className="inline-flex h-7 items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-2.5 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-50 disabled:opacity-50"
+                className="inline-flex h-7 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-2.5 text-[11.5px] font-medium text-neutral-800 hover:bg-neutral-50 disabled:opacity-50"
               >
                 {isGenerating ? (
                   <>
@@ -942,7 +942,7 @@ function PaymentLinkModalBody({
                     required
                     value={scheduledDate}
                     onChange={(e) => setScheduledDate(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[12.5px] tabular-nums focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[12.5px] tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -954,7 +954,7 @@ function PaymentLinkModalBody({
                     required
                     value={scheduledTime}
                     onChange={(e) => setScheduledTime(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[12.5px] tabular-nums focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[12.5px] tabular-nums focus:border-blue-700 focus:outline-none"
                   />
                 </div>
               </div>
@@ -970,7 +970,7 @@ function PaymentLinkModalBody({
               value={messageNote}
               onChange={(e) => setMessageNote(e.target.value)}
               placeholder="Thank you for your business — pay securely via Stripe."
-              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[12.5px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+              className="h-9 w-full rounded-lg border border-neutral-200 px-3 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             />
           </div>
 
@@ -985,14 +985,14 @@ function PaymentLinkModalBody({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="rounded-none border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isGenerating}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-4 py-2 text-[13px] font-medium text-white hover:bg-emerald-900 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800 disabled:opacity-60"
             >
               {deliveryMode === 'schedule' ? (
                 <>
@@ -1125,7 +1125,7 @@ export function DetailInspectorDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close detail view"
-                className="rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-800"
+                className="rounded-none p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-800"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -1149,7 +1149,7 @@ export function DetailInspectorDrawer({
                       onClose();
                       onTriggerAction('Create payment link', 'create-payment-link');
                     }}
-                    className="w-full rounded-lg bg-neutral-900 px-4 py-2.5 text-[13px] font-medium text-white hover:bg-neutral-800"
+                    className="w-full rounded-none bg-blue-700 px-4 py-2.5 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Create first payment link
                   </button>
@@ -1177,7 +1177,7 @@ export function DetailInspectorDrawer({
                             </td>
                             <td
                               className={`px-3.5 py-2.5 text-right font-medium tabular-nums whitespace-nowrap ${
-                                entry.amount < 0 ? 'text-red-600' : 'text-emerald-700'
+                                entry.amount < 0 ? 'text-red-600' : 'text-blue-700'
                               }`}
                             >
                               {entry.amount < 0
@@ -1207,7 +1207,7 @@ export function DetailInspectorDrawer({
                         onClose();
                         onTriggerAction('Add bank deposit', 'add-bank-deposit');
                       }}
-                      className="flex-1 rounded-lg bg-neutral-900 px-3 py-2 text-xs font-medium text-white hover:bg-neutral-800"
+                      className="flex-1 rounded-none bg-blue-700 px-3 py-2 text-xs font-medium text-white hover:bg-blue-800"
                     >
                       Add deposit
                     </button>

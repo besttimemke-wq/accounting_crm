@@ -278,7 +278,7 @@ export default function BankAccountsWorkflow() {
             <div className="flex flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1 text-[12.5px]">
               <Link
                 href="/accounting"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Overview
               </Link>
@@ -287,7 +287,7 @@ export default function BankAccountsWorkflow() {
                 onClick={() => setStepView('transactions')}
                 className={`rounded-md px-3 py-1 font-medium transition-colors ${
                   stepView === 'transactions'
-                    ? 'bg-neutral-900 text-white'
+                    ? 'bg-blue-700 text-white'
                     : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950'
                 }`}
               >
@@ -298,7 +298,7 @@ export default function BankAccountsWorkflow() {
                 onClick={() => setStepView('connect')}
                 className={`rounded-md px-3 py-1 font-medium transition-colors ${
                   stepView === 'connect'
-                    ? 'bg-neutral-900 text-white'
+                    ? 'bg-blue-700 text-white'
                     : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950'
                 }`}
               >
@@ -306,13 +306,13 @@ export default function BankAccountsWorkflow() {
               </button>
               <Link
                 href="/rules"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Rules
               </Link>
               <Link
                 href="/receipts"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Receipts
               </Link>
@@ -337,9 +337,9 @@ export default function BankAccountsWorkflow() {
                 <button
                   type="button"
                   onClick={() => setHowItWorksOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-900 underline underline-offset-4 hover:text-emerald-800"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-medium text-neutral-900 underline underline-offset-4 hover:text-blue-700"
                 >
-                  <PlayCircle className="h-4 w-4 text-emerald-700" />
+                  <PlayCircle className="h-4 w-4 text-blue-700" />
                   <span>See how it works</span>
                 </button>
 
@@ -371,7 +371,7 @@ export default function BankAccountsWorkflow() {
                       setPendingBankChoice(null);
                       setConnectModalOpen(true);
                     }}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-emerald-800 px-5 text-[13.5px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex h-10 items-center gap-2 rounded-none bg-blue-700 px-5 text-[13.5px] font-medium text-white hover:bg-blue-800"
                   >
                     <Landmark className="h-4 w-4" />
                     <span>Connect account</span>
@@ -379,7 +379,7 @@ export default function BankAccountsWorkflow() {
                   <button
                     type="button"
                     onClick={() => setUploadModalOpen(true)}
-                    className="inline-flex h-10 items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 text-[13.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+                    className="inline-flex h-10 items-center gap-2 rounded-none border border-neutral-300 bg-white px-5 text-[13.5px] font-medium text-neutral-800 hover:bg-neutral-50"
                   >
                     <Upload className="h-4 w-4" />
                     <span>Upload transactions</span>
@@ -387,7 +387,7 @@ export default function BankAccountsWorkflow() {
                   <button
                     type="button"
                     onClick={() => setStepView('transactions')}
-                    className="inline-flex h-10 items-center gap-1.5 px-3 text-[13px] font-medium text-emerald-800 hover:underline"
+                    className="inline-flex h-10 items-center gap-1.5 px-3 text-[13px] font-medium text-blue-700 hover:underline"
                   >
                     <span>Open Bank Transactions ({tabCounts.pending} pending)</span>
                   </button>
@@ -414,7 +414,7 @@ export default function BankAccountsWorkflow() {
 
                 <div className="space-y-3 pt-1">
                   <div className="flex items-center gap-3">
-                    <div className="h-4 w-40 rounded-xs bg-emerald-600" />
+                    <div className="h-4 w-40 rounded-xs bg-blue-600" />
                     <div className="text-[12px]">
                       <div className="font-semibold text-neutral-950 tabular-nums">$12,344</div>
                       <div className="text-neutral-500">Income</div>
@@ -453,7 +453,7 @@ export default function BankAccountsWorkflow() {
                       setPage(1);
                     }}
                     aria-label="Select connected bank account"
-                    className="h-9 rounded-lg border border-neutral-300 bg-white px-3 text-[15px] font-medium text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                    className="h-9 rounded-lg border border-neutral-300 bg-white px-3 text-[15px] font-medium text-neutral-950 focus:border-blue-700 focus:outline-none"
                   >
                     {connectedBanks.map((b) => (
                       <option key={b.id} value={b.accountName}>
@@ -502,7 +502,7 @@ export default function BankAccountsWorkflow() {
                   <button
                     type="button"
                     onClick={() => setRequestsMenuOpen((v) => !v)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
                   >
                     <span>Requests</span>
                     <ChevronDown className="h-3.5 w-3.5 text-neutral-500" />
@@ -539,7 +539,7 @@ export default function BankAccountsWorkflow() {
                     setPendingBankChoice(null);
                     setConnectModalOpen(true);
                   }}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-3.5 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-3.5 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Link account</span>
@@ -549,7 +549,7 @@ export default function BankAccountsWorkflow() {
                   type="button"
                   onClick={() => setIsFullscreen((v) => !v)}
                   title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
                 >
                   {isFullscreen ? (
                     <Minimize2 className="h-4 w-4" />
@@ -562,7 +562,7 @@ export default function BankAccountsWorkflow() {
 
             {/* Tabs & Quick Links Row */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="inline-flex rounded-lg border border-neutral-300 bg-white overflow-hidden">
+              <div className="inline-flex rounded-none border border-neutral-300 bg-white overflow-hidden">
                 <button
                   type="button"
                   onClick={() => {
@@ -572,7 +572,7 @@ export default function BankAccountsWorkflow() {
                   }}
                   className={`px-4 py-1.5 text-[13px] font-medium border-r border-neutral-300 transition-colors tabular-nums ${
                     activeFeedTab === 'pending'
-                      ? 'bg-neutral-900 text-white'
+                      ? 'bg-blue-700 text-white'
                       : 'bg-white text-neutral-700 hover:bg-neutral-50'
                   }`}
                 >
@@ -587,7 +587,7 @@ export default function BankAccountsWorkflow() {
                   }}
                   className={`px-4 py-1.5 text-[13px] font-medium border-r border-neutral-300 transition-colors tabular-nums ${
                     activeFeedTab === 'posted'
-                      ? 'bg-neutral-900 text-white'
+                      ? 'bg-blue-700 text-white'
                       : 'bg-white text-neutral-700 hover:bg-neutral-50'
                   }`}
                 >
@@ -602,7 +602,7 @@ export default function BankAccountsWorkflow() {
                   }}
                   className={`px-4 py-1.5 text-[13px] font-medium transition-colors tabular-nums ${
                     activeFeedTab === 'excluded'
-                      ? 'bg-neutral-900 text-white'
+                      ? 'bg-blue-700 text-white'
                       : 'bg-white text-neutral-700 hover:bg-neutral-50'
                   }`}
                 >
@@ -614,7 +614,7 @@ export default function BankAccountsWorkflow() {
                 <button
                   type="button"
                   onClick={() => applyRulesToPendingFeed()}
-                  className="inline-flex items-center gap-1.5 font-medium text-emerald-700 hover:text-emerald-900"
+                  className="inline-flex items-center gap-1.5 font-medium text-blue-700 hover:text-blue-800"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Apply bank rules</span>
@@ -628,7 +628,7 @@ export default function BankAccountsWorkflow() {
                 </button>
                 <Link
                   href={`/bank-register?account=${encodeURIComponent(activeBank.accountName)}`}
-                  className="font-medium text-emerald-700 hover:text-emerald-900"
+                  className="font-medium text-blue-700 hover:text-blue-800"
                 >
                   Go to bank register
                 </Link>
@@ -637,7 +637,7 @@ export default function BankAccountsWorkflow() {
 
             {/* Batch Selection Bar */}
             {selectedIds.length > 0 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 px-4 py-2.5 text-[13px]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/50 px-4 py-2.5 text-[13px]">
                 <span className="font-medium text-neutral-900 tabular-nums">
                   {selectedIds.length} transaction(s) selected
                 </span>
@@ -649,7 +649,7 @@ export default function BankAccountsWorkflow() {
                         batchBankFeedAction(selectedIds, 'post');
                         setSelectedIds([]);
                       }}
-                      className="h-8 rounded-lg bg-emerald-800 px-3 text-[12px] font-medium text-white hover:bg-emerald-900"
+                      className="h-8 rounded-none bg-blue-700 px-3 text-[12px] font-medium text-white hover:bg-blue-800"
                     >
                       Post selected
                     </button>
@@ -696,11 +696,11 @@ export default function BankAccountsWorkflow() {
                         setPage(1);
                       }}
                       placeholder="Search"
-                      className="h-8 w-52 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[12.5px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                      className="h-8 w-52 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[12.5px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
-                  <span className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] text-neutral-700">
+                  <span className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] text-neutral-700">
                     <Calendar className="h-3.5 w-3.5 text-neutral-500" />
                     <span>All dates</span>
                   </span>
@@ -714,7 +714,7 @@ export default function BankAccountsWorkflow() {
                       setPage(1);
                     }}
                     aria-label="Filter transactions"
-                    className="h-8 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-800 focus:border-emerald-700 focus:outline-none"
+                    className="h-8 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-800 focus:border-blue-700 focus:outline-none"
                   >
                     <option value="all">All transactions ({visibleTxs.length})</option>
                     <option value="spent">Spent only</option>
@@ -736,7 +736,7 @@ export default function BankAccountsWorkflow() {
                     type="button"
                     disabled={safePage <= 1}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
                     aria-label="Previous page"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
@@ -748,7 +748,7 @@ export default function BankAccountsWorkflow() {
                     type="button"
                     disabled={safePage >= totalPages}
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 disabled:opacity-40"
                     aria-label="Next page"
                   >
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -757,7 +757,7 @@ export default function BankAccountsWorkflow() {
                     type="button"
                     onClick={() => window.print()}
                     title="Print"
-                    className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
                   >
                     <Printer className="h-3.5 w-3.5" />
                   </button>
@@ -765,7 +765,7 @@ export default function BankAccountsWorkflow() {
                     type="button"
                     onClick={() => setSettingsOpen((v) => !v)}
                     title="Grid settings"
-                    className="inline-flex h-7 w-7 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+                    className="inline-flex h-7 w-7 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
                   >
                     <Settings className="h-3.5 w-3.5" />
                   </button>
@@ -777,7 +777,7 @@ export default function BankAccountsWorkflow() {
                           type="checkbox"
                           checked={compactRows}
                           onChange={(e) => setCompactRows(e.target.checked)}
-                          className="h-3.5 w-3.5 rounded border-neutral-300 text-emerald-700"
+                          className="h-3.5 w-3.5 rounded border-neutral-300 text-blue-700"
                         />
                         <span>Compact row height</span>
                       </label>
@@ -797,7 +797,7 @@ export default function BankAccountsWorkflow() {
                           checked={allOnPageSelected}
                           onChange={toggleSelectAll}
                           aria-label="Select all transactions"
-                          className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                          className="h-4 w-4 rounded-none border-neutral-300 text-blue-700"
                         />
                       </th>
                       <th className="px-4 py-3">
@@ -848,7 +848,7 @@ export default function BankAccountsWorkflow() {
                               tx.isDuplicateCandidate ? 'opacity-65' : ''
                             } ${
                               isSelected
-                                ? 'bg-emerald-50/40'
+                                ? 'bg-blue-50/40'
                                 : 'bg-white hover:bg-neutral-50/70'
                             }`}
                           >
@@ -864,7 +864,7 @@ export default function BankAccountsWorkflow() {
                                   )
                                 }
                                 aria-label={`Select ${tx.description}`}
-                                className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                                className="h-4 w-4 rounded border-neutral-300 text-blue-700"
                               />
                             </td>
 
@@ -879,7 +879,7 @@ export default function BankAccountsWorkflow() {
                                 {tx.description}
                               </div>
                               {tx.matchedRuleName && (
-                                <div className="mt-0.5 inline-flex items-center gap-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[10.5px] font-medium text-emerald-800">
+                                <div className="mt-0.5 inline-flex items-center gap-1 rounded bg-blue-50 px-1.5 py-0.5 text-[10.5px] font-medium text-blue-700">
                                   <SlidersHorizontal className="h-2.5 w-2.5" />
                                   <span>Rule: {tx.matchedRuleName}</span>
                                 </div>
@@ -893,7 +893,7 @@ export default function BankAccountsWorkflow() {
                             </td>
 
                             <td
-                              className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-emerald-800 tabular-nums`}
+                              className={`px-4 ${cellPad} whitespace-nowrap text-right font-medium text-blue-700 tabular-nums`}
                             >
                               {tx.received > 0 ? fmtMoney(tx.received) : ''}
                             </td>
@@ -911,7 +911,7 @@ export default function BankAccountsWorkflow() {
                                 <Plus className="h-3.5 w-3.5" />
                                 <MessageSquare
                                   className={`h-3.5 w-3.5 ${
-                                    tx.memo ? 'text-emerald-700' : ''
+                                    tx.memo ? 'text-blue-700' : ''
                                   }`}
                                 />
                               </button>
@@ -924,7 +924,7 @@ export default function BankAccountsWorkflow() {
                                   updateBankFeedTx(tx.id, { fromTo: e.target.value })
                                 }
                                 aria-label={`Payee for ${tx.description}`}
-                                className="h-8 w-40 rounded border border-neutral-200 bg-white px-2 text-[12.5px] text-neutral-800 focus:border-emerald-700 focus:outline-none"
+                                className="h-8 w-40 rounded border border-neutral-200 bg-white px-2 text-[12.5px] text-neutral-800 focus:border-blue-700 focus:outline-none"
                               >
                                 <option value="">
                                   {tx.received > 0 ? 'Select customer' : 'Select vendor'}
@@ -941,7 +941,7 @@ export default function BankAccountsWorkflow() {
                               {tx.txType === 'Match' && tx.matchedLabel ? (
                                 <div className="space-y-0.5">
                                   <div className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-neutral-900">
-                                    <Diamond className="h-3 w-3 text-emerald-700" />
+                                    <Diamond className="h-3 w-3 text-blue-700" />
                                     <span>{tx.matchedLabel}</span>
                                   </div>
                                   {tx.matchedSubtext && (
@@ -957,7 +957,7 @@ export default function BankAccountsWorkflow() {
                                     updateBankFeedTx(tx.id, { category: e.target.value })
                                   }
                                   aria-label={`Category for ${tx.description}`}
-                                  className="h-8 w-44 rounded border border-neutral-200 bg-white px-2 text-[12.5px] text-neutral-800 focus:border-emerald-700 focus:outline-none"
+                                  className="h-8 w-44 rounded border border-neutral-200 bg-white px-2 text-[12.5px] text-neutral-800 focus:border-blue-700 focus:outline-none"
                                 >
                                   <option value="">Select category</option>
                                   {categoryOptions.map((c) => (
@@ -1008,7 +1008,7 @@ export default function BankAccountsWorkflow() {
                                       <button
                                         type="button"
                                         onClick={() => postBankFeedTx(tx.id)}
-                                        className="h-7 rounded-l border border-emerald-800 bg-emerald-800 px-2.5 text-[12px] font-medium text-white hover:bg-emerald-900"
+                                        className="h-7 rounded-none border border-blue-700 bg-blue-700 px-2.5 text-[12px] font-medium text-white hover:bg-blue-800"
                                       >
                                         {tx.txType === 'Match' ? 'Match' : 'Post'}
                                       </button>
@@ -1020,7 +1020,7 @@ export default function BankAccountsWorkflow() {
                                           )
                                         }
                                         aria-label="More row actions"
-                                        className="inline-flex h-7 items-center rounded-r border border-l-0 border-emerald-800 bg-emerald-800 px-1.5 text-white hover:bg-emerald-900"
+                                        className="inline-flex h-7 items-center rounded-none border border-l-0 border-blue-700 bg-blue-700 px-1.5 text-white hover:bg-blue-800"
                                       >
                                         <ChevronDown className="h-3 w-3" />
                                       </button>
@@ -1041,7 +1041,7 @@ export default function BankAccountsWorkflow() {
                                     </div>
                                   </>
                                 ) : activeFeedTab === 'posted' ? (
-                                  <span className="inline-flex items-center gap-1 text-[12px] font-medium text-emerald-700">
+                                  <span className="inline-flex items-center gap-1 text-[12px] font-medium text-blue-700">
                                     <Check className="h-3.5 w-3.5" />
                                     <span>Posted</span>
                                   </span>
@@ -1131,7 +1131,7 @@ export default function BankAccountsWorkflow() {
                             value={newAccountNickname}
                             onChange={(e) => setNewAccountNickname(e.target.value)}
                             placeholder={`${pendingBankChoice.name} Checking`}
-                            className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                         <div>
@@ -1143,7 +1143,7 @@ export default function BankAccountsWorkflow() {
                             step="0.01"
                             value={newAccountBalance}
                             onChange={(e) => setNewAccountBalance(e.target.value)}
-                            className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+                            className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1158,7 +1158,7 @@ export default function BankAccountsWorkflow() {
                         </button>
                         <button
                           type="submit"
-                          className="h-9 rounded-lg bg-emerald-800 px-5 text-[13px] font-medium text-white hover:bg-emerald-900"
+                          className="h-9 rounded-none bg-blue-700 px-5 text-[13px] font-medium text-white hover:bg-blue-800"
                         >
                           Connect &amp; import feed
                         </button>
@@ -1182,7 +1182,7 @@ export default function BankAccountsWorkflow() {
                           value={bankSearch}
                           onChange={(e) => setBankSearch(e.target.value)}
                           placeholder="Search by name or sign-in URL"
-                          className="h-11 w-full rounded-lg border border-neutral-300 bg-white pl-10 pr-4 text-[14px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                          className="h-11 w-full rounded-lg border border-neutral-300 bg-white pl-10 pr-4 text-[14px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                         />
                       </div>
 
@@ -1197,7 +1197,7 @@ export default function BankAccountsWorkflow() {
                             }}
                             className="flex items-center gap-4 rounded-xl border border-neutral-200 bg-white p-4 text-left transition-shadow hover:border-neutral-400 hover:shadow-sm"
                           >
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neutral-900 bg-neutral-50 text-[11px] font-bold text-neutral-900">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-blue-700 bg-neutral-50 text-[11px] font-bold text-neutral-900">
                               {bank.code}
                             </div>
                             <div>
@@ -1257,7 +1257,7 @@ export default function BankAccountsWorkflow() {
                   rows={5}
                   value={uploadCsvText}
                   onChange={(e) => setUploadCsvText(e.target.value)}
-                  className="w-full rounded-lg border border-neutral-300 bg-white p-3 font-mono text-[12px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="w-full rounded-lg border border-neutral-300 bg-white p-3 font-mono text-[12px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -1269,7 +1269,7 @@ export default function BankAccountsWorkflow() {
                   </button>
                   <button
                     type="submit"
-                    className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     Upload to Pending
                   </button>
@@ -1314,7 +1314,7 @@ export default function BankAccountsWorkflow() {
                 value={noteMemoDraft}
                 onChange={(e) => setNoteMemoDraft(e.target.value)}
                 placeholder="Add audit note or receipt reference..."
-                className="w-full rounded-lg border border-neutral-300 bg-white p-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                className="w-full rounded-lg border border-neutral-300 bg-white p-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               />
               <div className="flex justify-end gap-2">
                 <button
@@ -1331,7 +1331,7 @@ export default function BankAccountsWorkflow() {
                     setEditingNoteTx(null);
                     showToast('Saved transaction memo');
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Save memo
                 </button>
@@ -1397,7 +1397,7 @@ export default function BankAccountsWorkflow() {
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share feedback on bank matching or feed connections..."
-                  className="w-full rounded-lg border border-neutral-300 bg-white p-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="w-full rounded-lg border border-neutral-300 bg-white p-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 />
               )}
 
@@ -1412,7 +1412,7 @@ export default function BankAccountsWorkflow() {
                     setHowItWorksOpen(false);
                     setFeedbackOpen(false);
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   {howItWorksOpen ? 'Got it' : 'Submit'}
                 </button>

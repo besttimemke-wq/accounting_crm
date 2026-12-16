@@ -415,7 +415,7 @@ export default function CustomizeLayoutModal({
         >
           <span
             title="Edit header"
-            className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded border border-blue-200 bg-white text-blue-500"
+            className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-none border border-blue-200 bg-white text-blue-500"
           >
             <Pencil className="h-3.5 w-3.5" />
           </span>
@@ -438,7 +438,7 @@ export default function CustomizeLayoutModal({
         >
           <span
             title="Edit table columns"
-            className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded border border-blue-200 bg-white text-blue-500"
+            className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-none border border-blue-200 bg-white text-blue-500"
           >
             <Pencil className="h-3.5 w-3.5" />
           </span>
@@ -462,7 +462,7 @@ export default function CustomizeLayoutModal({
           >
             <span
               title="Edit totals"
-              className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded border border-blue-200 bg-white text-blue-500"
+              className="absolute right-2.5 top-2.5 inline-flex h-6 w-6 items-center justify-center rounded-none border border-blue-200 bg-white text-blue-500"
             >
               <Pencil className="h-3.5 w-3.5" />
             </span>
@@ -509,7 +509,7 @@ export default function CustomizeLayoutModal({
                 }}
                 title="Create new template style"
                 aria-label="Create new template style"
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-none border border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -517,7 +517,7 @@ export default function CustomizeLayoutModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close layout customizer"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-neutral-500 hover:bg-neutral-100 hover:text-neutral-950"
               >
                 <X className="h-4.5 w-4.5" />
               </button>
@@ -591,7 +591,7 @@ export default function CustomizeLayoutModal({
                               }
                               className={`flex items-center justify-between rounded border px-3 py-2 text-xs font-medium transition-colors ${
                                 draft.templateName === tpl
-                                  ? 'border-emerald-800 bg-emerald-50 text-emerald-900'
+                                  ? 'border-blue-700 bg-blue-50 text-blue-800'
                                   : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400'
                               }`}
                             >
@@ -638,7 +638,7 @@ export default function CustomizeLayoutModal({
                                   showLogo: e.target.checked,
                                 }))
                               }
-                              className="h-4 w-4 accent-emerald-800"
+                              className="h-4 w-4 accent-blue-700"
                             />
                             <span className="text-neutral-800">
                               Display brand badge on {docType.toLowerCase()}
@@ -658,7 +658,7 @@ export default function CustomizeLayoutModal({
                                   logoText: e.target.value.toUpperCase(),
                                 }))
                               }
-                              className="h-8 w-28 rounded border border-neutral-300 px-2.5 text-xs focus:border-neutral-900 focus:outline-none"
+                              className="h-8 w-28 rounded border border-neutral-300 px-2.5 text-xs focus:border-blue-700 focus:outline-none"
                             />
                           </div>
                         </div>
@@ -702,7 +702,7 @@ export default function CustomizeLayoutModal({
                               title={swatch.label}
                               className={`flex items-center gap-1.5 rounded border px-2.5 py-1.5 text-xs ${
                                 draft.accentColor === swatch.value
-                                  ? 'border-neutral-900 bg-neutral-100 font-medium'
+                                  ? 'border-blue-700 bg-neutral-100 font-medium'
                                   : 'border-neutral-200 bg-white hover:border-neutral-400'
                               }`}
                             >
@@ -749,7 +749,7 @@ export default function CustomizeLayoutModal({
                               }
                               className={`rounded border px-3 py-1.5 text-left text-xs ${
                                 draft.fontFamily === font
-                                  ? 'border-emerald-800 bg-emerald-50 font-medium text-emerald-900'
+                                  ? 'border-blue-700 bg-blue-50 font-medium text-blue-800'
                                   : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400'
                               }`}
                             >
@@ -796,7 +796,7 @@ export default function CustomizeLayoutModal({
                                 }
                                 className={`flex-1 rounded border px-2.5 py-1.5 text-xs ${
                                   draft.printMargins === margin
-                                    ? 'border-emerald-800 bg-emerald-50 font-medium text-emerald-900'
+                                    ? 'border-blue-700 bg-blue-50 font-medium text-blue-800'
                                     : 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400'
                                 }`}
                               >
@@ -841,7 +841,7 @@ export default function CustomizeLayoutModal({
                                 companyName: e.target.value,
                               }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                         <div>
@@ -857,7 +857,7 @@ export default function CustomizeLayoutModal({
                                 companyPhone: e.target.value,
                               }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                         <div>
@@ -873,7 +873,7 @@ export default function CustomizeLayoutModal({
                                 companyEmail: e.target.value,
                               }))
                             }
-                            className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                            className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                           />
                         </div>
                       </div>
@@ -894,7 +894,7 @@ export default function CustomizeLayoutModal({
                                 showDateCol: e.target.checked,
                               }))
                             }
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>Show Date column</span>
                         </label>
@@ -908,7 +908,7 @@ export default function CustomizeLayoutModal({
                                 showQtyCol: e.target.checked,
                               }))
                             }
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>Show Quantity &amp; Rate columns</span>
                         </label>
@@ -930,7 +930,7 @@ export default function CustomizeLayoutModal({
                                 showSubtotal: e.target.checked,
                               }))
                             }
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>Show Subtotal line</span>
                         </label>
@@ -944,7 +944,7 @@ export default function CustomizeLayoutModal({
                                 showTaxLine: e.target.checked,
                               }))
                             }
-                            className="h-4 w-4 accent-emerald-800"
+                            className="h-4 w-4 accent-blue-700"
                           />
                           <span>Show Estimated Tax line</span>
                         </label>
@@ -996,7 +996,7 @@ export default function CustomizeLayoutModal({
                                 onChange={() =>
                                   setDraft((d) => ({ ...d, emailFormat: opt.id }))
                                 }
-                                className="h-3.5 w-3.5 accent-emerald-800"
+                                className="h-3.5 w-3.5 accent-blue-700"
                               />
                               <span>{opt.label}</span>
                             </label>
@@ -1044,7 +1044,7 @@ export default function CustomizeLayoutModal({
                                   emailSubject: e.target.value,
                                 }))
                               }
-                              className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                              className="h-9 w-full rounded border border-neutral-300 px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                             />
                             <p className="mt-1 text-[11px] text-neutral-500">
                               (This setting applies to all {getPluralLabel(docType)})
@@ -1062,7 +1062,7 @@ export default function CustomizeLayoutModal({
                                     useGreeting: e.target.checked,
                                   }))
                                 }
-                                className="h-4 w-4 accent-emerald-800"
+                                className="h-4 w-4 accent-blue-700"
                               />
                               <span>Use greeting</span>
                             </label>
@@ -1113,7 +1113,7 @@ export default function CustomizeLayoutModal({
                                   emailMessage: e.target.value,
                                 }))
                               }
-                              className="w-full rounded border border-neutral-300 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                              className="w-full rounded border border-neutral-300 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                             />
                             <p className="mt-1 text-[11px] text-neutral-500">
                               (This message applies to all {getPluralLabel(docType)})
@@ -1214,7 +1214,7 @@ export default function CustomizeLayoutModal({
             <button
               type="button"
               onClick={handleDone}
-              className="rounded border border-[#1a5c3a] bg-[#1a5c3a] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#13442a]"
+              className="rounded-none border border-[#1a5c3a] bg-[#1a5c3a] px-4 py-1.5 text-[13px] font-medium text-white hover:bg-[#13442a]"
             >
               Done
             </button>
@@ -1282,7 +1282,7 @@ export default function CustomizeLayoutModal({
                     value={feedbackNote}
                     onChange={(e) => setFeedbackNote(e.target.value)}
                     placeholder="Share feedback on this form layout customizer..."
-                    className="w-full rounded border border-neutral-300 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                    className="w-full rounded border border-neutral-300 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div className="flex justify-end gap-2">

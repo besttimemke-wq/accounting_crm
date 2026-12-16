@@ -124,9 +124,9 @@ export default function HomePage() {
             </span>
           </nav>
 
-          <div className="rounded-xl border border-neutral-200 bg-white p-8">
-            <h1 className="text-xl font-semibold text-neutral-950">{currentTabMeta.label}</h1>
-            <p className="mt-1.5 max-w-xl text-[13px] text-neutral-500">
+          <div className="rounded-none border border-slate-200 bg-white p-8">
+            <h1 className="text-xl font-semibold text-slate-900">{currentTabMeta.label}</h1>
+            <p className="mt-1.5 max-w-xl text-[13px] text-slate-500">
               This workspace view shares the unified navigation shell, typography, and surface
               system. Pass your next HTML screen whenever you are ready to populate this route, or
               return to the Dashboard Overview.
@@ -138,7 +138,7 @@ export default function HomePage() {
                   setActiveTabId('dashboard');
                   setActiveSection('dashboard');
                 }}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-neutral-900 px-4 text-[13px] font-medium text-white hover:bg-neutral-800"
+                className="inline-flex h-9 items-center gap-2 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Dashboard</span>
@@ -146,14 +146,14 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => router.push('/customers')}
-                className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center rounded-none border border-slate-300 bg-white px-4 text-[13px] font-medium text-slate-800 hover:bg-slate-50"
               >
                 Open Customers Hub
               </button>
               <button
                 type="button"
                 onClick={() => router.push('/create-sales-receipt')}
-                className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center rounded-none border border-slate-300 bg-white px-4 text-[13px] font-medium text-slate-800 hover:bg-slate-50"
               >
                 Create sales receipt
               </button>

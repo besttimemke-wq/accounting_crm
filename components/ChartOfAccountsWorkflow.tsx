@@ -487,9 +487,9 @@ export default function ChartOfAccountsWorkflow() {
                     setCleanupMenuOpen((v) => !v);
                     setNewMenuOpen(false);
                   }}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
+                  <Sparkles className="h-3.5 w-3.5 text-blue-700" />
                   <span>Clean up</span>
                   <ChevronDown className="h-3.5 w-3.5 text-neutral-500" />
                 </button>
@@ -540,7 +540,7 @@ export default function ChartOfAccountsWorkflow() {
               <button
                 type="button"
                 onClick={() => setSummaryReportOpen(true)}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <BarChart3 className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Run report</span>
@@ -548,7 +548,7 @@ export default function ChartOfAccountsWorkflow() {
 
               <Link
                 href="/reconcile"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 <span>Reconcile</span>
               </Link>
@@ -558,7 +558,7 @@ export default function ChartOfAccountsWorkflow() {
                 <button
                   type="button"
                   onClick={() => openNewAccountDrawer()}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-l-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Plus className="h-4 w-4" />
                   <span>New account</span>
@@ -570,7 +570,7 @@ export default function ChartOfAccountsWorkflow() {
                     setCleanupMenuOpen(false);
                   }}
                   aria-label="More new account options"
-                  className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 bg-emerald-800 px-2 text-white hover:bg-emerald-900"
+                  className="inline-flex h-9 items-center rounded-none border-l border-blue-700 bg-blue-700 px-2 text-white hover:bg-blue-800"
                 >
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
@@ -597,9 +597,9 @@ export default function ChartOfAccountsWorkflow() {
 
         {/* Cleanup Session Banner */}
         {cleanupMode && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/50 px-4 py-3 text-[13px]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/50 px-4 py-3 text-[13px]">
             <div className="text-neutral-800">
-              <span className="font-semibold text-emerald-900">Cleanup mode active:</span>{' '}
+              <span className="font-semibold text-blue-800">Cleanup mode active:</span>{' '}
               Select accounts below to batch mark inactive or review duplicates ({selectedIds.length} selected).
             </div>
             <div className="flex items-center gap-2">
@@ -610,7 +610,7 @@ export default function ChartOfAccountsWorkflow() {
                   selectedIds.forEach((id) => toggleChartAccountStatus(id));
                   setSelectedIds([]);
                 }}
-                className="h-8 rounded-lg bg-emerald-800 px-3 text-[12px] font-medium text-white hover:bg-emerald-900 disabled:opacity-50"
+                className="h-8 rounded-none bg-blue-700 px-3 text-[12px] font-medium text-white hover:bg-blue-800 disabled:opacity-50"
               >
                 Toggle selected active/inactive
               </button>
@@ -638,7 +638,7 @@ export default function ChartOfAccountsWorkflow() {
                   setPage(1);
                 }}
                 placeholder="Filter by name or number"
-                className="h-9 w-64 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-emerald-700 focus:outline-none"
+                className="h-9 w-64 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -649,7 +649,7 @@ export default function ChartOfAccountsWorkflow() {
                 setPage(1);
               }}
               aria-label="Filter by account type"
-              className="h-9 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+              className="h-9 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
             >
               <option value="All">All account types</option>
               {ACCOUNT_TYPES.map((t) => (
@@ -659,12 +659,12 @@ export default function ChartOfAccountsWorkflow() {
               ))}
             </select>
 
-            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] text-neutral-700 hover:bg-neutral-50">
+            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-none border border-neutral-200 bg-white px-3 text-[12.5px] text-neutral-700 hover:bg-neutral-50">
               <input
                 type="checkbox"
                 checked={includeInactive}
                 onChange={(e) => setIncludeInactive(e.target.checked)}
-                className="h-3.5 w-3.5 rounded border-neutral-300 text-emerald-700"
+                className="h-3.5 w-3.5 rounded border-neutral-300 text-blue-700"
               />
               <span>Include inactive</span>
             </label>
@@ -676,7 +676,7 @@ export default function ChartOfAccountsWorkflow() {
               onClick={() => setCompactView((v) => !v)}
               className={`h-8 rounded-lg border px-2.5 text-[12px] font-medium ${
                 compactView
-                  ? 'border-neutral-900 bg-neutral-900 text-white'
+                  ? 'border-blue-700 bg-blue-700 text-white'
                   : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'
               }`}
             >
@@ -686,7 +686,7 @@ export default function ChartOfAccountsWorkflow() {
               type="button"
               onClick={handleExportCsv}
               title="Export Chart of Accounts CSV"
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Export</span>
@@ -712,7 +712,7 @@ export default function ChartOfAccountsWorkflow() {
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 <span>Previous</span>
@@ -729,7 +729,7 @@ export default function ChartOfAccountsWorkflow() {
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
               >
                 <span>Next</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -747,7 +747,7 @@ export default function ChartOfAccountsWorkflow() {
                       checked={allOnPageSelected}
                       onChange={toggleSelectAllOnPage}
                       aria-label="Select all accounts on page"
-                      className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                      className="h-4 w-4 rounded-none border-neutral-300 text-blue-700"
                     />
                   </th>
                   <th className="px-4 py-3">
@@ -797,7 +797,7 @@ export default function ChartOfAccountsWorkflow() {
                         key={acc.id}
                         className={`transition-colors ${
                           acc.status === 'Inactive' ? 'opacity-60' : ''
-                        } ${isSelected ? 'bg-emerald-50/40' : 'bg-white hover:bg-neutral-50/70'}`}
+                        } ${isSelected ? 'bg-blue-50/40' : 'bg-white hover:bg-neutral-50/70'}`}
                       >
                         <td className={`px-4 ${rowPad} text-center`}>
                           <input
@@ -811,7 +811,7 @@ export default function ChartOfAccountsWorkflow() {
                               )
                             }
                             aria-label={`Select ${acc.name}`}
-                            className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                            className="h-4 w-4 rounded border-neutral-300 text-blue-700"
                           />
                         </td>
 
@@ -834,7 +834,7 @@ export default function ChartOfAccountsWorkflow() {
                                     saveChartAccount({ ...acc, name: next });
                                   }
                                 }}
-                                className="h-7 rounded border border-neutral-300 bg-white px-2 text-[13px] font-medium text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                                className="h-7 rounded border border-neutral-300 bg-white px-2 text-[13px] font-medium text-neutral-950 focus:border-blue-700 focus:outline-none"
                               />
                             ) : (
                               <span className="font-medium text-neutral-950">
@@ -875,14 +875,14 @@ export default function ChartOfAccountsWorkflow() {
                             {acc.statementBadge === 'BAL' ? (
                               <Link
                                 href={getPerspectiveRegisterRoute(acc)}
-                                className="text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                                className="text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
                               >
                                 View register
                               </Link>
                             ) : (
                               <Link
                                 href={getAccountReportRoute(acc)}
-                                className="text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                                className="text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
                               >
                                 Run report
                               </Link>
@@ -988,7 +988,7 @@ export default function ChartOfAccountsWorkflow() {
                 type="button"
                 disabled={safePage <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 <span>Previous</span>
@@ -1000,7 +1000,7 @@ export default function ChartOfAccountsWorkflow() {
                 type="button"
                 disabled={safePage >= totalPages}
                 onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
+                className="inline-flex h-8 items-center gap-1 rounded-none border border-neutral-200 bg-white px-2.5 font-medium text-neutral-700 hover:bg-neutral-50 disabled:opacity-40"
               >
                 <span>Next</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1058,7 +1058,7 @@ export default function ChartOfAccountsWorkflow() {
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
                       placeholder="e.g. Software Subscriptions"
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1070,7 +1070,7 @@ export default function ChartOfAccountsWorkflow() {
                       value={formNumber}
                       onChange={(e) => setFormNumber(e.target.value)}
                       placeholder="Optional"
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1083,7 +1083,7 @@ export default function ChartOfAccountsWorkflow() {
                     <button
                       type="button"
                       onClick={() => setAccountTypeHelpOpen((v) => !v)}
-                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                      className="inline-flex items-center gap-1 text-[11.5px] font-medium text-blue-700 hover:text-blue-800"
                     >
                       <HelpCircle className="h-3.5 w-3.5" />
                       <span>Help choosing</span>
@@ -1092,7 +1092,7 @@ export default function ChartOfAccountsWorkflow() {
                   <select
                     value={formAccountType}
                     onChange={(e) => handleAccountTypeChange(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                   >
                     {ACCOUNT_TYPES.map((t) => (
                       <option key={t} value={t}>
@@ -1120,7 +1120,7 @@ export default function ChartOfAccountsWorkflow() {
                   <select
                     value={formDetailType}
                     onChange={(e) => setFormDetailType(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                   >
                     {activeDetailOptions.map((d) => (
                       <option key={d} value={d}>
@@ -1140,7 +1140,7 @@ export default function ChartOfAccountsWorkflow() {
                       step="0.01"
                       value={formWorkspaceBalance}
                       onChange={(e) => setFormWorkspaceBalance(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 tabular-nums focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 )}
@@ -1151,7 +1151,7 @@ export default function ChartOfAccountsWorkflow() {
                       type="checkbox"
                       checked={formIsSubaccount}
                       onChange={(e) => setFormIsSubaccount(e.target.checked)}
-                      className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                      className="h-4 w-4 rounded border-neutral-300 text-blue-700"
                     />
                     <span>Make this a subaccount</span>
                   </label>
@@ -1164,7 +1164,7 @@ export default function ChartOfAccountsWorkflow() {
                       <select
                         value={formParentName}
                         onChange={(e) => setFormParentName(e.target.value)}
-                        className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                        className="h-9 w-full rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                       >
                         <option value="">Select parent account...</option>
                         {matchingParentOptions.map((p) => (
@@ -1186,7 +1186,7 @@ export default function ChartOfAccountsWorkflow() {
                     value={formDescription}
                     onChange={(e) => setFormDescription(e.target.value)}
                     placeholder="Optional notes on when to use this account..."
-                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                    className="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
 
@@ -1198,13 +1198,13 @@ export default function ChartOfAccountsWorkflow() {
                       Prevent accidental edits or posting to closed accounts.
                     </p>
                   </div>
-                  <div className="inline-flex rounded-lg border border-neutral-200 bg-white p-0.5">
+                  <div className="inline-flex rounded-none border border-neutral-200 bg-white p-0.5">
                     <button
                       type="button"
                       onClick={() => setFormLocked(false)}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-medium ${
                         !formLocked
-                          ? 'bg-neutral-900 text-white'
+                          ? 'bg-blue-700 text-white'
                           : 'text-neutral-600 hover:text-neutral-900'
                       }`}
                     >
@@ -1216,7 +1216,7 @@ export default function ChartOfAccountsWorkflow() {
                       onClick={() => setFormLocked(true)}
                       className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-medium ${
                         formLocked
-                          ? 'bg-neutral-900 text-white'
+                          ? 'bg-blue-700 text-white'
                           : 'text-neutral-600 hover:text-neutral-900'
                       }`}
                     >
@@ -1229,7 +1229,7 @@ export default function ChartOfAccountsWorkflow() {
                 <button
                   type="button"
                   onClick={() => setTutorialModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-emerald-700 hover:text-emerald-900"
+                  className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-blue-700 hover:text-blue-800"
                 >
                   <PlayCircle className="h-4 w-4" />
                   <span>Video tutorials: Structuring your Chart of Accounts</span>
@@ -1249,7 +1249,7 @@ export default function ChartOfAccountsWorkflow() {
                   <button
                     type="button"
                     onClick={() => handleSaveDrawer(true)}
-                    className="h-9 rounded-l-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     Save and close
                   </button>
@@ -1257,7 +1257,7 @@ export default function ChartOfAccountsWorkflow() {
                     type="button"
                     onClick={() => setSaveMenuOpen((v) => !v)}
                     aria-label="More save options"
-                    className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 bg-emerald-800 px-2 text-white hover:bg-emerald-900"
+                    className="inline-flex h-9 items-center rounded-none border-l border-blue-700 bg-blue-700 px-2 text-white hover:bg-blue-800"
                   >
                     <ChevronDown className="h-3.5 w-3.5" />
                   </button>
@@ -1317,7 +1317,7 @@ export default function ChartOfAccountsWorkflow() {
                 </div>
                 <div className="rounded-lg border border-neutral-200 p-3">
                   <div className="text-[11px] uppercase text-neutral-500">Total Bank Balance</div>
-                  <div className="mt-1 text-[18px] font-semibold text-emerald-800 tabular-nums">
+                  <div className="mt-1 text-[18px] font-semibold text-blue-700 tabular-nums">
                     {fmtMoney(
                       chartAccounts
                         .filter((a) => a.accountType === 'Bank')
@@ -1330,14 +1330,14 @@ export default function ChartOfAccountsWorkflow() {
                 <button
                   type="button"
                   onClick={handleExportCsv}
-                  className="h-8 rounded-lg border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="h-8 rounded-none border border-neutral-300 bg-white px-3 text-[12.5px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   Download CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => setSummaryReportOpen(false)}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Close
                 </button>
@@ -1384,7 +1384,7 @@ export default function ChartOfAccountsWorkflow() {
                   rows={5}
                   value={importCsvText}
                   onChange={(e) => setImportCsvText(e.target.value)}
-                  className="w-full rounded-lg border border-neutral-300 bg-white p-3 font-mono text-[12px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                  className="w-full rounded-lg border border-neutral-300 bg-white p-3 font-mono text-[12px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -1396,7 +1396,7 @@ export default function ChartOfAccountsWorkflow() {
                   </button>
                   <button
                     type="submit"
-                    className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                    className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                   >
                     Import accounts
                   </button>
@@ -1456,7 +1456,7 @@ export default function ChartOfAccountsWorkflow() {
                     setCleanupHistoryOpen(false);
                     setTutorialModalOpen(false);
                   }}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Close
                 </button>

@@ -319,7 +319,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => setFeedbackOpen(true)}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 hover:text-neutral-950"
                 >
                   <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                   <span>Feedback</span>
@@ -327,7 +327,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => setColPopoverOpen((o) => !o)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
                   aria-label="Column settings"
                   title="Column settings"
                 >
@@ -336,7 +336,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(true)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
                   aria-label="Help"
                   title="Help"
                 >
@@ -345,7 +345,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => router.push('/')}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
                   aria-label="Close journal entry"
                   title="Close"
                 >
@@ -360,7 +360,7 @@ export default function JournalEntryWorkflow() {
             <div className="rounded-lg border border-neutral-200 bg-white p-5">
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-[14px] font-semibold text-neutral-950">
-                  <Repeat className="h-4 w-4 text-emerald-700" />
+                  <Repeat className="h-4 w-4 text-blue-700" />
                   <span>Recurring Journal Entry Schedule</span>
                 </div>
                 <button
@@ -443,7 +443,7 @@ export default function JournalEntryWorkflow() {
                 type="text"
                 value={journalDate}
                 onChange={(e) => setJournalDate(e.target.value)}
-                className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
             <div>
@@ -454,7 +454,7 @@ export default function JournalEntryWorkflow() {
                 type="text"
                 value={journalNo}
                 onChange={(e) => setJournalNo(e.target.value)}
-                className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                className="h-9 w-full rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
               />
             </div>
             <div className="sm:col-span-2 flex items-center justify-start lg:justify-end gap-6 rounded-lg border border-neutral-200 bg-white px-4 py-2">
@@ -482,7 +482,7 @@ export default function JournalEntryWorkflow() {
                 </div>
                 <div
                   className={`text-[15px] font-semibold tabular-nums ${
-                    totals.balanced ? 'text-emerald-700' : 'text-amber-700'
+                    totals.balanced ? 'text-blue-700' : 'text-amber-700'
                   }`}
                 >
                   ${Math.abs(totals.diff).toFixed(2)}
@@ -504,7 +504,7 @@ export default function JournalEntryWorkflow() {
               <div className="text-[12px]">
                 {totals.debits > 0 || totals.credits > 0 ? (
                   totals.balanced ? (
-                    <span className="font-medium text-emerald-700">
+                    <span className="font-medium text-blue-700">
                       Balanced (${totals.debits.toFixed(2)})
                     </span>
                   ) : (
@@ -548,7 +548,7 @@ export default function JournalEntryWorkflow() {
                               description: !p.description,
                             }))
                           }
-                          className="h-3.5 w-3.5 accent-emerald-800"
+                          className="h-3.5 w-3.5 accent-blue-700"
                         />
                         <span>Description</span>
                       </label>
@@ -559,7 +559,7 @@ export default function JournalEntryWorkflow() {
                           onChange={() =>
                             setVisibleCols((p) => ({ ...p, name: !p.name }))
                           }
-                          className="h-3.5 w-3.5 accent-emerald-800"
+                          className="h-3.5 w-3.5 accent-blue-700"
                         />
                         <span>Name</span>
                       </label>
@@ -625,7 +625,7 @@ export default function JournalEntryWorkflow() {
                           onChange={(e) =>
                             updateLine(row.id, { account: e.target.value })
                           }
-                          className="h-8 w-full rounded border border-transparent bg-white px-1.5 text-[13px] text-neutral-900 hover:border-neutral-200 focus:border-emerald-700 focus:outline-none"
+                          className="h-8 w-full rounded border border-transparent bg-white px-1.5 text-[13px] text-neutral-900 hover:border-neutral-200 focus:border-blue-700 focus:outline-none"
                         >
                           <option value="">Select account...</option>
                           {DEFAULT_ACCOUNTS.map((acc) => (
@@ -649,7 +649,7 @@ export default function JournalEntryWorkflow() {
                               credit: e.target.value ? '' : row.credit,
                             })
                           }
-                          className="h-8 w-full rounded border border-transparent bg-white px-2 text-right text-[13px] tabular-nums hover:border-neutral-200 focus:border-emerald-700 focus:outline-none"
+                          className="h-8 w-full rounded border border-transparent bg-white px-2 text-right text-[13px] tabular-nums hover:border-neutral-200 focus:border-blue-700 focus:outline-none"
                         />
                       </td>
                       <td className="px-3 py-2">
@@ -666,7 +666,7 @@ export default function JournalEntryWorkflow() {
                               debit: e.target.value ? '' : row.debit,
                             })
                           }
-                          className="h-8 w-full rounded border border-transparent bg-white px-2 text-right text-[13px] tabular-nums hover:border-neutral-200 focus:border-emerald-700 focus:outline-none"
+                          className="h-8 w-full rounded border border-transparent bg-white px-2 text-right text-[13px] tabular-nums hover:border-neutral-200 focus:border-blue-700 focus:outline-none"
                         />
                       </td>
                       {visibleCols.description && (
@@ -678,7 +678,7 @@ export default function JournalEntryWorkflow() {
                             onChange={(e) =>
                               updateLine(row.id, { description: e.target.value })
                             }
-                            className="h-8 w-full rounded border border-transparent bg-white px-2 text-[13px] hover:border-neutral-200 focus:border-emerald-700 focus:outline-none"
+                            className="h-8 w-full rounded border border-transparent bg-white px-2 text-[13px] hover:border-neutral-200 focus:border-blue-700 focus:outline-none"
                           />
                         </td>
                       )}
@@ -690,7 +690,7 @@ export default function JournalEntryWorkflow() {
                             onChange={(e) =>
                               updateLine(row.id, { name: e.target.value })
                             }
-                            className="h-8 w-full rounded border border-transparent bg-white px-1.5 text-[13px] text-neutral-900 hover:border-neutral-200 focus:border-emerald-700 focus:outline-none"
+                            className="h-8 w-full rounded border border-transparent bg-white px-1.5 text-[13px] text-neutral-900 hover:border-neutral-200 focus:border-blue-700 focus:outline-none"
                           >
                             <option value="">Select name...</option>
                             {entityNames.map((entity, eIdx) => (
@@ -758,7 +758,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => setLines((prev) => [...prev, ...createBlankLines(2)])}
-                  className="inline-flex h-8 items-center gap-1 rounded border border-neutral-300 bg-white px-3 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="inline-flex h-8 items-center gap-1 rounded-none border border-neutral-300 bg-white px-3 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add lines</span>
@@ -769,7 +769,7 @@ export default function JournalEntryWorkflow() {
                     setLines(createBlankLines(8));
                     setValidationError('');
                   }}
-                  className="inline-flex h-8 items-center rounded border border-neutral-300 bg-white px-3 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
+                  className="inline-flex h-8 items-center rounded-none border border-neutral-300 bg-white px-3 text-[12px] font-medium text-neutral-800 hover:bg-neutral-50"
                 >
                   Clear all lines
                 </button>
@@ -792,7 +792,7 @@ export default function JournalEntryWorkflow() {
                 value={memo}
                 onChange={(e) => setMemo(e.target.value)}
                 placeholder="Notes explaining this adjusting or manual journal entry..."
-                className="w-full rounded border border-neutral-300 bg-white p-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                className="w-full rounded border border-neutral-300 bg-white p-3 text-[13px] focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -880,7 +880,7 @@ export default function JournalEntryWorkflow() {
             <button
               type="button"
               onClick={() => handleSave('new')}
-              className="h-9 rounded-l bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+              className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
             >
               {isRecurring ? 'Save template' : 'Save and new'}
             </button>
@@ -888,7 +888,7 @@ export default function JournalEntryWorkflow() {
               type="button"
               onClick={() => setSaveDropdownOpen((o) => !o)}
               aria-label="More save options"
-              className="h-9 rounded-r border-l border-emerald-700 bg-emerald-800 px-2.5 text-white hover:bg-emerald-900"
+              className="h-9 rounded-none border-l border-blue-700 bg-blue-700 px-2.5 text-white hover:bg-blue-800"
             >
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
@@ -1001,7 +1001,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => setShowExistingModal(false)}
-                  className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white"
                 >
                   Done
                 </button>
@@ -1065,7 +1065,7 @@ export default function JournalEntryWorkflow() {
                   </button>
                   <button
                     type="submit"
-                    className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white"
+                    className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white"
                   >
                     Submit
                   </button>
@@ -1121,7 +1121,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => setHelpOpen(false)}
-                  className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white"
                 >
                   Got it
                 </button>
@@ -1150,7 +1150,7 @@ export default function JournalEntryWorkflow() {
             >
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Shield className="h-4 w-4 text-emerald-700" />
+                  <Shield className="h-4 w-4 text-blue-700" />
                   <h3 className="text-[16px] font-semibold">Privacy &amp; Audit Policy</h3>
                 </div>
                 <button
@@ -1169,7 +1169,7 @@ export default function JournalEntryWorkflow() {
                 <button
                   type="button"
                   onClick={() => setPrivacyOpen(false)}
-                  className="h-9 rounded bg-emerald-800 px-4 text-[13px] font-medium text-white"
+                  className="h-9 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white"
                 >
                   Close
                 </button>

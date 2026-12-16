@@ -481,7 +481,7 @@ export default function EstimateForm() {
                 onClick={() => router.push('/')}
                 title="Back to Dashboard"
                 aria-label="Back to Dashboard"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 transition-colors hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <ArrowLeft className="h-4 w-4" />
               </button>
@@ -494,7 +494,7 @@ export default function EstimateForm() {
               <button
                 type="button"
                 onClick={() => setManageOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
               >
                 <Settings className="h-3.5 w-3.5 text-neutral-500" />
                 <span>Manage</span>
@@ -502,7 +502,7 @@ export default function EstimateForm() {
               <button
                 type="button"
                 onClick={() => setTourOpen((t) => !t)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
               >
                 <Compass className="h-3.5 w-3.5 text-neutral-500" />
                 <span className="hidden sm:inline">Take tour</span>
@@ -510,7 +510,7 @@ export default function EstimateForm() {
               <button
                 type="button"
                 onClick={() => setFeedbackOpen(true)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-2.5 text-[12.5px] font-medium text-neutral-700 hover:bg-neutral-50 whitespace-nowrap"
               >
                 <MessageSquare className="h-3.5 w-3.5 text-neutral-500" />
                 <span className="hidden sm:inline">Feedback</span>
@@ -520,7 +520,7 @@ export default function EstimateForm() {
                 onClick={() => router.push('/')}
                 title="Close and return to Dashboard"
                 aria-label="Close and return to Dashboard"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -675,7 +675,7 @@ export default function EstimateForm() {
                     <button
                       type="button"
                       onClick={() => setCustomerMenuOpen((o) => !o)}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white/80 px-3 text-[12px] font-medium text-neutral-900 transition-colors hover:bg-white"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-300 bg-white/80 px-3 text-[12px] font-medium text-neutral-900 transition-colors hover:bg-white"
                     >
                       <span>
                         {selectedCustomer ? selectedCustomer.name : 'Add customer'}
@@ -730,14 +730,14 @@ export default function EstimateForm() {
                         value={customerEmail}
                         onChange={(e) => setCustomerEmail(e.target.value)}
                         placeholder="Customer email"
-                        className="h-8 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                        className="h-8 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                       />
                       <textarea
                         value={billingAddress}
                         onChange={(e) => setBillingAddress(e.target.value)}
                         rows={2}
                         placeholder="Billing address"
-                        className="rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-[12px] text-neutral-900 focus:border-neutral-900 focus:outline-none"
+                        className="rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-[12px] text-neutral-900 focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   )}
@@ -759,7 +759,7 @@ export default function EstimateForm() {
                         type="text"
                         value={estimateNo}
                         onChange={(e) => setEstimateNo(e.target.value)}
-                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 tabular-nums focus:border-neutral-900 focus:outline-none"
+                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex items-center gap-3">
@@ -774,7 +774,7 @@ export default function EstimateForm() {
                         type="date"
                         value={estimateDate}
                         onChange={(e) => setEstimateDate(e.target.value)}
-                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-neutral-900 focus:outline-none"
+                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex items-center gap-3">
@@ -789,7 +789,7 @@ export default function EstimateForm() {
                         type="date"
                         value={expirationDate}
                         onChange={(e) => setExpirationDate(e.target.value)}
-                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-neutral-900 focus:outline-none"
+                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -809,7 +809,7 @@ export default function EstimateForm() {
                         value={acceptedBy}
                         onChange={(e) => setAcceptedBy(e.target.value)}
                         placeholder="Optional"
-                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex items-center gap-3">
@@ -824,7 +824,7 @@ export default function EstimateForm() {
                         type="date"
                         value={acceptedDate}
                         onChange={(e) => setAcceptedDate(e.target.value)}
-                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-neutral-900 focus:outline-none"
+                        className="h-8 flex-1 min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-700 tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -993,7 +993,7 @@ export default function EstimateForm() {
                     <button
                       type="button"
                       onClick={() => setProductMenuOpen((o) => !o)}
-                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-900 hover:bg-neutral-50"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-900 hover:bg-neutral-50"
                     >
                       <span>Add product or service</span>
                       <ChevronDown className="h-3.5 w-3.5 text-neutral-500" />
@@ -1037,7 +1037,7 @@ export default function EstimateForm() {
                   <button
                     type="button"
                     onClick={() => setLines([createBlankLine(1)])}
-                    className="inline-flex h-8 items-center rounded-lg border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
+                    className="inline-flex h-8 items-center rounded-none border border-neutral-200 bg-white px-3 text-[12px] font-medium text-neutral-700 hover:bg-neutral-50"
                   >
                     Clear all lines
                   </button>
@@ -1083,7 +1083,7 @@ export default function EstimateForm() {
                       value={paymentInstructions}
                       onChange={(e) => setPaymentInstructions(e.target.value)}
                       placeholder="Tell your customer how you want to get paid."
-                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -1099,7 +1099,7 @@ export default function EstimateForm() {
                       value={noteToCustomer}
                       onChange={(e) => setNoteToCustomer(e.target.value)}
                       placeholder="Thank you for your business."
-                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                      className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -1116,7 +1116,7 @@ export default function EstimateForm() {
                         value={statementMemo}
                         onChange={(e) => setStatementMemo(e.target.value)}
                         placeholder="This memo will not show up on your estimate, but will appear on the statement."
-                        className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:outline-none"
+                        className="min-h-[64px] w-full resize-y rounded-lg border border-neutral-200 bg-white p-2.5 text-[13px] text-neutral-900 placeholder:text-neutral-400 focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   )}
@@ -1361,7 +1361,7 @@ export default function EstimateForm() {
           <div className="mx-auto w-full max-w-2xl rounded-xl border border-neutral-200 bg-white p-6 space-y-5">
             <div className="flex items-center justify-between border-b border-neutral-200 pb-4">
               <div className="flex items-center gap-2">
-                <FileCheck2 className="h-4 w-4 text-emerald-700" />
+                <FileCheck2 className="h-4 w-4 text-blue-700" />
                 <h2 className="text-[15px] font-semibold text-neutral-950">
                   Payor View — Estimate #{estimateNo}
                 </h2>
@@ -1435,7 +1435,7 @@ export default function EstimateForm() {
                   setAcceptedDate('2026-12-13');
                   showToast('Marked estimate as accepted by payor');
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
               >
                 <Check className="h-3.5 w-3.5" />
                 <span>Simulate Payor Acceptance</span>
@@ -1453,7 +1453,7 @@ export default function EstimateForm() {
             <button
               type="button"
               onClick={() => router.push('/')}
-              className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+              className="inline-flex h-9 items-center rounded-none border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
             >
               Cancel
             </button>
@@ -1508,16 +1508,16 @@ export default function EstimateForm() {
             <button
               type="button"
               onClick={() => handleSaveEstimate('stay')}
-              className="inline-flex h-9 items-center rounded-lg border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50 whitespace-nowrap"
+              className="inline-flex h-9 items-center rounded-none border border-neutral-200 bg-white px-4 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50 whitespace-nowrap"
             >
               Save
             </button>
 
-            <div className="relative inline-flex rounded-lg bg-emerald-800 text-white shadow-xs">
+            <div className="relative inline-flex rounded-none bg-blue-700 text-white shadow-xs">
               <button
                 type="button"
                 onClick={() => handleSaveEstimate('close')}
-                className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-emerald-900 whitespace-nowrap"
+                className="inline-flex h-9 items-center rounded-l-lg px-4 text-[13px] font-medium transition-colors hover:bg-blue-800 whitespace-nowrap"
               >
                 Save and close
               </button>
@@ -1525,7 +1525,7 @@ export default function EstimateForm() {
                 type="button"
                 onClick={() => setSaveMenuOpen((o) => !o)}
                 aria-label="More save options"
-                className="inline-flex h-9 items-center rounded-r-lg border-l border-emerald-700 px-2 transition-colors hover:bg-emerald-900"
+                className="inline-flex h-9 items-center rounded-none border-l border-blue-700 px-2 transition-colors hover:bg-blue-800"
               >
                 <ChevronDown className="h-3.5 w-3.5" />
               </button>
@@ -1546,7 +1546,7 @@ export default function EstimateForm() {
                       className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12.5px] font-medium hover:bg-neutral-100"
                     >
                       <span>Save and close</span>
-                      <Check className="h-3.5 w-3.5 text-emerald-700" />
+                      <Check className="h-3.5 w-3.5 text-blue-700" />
                     </button>
                     <button
                       type="button"
@@ -1692,7 +1692,7 @@ export default function EstimateForm() {
                 <button
                   type="button"
                   onClick={handleDownloadEstimate}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
+                  className="inline-flex items-center gap-1.5 rounded-none border border-neutral-200 bg-white px-4 py-2 text-[13px] font-medium text-neutral-900 hover:bg-neutral-50"
                 >
                   <Download className="h-3.5 w-3.5" />
                   <span>Download</span>
@@ -1700,7 +1700,7 @@ export default function EstimateForm() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-900 px-4 py-2 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Print</span>
@@ -1756,7 +1756,7 @@ export default function EstimateForm() {
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="customer@example.com"
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1768,7 +1768,7 @@ export default function EstimateForm() {
                     required
                     value={sendSubject}
                     onChange={(e) => setSendSubject(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-neutral-900 focus:outline-none"
+                    className="h-9 w-full rounded-lg border border-neutral-200 px-3 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -1779,7 +1779,7 @@ export default function EstimateForm() {
                     rows={4}
                     value={sendMessage}
                     onChange={(e) => setSendMessage(e.target.value)}
-                    className="w-full rounded-lg border border-neutral-200 p-2.5 focus:border-neutral-900 focus:outline-none"
+                    className="w-full rounded-lg border border-neutral-200 p-2.5 focus:border-blue-700 focus:outline-none"
                   />
                 </div>
                 <div className="flex justify-end gap-2 pt-2">
@@ -1792,7 +1792,7 @@ export default function EstimateForm() {
                   </button>
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-800 px-4 py-2 text-[13px] font-medium text-white hover:bg-emerald-900"
+                    className="inline-flex items-center gap-1.5 rounded-none bg-blue-700 px-4 py-2 text-[13px] font-medium text-white hover:bg-blue-800"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>Send and save</span>
@@ -1853,7 +1853,7 @@ export default function EstimateForm() {
                     setAffirmModalOpen(false);
                     showToast('Affirm pay-over-time enabled for estimates');
                   }}
-                  className="rounded-lg bg-emerald-800 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Enable Affirm
                 </button>
@@ -1909,7 +1909,7 @@ export default function EstimateForm() {
                     setPaymentsModalOpen(false);
                     showToast('Online payments enabled for this estimate');
                   }}
-                  className="rounded-lg bg-emerald-800 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                 >
                   Enable for estimate
                 </button>
@@ -1955,7 +1955,7 @@ export default function EstimateForm() {
                     type="checkbox"
                     checked={showPaymentLogos}
                     onChange={(e) => setShowPaymentLogos(e.target.checked)}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show online payment badges</span>
                 </label>
@@ -1964,7 +1964,7 @@ export default function EstimateForm() {
                     type="checkbox"
                     checked={showStatementMemoField}
                     onChange={(e) => setShowStatementMemoField(e.target.checked)}
-                    className="h-4 w-4 rounded accent-neutral-900"
+                    className="h-4 w-4 rounded accent-blue-700"
                   />
                   <span>Show hidden statement memo</span>
                 </label>
@@ -1973,7 +1973,7 @@ export default function EstimateForm() {
                 <button
                   type="button"
                   onClick={() => setManageOpen(false)}
-                  className="rounded-lg bg-neutral-900 px-4 py-1.5 text-[13px] font-medium text-white"
+                  className="rounded-none bg-blue-700 px-4 py-1.5 text-[13px] font-medium text-white"
                 >
                   Done
                 </button>
@@ -2025,7 +2025,7 @@ export default function EstimateForm() {
                   value={feedbackText}
                   onChange={(e) => setFeedbackText(e.target.value)}
                   placeholder="Share suggestions for the Estimate workflow..."
-                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-neutral-900 focus:outline-none"
+                  className="h-24 w-full resize-none rounded-lg border border-neutral-200 p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                 />
                 <div className="flex justify-end gap-2">
                   <button
@@ -2037,7 +2037,7 @@ export default function EstimateForm() {
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-neutral-900 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
+                    className="rounded-none bg-blue-700 px-3.5 py-1.5 text-[12.5px] font-medium text-white"
                   >
                     Submit
                   </button>

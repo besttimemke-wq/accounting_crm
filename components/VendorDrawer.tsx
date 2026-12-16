@@ -231,7 +231,7 @@ export default function VendorDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close drawer"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-none text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -254,7 +254,7 @@ export default function VendorDrawer({
                   onClick={() => setActiveTab(tab.id)}
                   className={`whitespace-nowrap border-b-2 px-3 py-3 text-[13px] font-medium transition-colors ${
                     activeTab === tab.id
-                      ? 'border-emerald-700 font-semibold text-emerald-800'
+                      ? 'border-blue-700 font-semibold text-blue-700'
                       : 'border-transparent text-neutral-600 hover:text-neutral-900'
                   }`}
                 >
@@ -287,7 +287,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.title}
                         onChange={(e) => updateField('title', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1 sm:col-span-2">
@@ -296,7 +296,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.firstName}
                         onChange={(e) => updateField('firstName', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -305,7 +305,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.middleName}
                         onChange={(e) => updateField('middleName', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -314,7 +314,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.lastName}
                         onChange={(e) => updateField('lastName', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-2.5 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -327,7 +327,7 @@ export default function VendorDrawer({
                         value={form.companyName}
                         onChange={(e) => updateField('companyName', e.target.value)}
                         placeholder="e.g. Microsoft"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -339,7 +339,7 @@ export default function VendorDrawer({
                         value={form.displayName}
                         onChange={(e) => updateField('displayName', e.target.value)}
                         placeholder="Required display name"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -352,7 +352,7 @@ export default function VendorDrawer({
                         value={form.email}
                         onChange={(e) => updateField('email', e.target.value)}
                         placeholder="ap@vendor.com"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -362,7 +362,7 @@ export default function VendorDrawer({
                         value={form.phone}
                         onChange={(e) => updateField('phone', e.target.value)}
                         placeholder="(555) 123-4567"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -371,7 +371,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.mobile}
                         onChange={(e) => updateField('mobile', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -380,7 +380,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.fax}
                         onChange={(e) => updateField('fax', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -390,7 +390,7 @@ export default function VendorDrawer({
                         value={form.website}
                         onChange={(e) => updateField('website', e.target.value)}
                         placeholder="https://"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -401,7 +401,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.printOnCheckName}
                         onChange={(e) => updateField('printOnCheckName', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -419,7 +419,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.street1}
                         onChange={(e) => updateField('street1', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -428,7 +428,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.street2}
                         onChange={(e) => updateField('street2', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -437,7 +437,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.city}
                         onChange={(e) => updateField('city', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -446,7 +446,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.state}
                         onChange={(e) => updateField('state', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -455,7 +455,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.zip}
                         onChange={(e) => updateField('zip', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -464,7 +464,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.country}
                         onChange={(e) => updateField('country', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -489,7 +489,7 @@ export default function VendorDrawer({
                       value={form.notes}
                       onChange={(e) => updateField('notes', e.target.value)}
                       placeholder="Add internal vendor notes, contract terms, or account instructions..."
-                      className="min-h-[110px] rounded-lg border border-neutral-300 bg-white p-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                      className="min-h-[110px] rounded-lg border border-neutral-300 bg-white p-3 text-[13px] focus:border-blue-700 focus:outline-none"
                     />
                   </div>
 
@@ -505,7 +505,7 @@ export default function VendorDrawer({
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-6 text-center transition-colors hover:border-emerald-700"
+                      className="flex w-full flex-col items-center justify-center rounded-lg border border-dashed border-neutral-300 bg-white px-4 py-6 text-center transition-colors hover:border-blue-700"
                     >
                       <Paperclip className="mb-1.5 h-4 w-4 text-neutral-500" />
                       <span className="text-[13px] font-medium text-neutral-800">
@@ -551,7 +551,7 @@ export default function VendorDrawer({
               {activeTab === 'ach' && (
                 <div className="space-y-4">
                   <div className="flex items-start gap-2.5 rounded-lg border border-neutral-200 bg-white p-3.5 text-[12.5px] text-neutral-700">
-                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-blue-700" />
                     <span>
                       Enter ACH banking details for direct vendor bill payments. Account numbers are
                       masked on summary views.
@@ -568,7 +568,7 @@ export default function VendorDrawer({
                         value={form.bankAccountNo}
                         onChange={(e) => updateField('bankAccountNo', e.target.value)}
                         placeholder="e.g. 9876543210"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -580,7 +580,7 @@ export default function VendorDrawer({
                         value={form.routingNo}
                         onChange={(e) => updateField('routingNo', e.target.value)}
                         placeholder="9-digit ABA routing"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -604,7 +604,7 @@ export default function VendorDrawer({
                         value={form.taxId}
                         onChange={(e) => updateField('taxId', e.target.value)}
                         placeholder="EIN or SSN"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -612,7 +612,7 @@ export default function VendorDrawer({
                       <select
                         value={form.terms}
                         onChange={(e) => updateField('terms', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       >
                         <option value="">Select terms</option>
                         {VENDOR_TERMS.map((t) => (
@@ -628,7 +628,7 @@ export default function VendorDrawer({
                         type="text"
                         value={form.accountNo}
                         onChange={(e) => updateField('accountNo', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -638,7 +638,7 @@ export default function VendorDrawer({
                       <select
                         value={form.defaultExpenseCategory}
                         onChange={(e) => updateField('defaultExpenseCategory', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] focus:border-blue-700 focus:outline-none"
                       >
                         <option value="">Choose expense category</option>
                         {EXPENSE_CATEGORIES.map((c) => (
@@ -658,7 +658,7 @@ export default function VendorDrawer({
                         value={form.openingBalance}
                         onChange={(e) => updateField('openingBalance', e.target.value)}
                         placeholder="0.00"
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -667,7 +667,7 @@ export default function VendorDrawer({
                         type="date"
                         value={form.asOfDate}
                         onChange={(e) => updateField('asOfDate', e.target.value)}
-                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-emerald-700 focus:outline-none"
+                        className="h-9 rounded border border-neutral-300 bg-white px-3 text-[13px] tabular-nums focus:border-blue-700 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -677,7 +677,7 @@ export default function VendorDrawer({
                       type="checkbox"
                       checked={form.track1099}
                       onChange={(e) => updateField('track1099', e.target.checked)}
-                      className="h-4 w-4 accent-emerald-700"
+                      className="h-4 w-4 accent-blue-700"
                     />
                     <span>Track payments for 1099</span>
                   </label>
@@ -690,7 +690,7 @@ export default function VendorDrawer({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded border border-neutral-300 bg-white px-4 py-1.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="rounded-none border border-neutral-300 bg-white px-4 py-1.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
                 Cancel
               </button>
@@ -704,11 +704,11 @@ export default function VendorDrawer({
                   Save
                 </button>
 
-                <div className="relative inline-flex rounded bg-emerald-700 text-white">
+                <div className="relative inline-flex rounded-none bg-blue-700 text-white">
                   <button
                     type="button"
                     onClick={() => handleSave('close')}
-                    className="rounded-l px-4 py-1.5 text-[13px] font-semibold hover:bg-emerald-800"
+                    className="rounded-l px-4 py-1.5 text-[13px] font-semibold hover:bg-blue-700"
                   >
                     Save and close
                   </button>
@@ -716,7 +716,7 @@ export default function VendorDrawer({
                     type="button"
                     onClick={() => setSaveMenuOpen((o) => !o)}
                     aria-label="More save options"
-                    className="rounded-r border-l border-emerald-600 px-2.5 py-1.5 hover:bg-emerald-800"
+                    className="rounded-r border-l border-blue-600 px-2.5 py-1.5 hover:bg-blue-700"
                   >
                     <ChevronDown className="h-3.5 w-3.5" />
                   </button>

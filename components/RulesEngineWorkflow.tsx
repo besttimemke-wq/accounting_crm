@@ -247,28 +247,28 @@ export default function RulesEngineWorkflow() {
             <div className="flex flex-wrap items-center gap-1 rounded-lg border border-neutral-200 bg-white p-1 text-[12.5px]">
               <Link
                 href="/accounting"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Overview
               </Link>
               <Link
                 href="/bank-accounts"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Bank transactions
               </Link>
               <Link
                 href="/bank-accounts?view=connect"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Connect account
               </Link>
-              <span className="rounded-md bg-neutral-900 px-3 py-1 font-medium text-white">
+              <span className="rounded-none bg-blue-700 px-3 py-1 font-medium text-white">
                 Rules
               </span>
               <Link
                 href="/receipts"
-                className="rounded-md px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
+                className="rounded-none px-3 py-1 font-medium text-neutral-600 hover:bg-neutral-50 hover:text-neutral-950"
               >
                 Receipts
               </Link>
@@ -289,16 +289,16 @@ export default function RulesEngineWorkflow() {
               <button
                 type="button"
                 onClick={() => applyRulesToPendingFeed()}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none border border-neutral-300 bg-white px-3.5 text-[13px] font-medium text-neutral-800 hover:bg-neutral-50"
               >
-                <Sparkles className="h-3.5 w-3.5 text-emerald-700" />
+                <Sparkles className="h-3.5 w-3.5 text-blue-700" />
                 <span>Run rules on feed</span>
               </button>
 
               <button
                 type="button"
                 onClick={openNewRuleModal}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-emerald-800 px-4 text-[13px] font-medium text-white hover:bg-emerald-900"
+                className="inline-flex h-9 items-center gap-1.5 rounded-none bg-blue-700 px-4 text-[13px] font-medium text-white hover:bg-blue-800"
               >
                 <Plus className="h-4 w-4" />
                 <span>New rule</span>
@@ -341,7 +341,7 @@ export default function RulesEngineWorkflow() {
                   setPage(1);
                 }}
                 placeholder="Search by rule name or condition"
-                className="h-9 w-72 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 focus:border-emerald-700 focus:outline-none"
+                className="h-9 w-72 rounded-lg border border-neutral-300 bg-white pl-8 pr-3 text-[13px] text-neutral-900 focus:border-blue-700 focus:outline-none"
               />
             </div>
 
@@ -350,7 +350,7 @@ export default function RulesEngineWorkflow() {
                 type="button"
                 disabled={selectedIds.length === 0}
                 onClick={() => setBatchMenuOpen((v) => !v)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-neutral-900 bg-white px-4 text-[12.5px] font-semibold text-neutral-900 hover:bg-neutral-50 disabled:border-neutral-300 disabled:text-neutral-400"
+                className="inline-flex h-8 items-center gap-1.5 rounded-none border border-blue-700 bg-white px-4 text-[12.5px] font-semibold text-neutral-900 hover:bg-neutral-50 disabled:border-neutral-300 disabled:text-neutral-400"
               >
                 <span>
                   Batch actions{selectedIds.length > 0 ? ` (${selectedIds.length})` : ''}
@@ -409,7 +409,7 @@ export default function RulesEngineWorkflow() {
                       checked={allSelected}
                       onChange={toggleSelectAll}
                       aria-label="Select all rules"
-                      className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                      className="h-4 w-4 rounded-none border-neutral-300 text-blue-700"
                     />
                   </th>
                   <th className="w-16 px-2 py-3 text-center">Order</th>
@@ -442,7 +442,7 @@ export default function RulesEngineWorkflow() {
                         className={`transition-colors ${
                           !rule.active ? 'opacity-60' : ''
                         } ${
-                          isSelected ? 'bg-emerald-50/40' : 'bg-white hover:bg-neutral-50/70'
+                          isSelected ? 'bg-blue-50/40' : 'bg-white hover:bg-neutral-50/70'
                         }`}
                       >
                         <td className="px-4 py-3 text-center">
@@ -457,7 +457,7 @@ export default function RulesEngineWorkflow() {
                               )
                             }
                             aria-label={`Select rule ${rule.name}`}
-                            className="h-4 w-4 rounded border-neutral-300 text-emerald-700"
+                            className="h-4 w-4 rounded border-neutral-300 text-blue-700"
                           />
                         </td>
                         <td className="px-2 py-3 text-center">
@@ -496,7 +496,7 @@ export default function RulesEngineWorkflow() {
                         <td className="px-4 py-3 text-center">
                           {rule.applyMode === 'auto' ? (
                             <Zap
-                              className="mx-auto h-4 w-4 text-emerald-700"
+                              className="mx-auto h-4 w-4 text-blue-700"
                               aria-label="Auto-add enabled"
                             />
                           ) : (
@@ -511,7 +511,7 @@ export default function RulesEngineWorkflow() {
                             <button
                               type="button"
                               onClick={() => openEditRuleModal(rule)}
-                              className="h-7 rounded border border-neutral-900 bg-white px-3 text-[12.5px] font-medium text-neutral-900 hover:bg-neutral-50"
+                              className="h-7 rounded border border-blue-700 bg-white px-3 text-[12.5px] font-medium text-neutral-900 hover:bg-neutral-50"
                             >
                               Edit
                             </button>
@@ -648,7 +648,7 @@ export default function RulesEngineWorkflow() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.98 }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[90vh] w-full max-w-[850px] flex-col overflow-hidden rounded-xl border border-neutral-900 bg-white shadow-2xl"
+              className="flex max-h-[90vh] w-full max-w-[850px] flex-col overflow-hidden rounded-xl border border-blue-700 bg-white shadow-2xl"
             >
               {/* Modal Header */}
               <div className="flex items-start justify-between border-b border-neutral-200 px-6 py-4">
@@ -697,7 +697,7 @@ export default function RulesEngineWorkflow() {
                       value={ruleName}
                       onChange={(e) => setRuleName(e.target.value)}
                       placeholder="e.g. Jen"
-                      className="h-9 w-56 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-56 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -707,7 +707,7 @@ export default function RulesEngineWorkflow() {
                       onChange={(e) =>
                         setForDirection(e.target.value as 'Money out' | 'Money in')
                       }
-                      className="h-9 w-40 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-40 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="Money out">Money out</option>
                       <option value="Money in">Money in</option>
@@ -718,7 +718,7 @@ export default function RulesEngineWorkflow() {
                     <select
                       value={bankScope}
                       onChange={(e) => setBankScope(e.target.value)}
-                      className="h-9 w-52 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-52 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     >
                       {bankScopeOptions.map((b) => (
                         <option key={b} value={b}>
@@ -738,7 +738,7 @@ export default function RulesEngineWorkflow() {
                       onChange={(e) =>
                         setConditionMatch(e.target.value as 'all' | 'any')
                       }
-                      className="h-8 rounded border border-neutral-300 bg-white px-2 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-8 rounded border border-neutral-300 bg-white px-2 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="all">all</option>
                       <option value="any">any</option>
@@ -763,7 +763,7 @@ export default function RulesEngineWorkflow() {
                               )
                             )
                           }
-                          className="h-8 w-36 rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                          className="h-8 w-36 rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                         >
                           <option value="Description">Description</option>
                           <option value="Bank text">Bank text</option>
@@ -785,7 +785,7 @@ export default function RulesEngineWorkflow() {
                               )
                             )
                           }
-                          className="h-8 w-36 rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                          className="h-8 w-36 rounded border border-neutral-300 bg-white px-2 text-[12.5px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                         >
                           <option value="Contains">Contains</option>
                           <option value="Does not contain">Does not contain</option>
@@ -805,7 +805,7 @@ export default function RulesEngineWorkflow() {
                             )
                           }
                           placeholder="e.g. Expense"
-                          className="h-8 w-56 rounded border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                          className="h-8 w-56 rounded border border-neutral-300 bg-white px-2.5 text-[12.5px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                         />
 
                         {conditions.length > 1 && (
@@ -862,7 +862,7 @@ export default function RulesEngineWorkflow() {
                           e.target.value as 'Expense' | 'Check' | 'Transfer' | 'Deposit'
                         )
                       }
-                      className="h-9 w-48 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-48 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     >
                       <option value="Expense">Expense</option>
                       <option value="Check">Check</option>
@@ -877,7 +877,7 @@ export default function RulesEngineWorkflow() {
                       <select
                         value={payee}
                         onChange={(e) => setPayee(e.target.value)}
-                        className="h-9 w-44 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                        className="h-9 w-44 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                       >
                         {payeeOptions.map((p) => (
                           <option key={p} value={p}>
@@ -894,7 +894,7 @@ export default function RulesEngineWorkflow() {
                       <select
                         value={category}
                         onChange={(e) => setCategory(e.target.value)}
-                        className="h-9 w-60 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                        className="h-9 w-60 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                       >
                         {categoryOptions.map((c) => (
                           <option key={c} value={c}>
@@ -911,7 +911,7 @@ export default function RulesEngineWorkflow() {
                       onClick={() => setSplitEnabled((v) => !v)}
                       className={`h-8 rounded border px-3 text-[12.5px] font-medium ${
                         splitEnabled
-                          ? 'border-emerald-800 bg-emerald-50 text-emerald-900'
+                          ? 'border-blue-700 bg-blue-50 text-blue-800'
                           : 'border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50'
                       }`}
                     >
@@ -969,7 +969,7 @@ export default function RulesEngineWorkflow() {
                       value={memo}
                       onChange={(e) => setMemo(e.target.value)}
                       placeholder="Optional memo appended when rule runs"
-                      className="h-9 w-80 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-emerald-700 focus:outline-none"
+                      className="h-9 w-80 rounded-lg border border-neutral-300 bg-white px-3 text-[13px] text-neutral-950 focus:border-blue-700 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -985,7 +985,7 @@ export default function RulesEngineWorkflow() {
                       name="applyMode"
                       checked={applyMode === 'auto'}
                       onChange={() => setApplyMode('auto')}
-                      className="h-4 w-4 accent-emerald-800"
+                      className="h-4 w-4 accent-blue-700"
                     />
                     <span>Auto-categorize and auto-add</span>
                   </label>
@@ -995,7 +995,7 @@ export default function RulesEngineWorkflow() {
                       name="applyMode"
                       checked={applyMode === 'review'}
                       onChange={() => setApplyMode('review')}
-                      className="h-4 w-4 accent-emerald-800"
+                      className="h-4 w-4 accent-blue-700"
                     />
                     <span>Auto-categorize and manually review</span>
                   </label>
@@ -1012,7 +1012,7 @@ export default function RulesEngineWorkflow() {
                     aria-checked={active}
                     onClick={() => setActive((v) => !v)}
                     className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full transition-colors ${
-                      active ? 'bg-emerald-700' : 'bg-neutral-300'
+                      active ? 'bg-blue-700' : 'bg-neutral-300'
                     }`}
                   >
                     <span
@@ -1024,12 +1024,12 @@ export default function RulesEngineWorkflow() {
                 </div>
               </div>
 
-              {/* Modal Dark Footer matching HTML template */}
-              <div className="flex items-center justify-between border-t border-neutral-200 bg-neutral-900 px-6 py-3.5 text-white">
+              {/* Modal Footer */}
+              <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-3.5 text-slate-900">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="h-8 rounded border border-neutral-600 px-4 text-[13px] font-medium text-white hover:bg-neutral-800"
+                  className="h-8 rounded-none border border-slate-300 bg-white px-4 text-[13px] font-medium text-slate-700 hover:bg-slate-100"
                 >
                   Cancel
                 </button>
@@ -1041,7 +1041,7 @@ export default function RulesEngineWorkflow() {
                       deleteBankRules([editingRuleId]);
                       setModalOpen(false);
                     }}
-                    className="text-[13px] font-medium text-neutral-200 hover:underline"
+                    className="text-[13px] font-medium text-slate-600 hover:text-slate-900 hover:underline"
                   >
                     Delete
                   </button>
@@ -1051,7 +1051,7 @@ export default function RulesEngineWorkflow() {
 
                 <button
                   type="submit"
-                  className="h-8 rounded bg-emerald-600 px-6 text-[13px] font-medium text-white hover:bg-emerald-500"
+                  className="h-8 rounded-none bg-blue-700 px-6 text-[13px] font-medium text-white hover:bg-blue-800"
                 >
                   Save
                 </button>
@@ -1097,7 +1097,7 @@ export default function RulesEngineWorkflow() {
                 <button
                   type="button"
                   onClick={() => setLearnMoreOpen(false)}
-                  className="h-8 rounded-lg bg-emerald-800 px-4 text-[12.5px] font-medium text-white hover:bg-emerald-900"
+                  className="h-8 rounded-none bg-blue-700 px-4 text-[12.5px] font-medium text-white hover:bg-blue-800"
                 >
                   Close
                 </button>
